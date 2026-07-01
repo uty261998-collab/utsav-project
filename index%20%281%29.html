@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vidya Pragati Trust — Empowering Futures Through Education</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Fraunces:opsz,wght@9..144,300..700&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --indigo: #16243F;
+    --indigo-deep: #0E1830;
+    --saffron: #E0832E;
+    --saffron-deep: #C76A1B;
+    --emerald: #1C7A4D;
+    --parchment: #FBF6EC;
+    --paper: #FFFFFF;
+    --ink: #1B1B1B;
+    --ink-soft: #4B4F58;
+    --hairline: rgba(22,36,63,0.14);
+    --ring-gold: #D9A441;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Hind',sans-serif;
+    color:var(--ink);
+    background:var(--parchment);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .hindi{
+    font-family:'Tiro Devanagari Hindi', serif;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{display:block; max-width:100%;}
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ===== TOP RIBBON ===== */
+  .top-ribbon{
+    background:var(--indigo-deep);
+    color:#EDEFF4;
+    font-size:13px;
+    letter-spacing:0.04em;
+    padding:8px 0;
+  }
+  .top-ribbon .wrap{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:6px;
+  }
+  .ribbon-flag{
+    display:inline-flex;
+    gap:3px;
+    margin-right:8px;
+  }
+  .ribbon-flag span{
+    width:14px; height:14px; border-radius:50%;
+    display:inline-block;
+  }
+  .ribbon-flag span:nth-child(1){background:var(--saffron);}
+  .ribbon-flag span:nth-child(2){background:#fff;}
+  .ribbon-flag span:nth-child(3){background:var(--emerald);}
+
+  /* ===== HEADER / NAV ===== */
+  header.main{
+    background:var(--paper);
+    border-bottom:1px solid var(--hairline);
+    position:sticky; top:0; z-index:50;
+  }
+  nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 0;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .seal{
+    width:46px; height:46px;
+    border-radius:50%;
+    background:conic-gradient(from 90deg, var(--saffron) 0deg 120deg, #fff 120deg 240deg, var(--emerald) 240deg 360deg);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: inset 0 0 0 2px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.15);
+  }
+  .seal::after{
+    content:"VP";
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:14px;
+    color:var(--indigo-deep);
+    background:#fff;
+    width:30px; height:30px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .brand-text .name{
+    font-size:18px;
+    font-weight:700;
+    line-height:1.1;
+    color:var(--indigo-deep);
+  }
+  .brand-text .name .hindi{
+    font-size:13px;
+    color:var(--ink-soft);
+    font-weight:400;
+  }
+  nav ul{
+    display:flex;
+    gap:34px;
+    list-style:none;
+    font-size:15px;
+    font-weight:500;
+  }
+  nav ul a{
+    color:var(--indigo-deep);
+    position:relative;
+    padding-bottom:4px;
+  }
+  nav ul a:hover{color:var(--saffron-deep);}
+  .nav-cta{
+    background:var(--saffron);
+    color:#fff !important;
+    padding:10px 22px;
+    border-radius:3px;
+    font-weight:600;
+    font-size:14px;
+    letter-spacing:0.02em;
+    transition:background .2s ease;
+  }
+  .nav-cta:hover{background:var(--saffron-deep);}
+  .nav-links-wrap{display:flex; align-items:center; gap:38px;}
+
+  /* ===== HERO ===== */
+  .hero{
+    background:
+      radial-gradient(ellipse 900px 500px at 85% -10%, rgba(224,131,46,0.16), transparent 60%),
+      linear-gradient(180deg, var(--indigo-deep) 0%, var(--indigo) 100%);
+    color:#fff;
+    position:relative;
+    overflow:hidden;
+    padding:84px 0 0;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image: repeating-linear-gradient(135deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 26px);
+    pointer-events:none;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap:50px;
+    align-items:center;
+    position:relative;
+    z-index:2;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:13px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--saffron);
+    font-weight:600;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:26px; height:1px;
+    background:var(--saffron);
+    display:inline-block;
+  }
+  .hero h1{
+    font-size:50px;
+    line-height:1.08;
+    color:#fff;
+    margin-bottom:20px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--saffron);
+  }
+  .hero .hindi-line{
+    font-size:22px;
+    color:rgba(255,255,255,0.78);
+    margin-bottom:26px;
+  }
+  .hero p.lede{
+    font-size:17px;
+    line-height:1.7;
+    color:rgba(255,255,255,0.82);
+    max-width:520px;
+    margin-bottom:34px;
+  }
+  .hero-ctas{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .btn-primary{
+    background:var(--saffron);
+    color:#19130a;
+    padding:15px 30px;
+    font-weight:700;
+    font-size:15px;
+    border-radius:3px;
+    transition:transform .2s ease, background .2s ease;
+    display:inline-block;
+  }
+  .btn-primary:hover{background:#f0954a; transform:translateY(-2px);}
+  .btn-ghost{
+    border:1px solid rgba(255,255,255,0.35);
+    color:#fff;
+    padding:15px 28px;
+    font-weight:600;
+    font-size:15px;
+    border-radius:3px;
+    transition:border-color .2s ease, background .2s ease;
+  }
+  .btn-ghost:hover{border-color:#fff; background:rgba(255,255,255,0.08);}
+
+  .hero-stats{
+    display:flex;
+    gap:30px;
+    margin-top:46px;
+    padding-top:28px;
+    border-top:1px solid rgba(255,255,255,0.15);
+  }
+  .hero-stats div .num{
+    font-family:'Fraunces',serif;
+    font-size:28px;
+    color:var(--saffron);
+    font-weight:600;
+  }
+  .hero-stats div .lab{
+    font-size:12.5px;
+    color:rgba(255,255,255,0.65);
+    margin-top:3px;
+  }
+
+  /* Hero badge/medal signature element */
+  .hero-visual{
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+    height:100%;
+    padding-bottom:0;
+  }
+  .medal-frame{
+    position:relative;
+    width:340px;
+  }
+  .medal-ring{
+    position:absolute;
+    top:-26px; left:-26px; right:-26px; bottom:54px;
+    border-radius:50%;
+    border:2px dashed rgba(217,164,65,0.55);
+    animation: spin 38s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce){ .medal-ring{animation:none;} }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .goal-card{
+    background:linear-gradient(160deg, #fff, #f2ede1);
+    padding:26px 26px 22px;
+    border-radius:6px;
+    width:340px;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.08);
+  }
+  .goal-card-head{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:16px;
+    color:var(--indigo-deep);
+    padding-bottom:16px;
+    border-bottom:1px solid var(--hairline);
+    margin-bottom:18px;
+  }
+  .seal-mini{
+    width:22px; height:22px;
+    border-radius:50%;
+    background:conic-gradient(from 90deg, var(--saffron) 0deg 120deg, #fff 120deg 240deg, var(--emerald) 240deg 360deg);
+    box-shadow: inset 0 0 0 2px rgba(0,0,0,0.08);
+    flex-shrink:0;
+  }
+  .goal-row{
+    display:flex;
+    align-items:baseline;
+    gap:12px;
+    font-size:14px;
+    color:var(--ink-soft);
+    line-height:1.5;
+    padding:9px 0;
+    border-bottom:1px dashed var(--hairline);
+  }
+  .goal-row:last-child{border-bottom:none;}
+  .goal-row .gnum{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:13px;
+    color:var(--saffron-deep);
+    flex-shrink:0;
+  }
+  .goal-card-foot{
+    margin-top:16px;
+    text-align:center;
+    font-size:11.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--emerald);
+    font-weight:700;
+  }
+  .ribbon-tag{
+    position:absolute;
+    top:-16px; right:-22px;
+    background:var(--emerald);
+    color:#fff;
+    font-size:12px;
+    font-weight:700;
+    padding:8px 14px 9px;
+    border-radius:2px;
+    box-shadow:0 8px 18px rgba(0,0,0,0.3);
+    transform:rotate(4deg);
+  }
+  .ribbon-tag::after{
+    content:"";
+    position:absolute;
+    bottom:-7px; left:14px;
+    width:0; height:0;
+    border-left:7px solid transparent;
+    border-right:7px solid transparent;
+    border-top:7px solid #115535;
+  }
+
+  /* ===== SECTION BASE ===== */
+  section{padding:96px 0;}
+  .section-head{
+    max-width:680px;
+    margin-bottom:54px;
+  }
+  .section-head .eyebrow{color:var(--saffron-deep);}
+  .section-head h2{
+    font-size:36px;
+    color:var(--indigo-deep);
+    line-height:1.18;
+  }
+  .section-head p{
+    font-size:16px;
+    color:var(--ink-soft);
+    margin-top:14px;
+    line-height:1.7;
+  }
+  .light{background:var(--paper);}
+
+  /* ===== ABOUT / FOUNDER ===== */
+  .about{
+    background:var(--paper);
+    border-top:1px solid var(--hairline);
+    border-bottom:1px solid var(--hairline);
+  }
+  .about-grid{
+    display:grid;
+    grid-template-columns: 0.62fr 1fr;
+    gap:64px;
+    align-items:start;
+  }
+
+  .mv-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:24px;
+    margin-bottom:54px;
+  }
+  .mv-card{
+    background:var(--parchment);
+    border:1px solid var(--hairline);
+    border-radius:2px;
+    padding:32px 30px;
+    position:relative;
+  }
+  .mv-icon{
+    width:40px; height:40px;
+    border-radius:50%;
+    margin-bottom:18px;
+    position:relative;
+  }
+  .mv-mission{
+    background:radial-gradient(circle at 35% 35%, var(--saffron), var(--saffron-deep));
+  }
+  .mv-mission::after{
+    content:"";
+    position:absolute;
+    inset:11px;
+    border:2px solid rgba(255,255,255,0.75);
+    border-radius:50%;
+  }
+  .mv-vision{
+    background:radial-gradient(circle at 35% 35%, #2a9863, var(--emerald));
+  }
+  .mv-vision::after{
+    content:"";
+    position:absolute;
+    top:18px; left:8px; right:8px;
+    height:5px;
+    background:rgba(255,255,255,0.8);
+    border-radius:3px;
+  }
+  .mv-card h3{
+    font-size:21px;
+    color:var(--indigo-deep);
+    margin-bottom:12px;
+  }
+  .mv-card p{
+    font-size:15px;
+    line-height:1.75;
+    color:var(--ink-soft);
+  }
+
+  .goals-strip{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+  }
+  .goal-tile{
+    padding:26px 24px;
+    background:var(--paper);
+    border:1px solid var(--hairline);
+    border-radius:2px;
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .goal-tile:hover{
+    transform:translateY(-4px);
+    border-color:var(--saffron);
+    box-shadow:0 16px 30px -16px rgba(22,36,63,0.2);
+  }
+  .gt-num{
+    font-family:'Fraunces',serif;
+    font-size:26px;
+    font-weight:600;
+    color:rgba(22,36,63,0.18);
+    margin-bottom:10px;
+  }
+  .goal-tile h4{
+    font-size:15.5px;
+    color:var(--indigo-deep);
+    margin-bottom:8px;
+    font-family:'Hind',sans-serif;
+    font-weight:700;
+  }
+  .goal-tile p{
+    font-size:13.8px;
+    line-height:1.6;
+    color:var(--ink-soft);
+  }
+/* ===== PROGRAM CARDS ===== */
+  .levels{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+  .level-card{
+    background:var(--paper);
+    border:1px solid var(--hairline);
+    border-top:4px solid var(--saffron);
+    padding:30px 26px;
+    border-radius:2px;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .level-card:nth-child(2){border-top-color:var(--emerald);}
+  .level-card:nth-child(3){border-top-color:var(--indigo);}
+  .level-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 18px 34px -16px rgba(22,36,63,0.25);
+  }
+  .level-card .tag{
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--saffron-deep);
+    margin-bottom:14px;
+  }
+  .level-card h3{
+    font-size:21px;
+    color:var(--indigo-deep);
+    margin-bottom:10px;
+  }
+  .level-card p{
+    font-size:14.5px;
+    color:var(--ink-soft);
+    line-height:1.65;
+    margin-bottom:18px;
+  }
+  .level-card .fee{
+    font-family:'Fraunces',serif;
+    font-size:24px;
+    color:var(--indigo-deep);
+    font-weight:600;
+  }
+  .level-card .fee span{
+    font-size:13px;
+    color:var(--ink-soft);
+    font-weight:400;
+    font-family:'Hind',sans-serif;
+  }
+
+  /* ===== TIMELINE ===== */
+  .timeline-strip{
+    background:var(--indigo-deep);
+    color:#fff;
+  }
+  .timeline-strip .section-head h2{color:#fff;}
+  .timeline-strip .section-head p{color:rgba(255,255,255,0.7);}
+  .timeline-strip .eyebrow{color:var(--saffron);}
+  .tl-row{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:0;
+    position:relative;
+  }
+  .tl-row::before{
+    content:"";
+    position:absolute;
+    top:13px; left:0; right:0;
+    height:1px;
+    background:rgba(255,255,255,0.18);
+  }
+  .tl-item{
+    padding-right:24px;
+    position:relative;
+  }
+  .tl-item .dot{
+    width:13px; height:13px;
+    border-radius:50%;
+    background:var(--saffron);
+    border:3px solid var(--indigo-deep);
+    margin-bottom:18px;
+    position:relative;
+    z-index:2;
+  }
+  .tl-item .date{
+    font-family:'Fraunces',serif;
+    font-size:18px;
+    color:var(--saffron);
+    margin-bottom:6px;
+  }
+  .tl-item .desc{
+    font-size:14px;
+    color:rgba(255,255,255,0.78);
+    line-height:1.6;
+  }
+
+  .team-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+  }
+  .team-card{
+    background:var(--parchment);
+    border:1px solid var(--hairline);
+    border-left:4px solid var(--indigo);
+    padding:26px 24px;
+    border-radius:2px;
+  }
+  .team-card-muted{
+    border-left-color:var(--saffron);
+    background:repeating-linear-gradient(135deg, var(--parchment) 0 10px, #f4ecdb 10px 20px);
+  }
+  .tc-tag{
+    font-size:11.5px;
+    font-weight:700;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--saffron-deep);
+    margin-bottom:12px;
+  }
+  .team-card h4{
+    font-size:16.5px;
+    color:var(--indigo-deep);
+    margin-bottom:8px;
+    font-family:'Fraunces',serif;
+    font-weight:600;
+  }
+  .team-card p{
+    font-size:13.8px;
+    color:var(--ink-soft);
+    line-height:1.65;
+  }
+
+  /* ===== OUTREACH / WHY ===== */
+  .why-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+  }
+  .why-item{
+    display:flex;
+    gap:18px;
+    padding:24px;
+    background:var(--paper);
+    border:1px solid var(--hairline);
+  }
+  .why-item .num{
+    font-family:'Fraunces',serif;
+    font-size:22px;
+    color:var(--saffron-deep);
+    font-weight:600;
+    min-width:34px;
+  }
+  .why-item h4{
+    font-size:16px;
+    color:var(--indigo-deep);
+    margin-bottom:6px;
+  }
+  .why-item p{
+    font-size:14px;
+    color:var(--ink-soft);
+    line-height:1.6;
+  }
+
+  /* ===== GEOGRAPHY ===== */
+  .geo-grid{
+    display:grid;
+    grid-template-columns:1.2fr 0.8fr;
+    gap:60px;
+    align-items:center;
+  }
+  .geo-grid h2{
+    font-size:32px;
+    color:var(--indigo-deep);
+    margin-bottom:14px;
+  }
+  .geo-grid > div:first-child > p{
+    font-size:15.5px;
+    color:var(--ink-soft);
+    line-height:1.75;
+    margin-bottom:24px;
+  }
+  .geo-list{
+    list-style:none;
+  }
+  .geo-list li{
+    font-size:14.5px;
+    color:var(--ink-soft);
+    line-height:1.7;
+    padding:12px 0 12px 22px;
+    border-bottom:1px solid var(--hairline);
+    position:relative;
+  }
+  .geo-list li::before{
+    content:"";
+    position:absolute;
+    left:0; top:19px;
+    width:8px; height:8px;
+    background:var(--saffron);
+    border-radius:50%;
+  }
+  .geo-list li strong{color:var(--indigo-deep);}
+  .tehsil-card{
+    background:var(--indigo-deep);
+    color:#fff;
+    border-radius:4px;
+    padding:30px 28px;
+    box-shadow:0 24px 50px -20px rgba(22,36,63,0.4);
+  }
+  .tehsil-head{
+    font-family:'Fraunces',serif;
+    font-size:17px;
+    font-weight:600;
+    margin-bottom:18px;
+    padding-bottom:14px;
+    border-bottom:1px solid rgba(255,255,255,0.15);
+  }
+  .tehsil-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:11px 0;
+    font-size:14.5px;
+    color:rgba(255,255,255,0.85);
+    border-bottom:1px dashed rgba(255,255,255,0.12);
+  }
+  .tehsil-row:last-child{border-bottom:none;}
+  .dot-g{
+    width:9px; height:9px;
+    border-radius:50%;
+    background:var(--saffron);
+  }
+  .tehsil-foot{
+    margin-top:18px;
+    font-size:12px;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:rgba(255,255,255,0.55);
+    font-weight:600;
+  }
+
+  /* ===== CTA BAND ===== */
+  .cta-band{
+    background:linear-gradient(120deg, var(--emerald), #145c39);
+    color:#fff;
+    text-align:center;
+  }
+  .cta-band h2{
+    font-size:32px;
+    margin-bottom:14px;
+  }
+  .cta-band p{
+    font-size:16px;
+    color:rgba(255,255,255,0.85);
+    max-width:560px;
+    margin:0 auto 32px;
+    line-height:1.7;
+  }
+  .cta-band .btn-primary{
+    background:#fff;
+    color:var(--indigo-deep);
+  }
+  .cta-band .btn-primary:hover{background:var(--saffron); color:#19130a;}
+
+  /* ===== FOOTER ===== */
+  footer{
+    background:var(--indigo-deep);
+    color:rgba(255,255,255,0.7);
+    padding:56px 0 26px;
+    font-size:14px;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr;
+    gap:40px;
+    padding-bottom:36px;
+    border-bottom:1px solid rgba(255,255,255,0.12);
+  }
+  .footer-grid h5{
+    color:#fff;
+    font-family:'Fraunces',serif;
+    font-size:16px;
+    margin-bottom:16px;
+    font-weight:600;
+  }
+  .footer-grid ul{list-style:none;}
+  .footer-grid li{margin-bottom:9px;}
+  .footer-grid a:hover{color:var(--saffron);}
+  .footer-bottom{
+    display:flex;
+    justify-content:space-between;
+    padding-top:22px;
+    font-size:12.5px;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:900px){
+    nav ul{display:none;}
+    .hero-grid{grid-template-columns:1fr; text-align:left;}
+    .hero h1{font-size:36px;}
+    .hero-visual{margin-top:40px; justify-content:flex-start;}
+    .about-grid{grid-template-columns:1fr;}
+    .levels{grid-template-columns:1fr;}
+    .tl-row{grid-template-columns:1fr 1fr; row-gap:30px;}
+    .why-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;}
+    .medal-frame{width:260px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="top-ribbon">
+  <div class="wrap">
+    <span><span class="ribbon-flag"><span></span><span></span><span></span></span>Registered Educational Trust · Jaunpur District, Uttar Pradesh</span>
+    <span>Helpline: +91 XXXXX XXXXX &nbsp;|&nbsp; info@vidyapragatitrust.org</span>
+  </div>
+</div>
+
+<header class="main">
+  <div class="wrap">
+    <nav>
+      <div class="brand">
+        <div class="seal"></div>
+        <div class="brand-text">
+          <div class="name">Vidya Pragati Trust<br><span class="hindi">विद्या प्रगति ट्रस्ट</span></div>
+        </div>
+      </div>
+      <div class="nav-links-wrap">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#team">Our Team</a></li>
+          <li><a href="#timeline">Timeline</a></li>
+          <li><a href="#award">Award Ceremony</a></li>
+          <li><a href="#geography">Expansion</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="#register" class="nav-cta">Register Now</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Academic Year 2026 – 2027</span>
+        <h1>Empowering futures, <em>one student</em> at a time.</h1>
+        <div class="hindi-line">शिक्षा के माध्यम से भविष्य का निर्माण</div>
+        <p class="lede">Vidya Pragati Trust guides students from Class 6 to Postgraduate level across Jaunpur District — through structured career counselling, merit-based competitive examinations, and public recognition for academic excellence.</p>
+        <div class="hero-ctas">
+          <a href="#register" class="btn-primary">Register for 2026–27 →</a>
+          <a href="#programs" class="btn-ghost">Explore Programs</a>
+        </div>
+        <div class="hero-stats">
+          <div><div class="num">6–PG</div><div class="lab">Class 6 to Postgraduate</div></div>
+          <div><div class="num">12–15</div><div class="lab">Partner colleges, Jaunpur</div></div>
+          <div><div class="num">26 Jan</div><div class="lab">Republic Day Award Day</div></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="medal-frame">
+          <div class="medal-ring"></div>
+          <div class="ribbon-tag">Est. 2026</div>
+          <div class="goal-card">
+            <div class="goal-card-head">
+              <span class="seal-mini"></span>
+              <span>Our Mandate</span>
+            </div>
+            <div class="goal-card-body">
+              <div class="goal-row"><span class="gnum">01</span>Career guidance, Class 6 to Postgraduate</div>
+              <div class="goal-row"><span class="gnum">02</span>Merit-based competitive examinations</div>
+              <div class="goal-row"><span class="gnum">03</span>On-campus recognition for every topper</div>
+              <div class="goal-row"><span class="gnum">04</span>District-wide reach across Jaunpur</div>
+            </div>
+            <div class="goal-card-foot">Academic Year 2026 – 2027</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">About the Trust</span>
+      <h2>Bridging the gap between classroom learning and real opportunity.</h2>
+      <p>Vidya Pragati Trust is a registered educational trust dedicated to identifying and nurturing student talent from Class 6 through Postgraduate level — through structured career guidance, competitive examinations, and public recognition. Jaunpur District is the Trust's pilot ground for a model built to scale across Eastern Uttar Pradesh.</p>
+    </div>
+
+    <div class="mv-grid">
+      <div class="mv-card">
+        <div class="mv-icon mv-mission"></div>
+        <h3>Our Mission</h3>
+        <p>To empower students from Class 6 to Postgraduate level by providing accessible, affordable, and quality career guidance, facilitating competitive learning environments, and recognising academic excellence through transparent, merit-based awards.</p>
+      </div>
+      <div class="mv-card">
+        <div class="mv-icon mv-vision"></div>
+        <h3>Our Vision</h3>
+        <p>To become the most trusted educational support trust in Uttar Pradesh — enabling every student, regardless of socioeconomic background, to make informed career decisions and achieve their full potential.</p>
+      </div>
+    </div>
+
+    <div class="goals-strip">
+      <div class="goal-tile">
+        <div class="gt-num">01</div>
+        <h4>Bridge Guidance Gaps</h4>
+        <p>Give every student structured direction at the three transitions that matter most — Class 9–12, undergraduate, and postgraduate.</p>
+      </div>
+      <div class="goal-tile">
+        <div class="gt-num">02</div>
+        <h4>Reward Merit Transparently</h4>
+        <p>Run fair, examination-based assessment and recognise toppers, subject excellence, and career-readiness on a level playing field.</p>
+      </div>
+      <div class="goal-tile">
+        <div class="gt-num">03</div>
+        <h4>Build District-Wide Trust</h4>
+        <p>Earn institutional credibility in Jaunpur first — through MOUs, school visits, and visible on-ground presence — before scaling further.</p>
+      </div>
+      <div class="goal-tile">
+        <div class="gt-num">04</div>
+        <h4>Keep It Affordable</h4>
+        <p>Hold registration fees deliberately low (₹200–₹400) so cost is never the reason a student is left out.</p>
+      </div>
+      <div class="goal-tile">
+        <div class="gt-num">05</div>
+        <h4>Create Local Employment</h4>
+        <p>Recruit field staff directly from Jaunpur's own degree colleges, building a youth-led network with real ownership of the mission.</p>
+      </div>
+      <div class="goal-tile">
+        <div class="gt-num">06</div>
+        <h4>Build a Repeatable Model</h4>
+        <p>Treat Jaunpur as a proven pilot — collecting performance data to refine and scale the model across Eastern Uttar Pradesh from 2027–28.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="light" id="programs">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Program Structure</span>
+      <h2>One framework, every stage of a student's journey.</h2>
+      <p>From foundational years to postgraduate readiness, each level carries a modest registration fee — kept deliberately affordable so no student is priced out of guidance, examination, or recognition.</p>
+    </div>
+    <div class="levels">
+      <div class="level-card">
+        <div class="tag">Class 6 – 8</div>
+        <h3>Foundation Track</h3>
+        <p>Early exposure to structured learning habits, aptitude discovery, and the Trust's competitive examination format.</p>
+        <div class="fee">₹200 <span>/ student</span></div>
+      </div>
+      <div class="level-card">
+        <div class="tag">Class 9 – 12</div>
+        <h3>Stream &amp; Career Guidance</h3>
+        <p>Stream selection support (Science, Commerce, Arts), board exam readiness, and career pathway counselling.</p>
+        <div class="fee">₹300 <span>/ student</span></div>
+      </div>
+      <div class="level-card">
+        <div class="tag">Graduation &amp; Above</div>
+        <h3>Career-Ready Track</h3>
+        <p>Entrance exam guidance, sector awareness, UPSC/SSC/Banking preparation, and postgraduate career counselling.</p>
+        <div class="fee">₹400 <span>/ student</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="team">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Organisational Structure</span>
+      <h2>A small team, each owning one part of the mission.</h2>
+      <p>Every program the Trust runs is executed through five core functions — strategy, operations, technology, finance, and district-level outreach.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="tc-tag">Strategy</div>
+        <h4>Founder &amp; Strategic Director</h4>
+        <p>Sets the Trust's vision, approves the annual plan and budget, leads institutional partnerships and MOUs, and represents the Trust at ceremonies and media engagements.</p>
+      </div>
+      <div class="team-card">
+        <div class="tc-tag">Operations</div>
+        <h4>Operations Manager</h4>
+        <p>Coordinates on-ground activity across schools and colleges, supervises field staff, manages the registration and award-distribution calendar end to end.</p>
+      </div>
+      <div class="team-card">
+        <div class="tc-tag">Technology</div>
+        <h4>Technical Lead</h4>
+        <p>Builds and maintains the registration portal, admit-card system, mobile app, and the digital infrastructure behind every campaign.</p>
+      </div>
+      <div class="team-card">
+        <div class="tc-tag">Finance</div>
+        <h4>Accounts &amp; Finance Managers</h4>
+        <p>Manage all Trust income and expenditure, reconcile registration fees, and prepare the financial reports reviewed every month.</p>
+      </div>
+      <div class="team-card">
+        <div class="tc-tag">District Outreach</div>
+        <h4>District Level Coordinator</h4>
+        <p>The Trust's primary on-ground presence in Jaunpur — building relationships with institutions, supervising field staff, and running award-day logistics on every campus.</p>
+      </div>
+      <div class="team-card team-card-muted">
+        <div class="tc-tag">Hiring Now</div>
+        <h4>5–10 Field Executives</h4>
+        <p>Recruited directly from Jaunpur's partner degree colleges — building a youth-led, locally rooted execution network.</p>
+      </div>
+    </div>
+  </div>
+</section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Key Dates</span>
+      <h2>The path to Republic Day, 2027.</h2>
+      <p>Four milestones carry the entire academic year — registration, admit cards, examination, and the award ceremony held on every partner campus simultaneously.</p>
+    </div>
+    <div class="tl-row">
+      <div class="tl-item">
+        <div class="dot"></div>
+        <div class="date">10 Dec 2026</div>
+        <div class="desc">Online registration opens — 31-day window across all participating institutions.</div>
+      </div>
+      <div class="tl-item">
+        <div class="dot"></div>
+        <div class="date">15 Jan 2027</div>
+        <div class="desc">Admit cards go live for download on the portal and the Trust's mobile app.</div>
+      </div>
+      <div class="tl-item">
+        <div class="dot"></div>
+        <div class="date">17 Jan 2027</div>
+        <div class="desc">Examination day at every degree college venue across Jaunpur District.</div>
+      </div>
+      <div class="tl-item">
+        <div class="dot"></div>
+        <div class="date">26 Jan 2027</div>
+        <div class="desc">Republic Day Award Ceremony — held on every campus, not a single central venue.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="light" id="award">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Award Distribution</span>
+      <h2>Recognition delivered to the student — not the other way around.</h2>
+      <p>Vidya Pragati Trust does not hold one central ceremony. Instead, Trust representatives personally visit every participating school and college on Republic Day, so each student receives their award on their own campus, in front of their own teachers.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="num">01</div>
+        <div><h4>District Topper</h4><p>The highest scorer across each academic level, district-wide.</p></div>
+      </div>
+      <div class="why-item">
+        <div class="num">02</div>
+        <div><h4>School / College Topper</h4><p>Top performer within each individual partner institution.</p></div>
+      </div>
+      <div class="why-item">
+        <div class="num">03</div>
+        <div><h4>Subject Excellence</h4><p>Outstanding performance recognised in individual subject areas.</p></div>
+      </div>
+      <div class="why-item">
+        <div class="num">04</div>
+        <div><h4>Career Ready &amp; Participation</h4><p>Awarded for career guidance assessments, and to every registered student who appeared.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="geo light" id="geography">
+  <div class="wrap geo-grid">
+    <div>
+      <span class="eyebrow">Geographic Focus</span>
+      <h2>Deep roots in Jaunpur, before going wider.</h2>
+      <p>In its inaugural year, the Trust concentrates its entire operational capacity on one district — for deeper impact, efficient use of resources, and a proven model before scaling.</p>
+      <ul class="geo-list">
+        <li><strong>2026–2027:</strong> Full coverage of Jaunpur District's five tehsils — Jaunpur, Shahganj, Mungra Badshahpur, Kerakat, and Machhli Shahar.</li>
+        <li><strong>Post-2027:</strong> Expansion into Varanasi, Azamgarh, Ghazipur, Sultanpur and other Eastern Uttar Pradesh districts.</li>
+        <li><strong>Network growth:</strong> From 10–15 partner colleges to 50+ institutions across the region.</li>
+        <li><strong>Platform growth:</strong> A full digital platform enabling multi-district registration and examinations simultaneously.</li>
+      </ul>
+    </div>
+    <div class="tehsil-card">
+      <div class="tehsil-head">Jaunpur District — 5 Tehsils</div>
+      <div class="tehsil-list">
+        <div class="tehsil-row"><span>Jaunpur</span><span class="dot-g"></span></div>
+        <div class="tehsil-row"><span>Shahganj</span><span class="dot-g"></span></div>
+        <div class="tehsil-row"><span>Mungra Badshahpur</span><span class="dot-g"></span></div>
+        <div class="tehsil-row"><span>Kerakat</span><span class="dot-g"></span></div>
+        <div class="tehsil-row"><span>Machhli Shahar</span><span class="dot-g"></span></div>
+      </div>
+      <div class="tehsil-foot">Full coverage targeted by 10 January 2027</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" id="register">
+  <div class="wrap">
+    <h2>Registration for 2026–2027 opens 10 December.</h2>
+    <p>Join students across Jaunpur, Shahganj, Mungra Badshahpur, Kerakat and Machhli Shahar in the Trust's first district-wide program.</p>
+    <a href="#contact" class="btn-primary">Get Registration Updates →</a>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h5>Vidya Pragati Trust</h5>
+        <p style="max-width:300px; line-height:1.7;">A registered educational trust empowering students from Class 6 to Postgraduate level across Jaunpur District, Uttar Pradesh.</p>
+      </div>
+      <div>
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="#about">About the Founder</a></li>
+          <li><a href="#programs">Program &amp; Fees</a></li>
+          <li><a href="#timeline">Key Dates</a></li>
+          <li><a href="#award">Award Ceremony</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <ul>
+          <li>Jaunpur, Uttar Pradesh, India</li>
+          <li>info@vidyapragatitrust.org</li>
+          <li>+91 </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Vidya Pragati Trust. All rights reserved.</span>
+      <span>Academic Year 2026–2027 · Empowering Futures Through Education</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

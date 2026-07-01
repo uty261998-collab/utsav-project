@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Mentors - UtsavPath</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Fraunces:opsz,wght@9..144,300..700&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--saffron:#FF9933; --indigo-deep:#1F2C5C; --emerald:#138808; --paper:#F9F7F4;}
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:'Hind', sans-serif; color:var(--indigo-deep); background:var(--paper);}
+  .wrap{max-width:1200px; margin:0 auto; padding:0 20px;}
+
+  header.main{background:#fff; border-bottom:1px solid #e0e0e0; padding:20px 0;}
+  nav{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:15px;}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:700;}
+  .brand a{color:var(--indigo-deep); text-decoration:none;}
+
+  .hero-mentors{background:linear-gradient(135deg, var(--saffron), var(--indigo-deep)); color:#fff; padding:60px 20px; text-align:center;}
+  .hero-mentors h1{font-size:clamp(28px, 5vw, 48px); margin-bottom:15px; font-family:'Fraunces', serif;}
+  .hero-mentors p{font-size:18px; max-width:600px; margin:0 auto;}
+
+  .mentors-section{padding:60px 20px;}
+
+  /* Controls bar */
+  .controls{display:flex; flex-wrap:wrap; gap:15px; align-items:center; justify-content:space-between; margin-bottom:35px; background:#fff; border:1px solid #e0e0e0; border-radius:10px; padding:18px 20px;}
+  .controls-left{display:flex; flex-wrap:wrap; gap:12px; flex:1;}
+  .search-box{flex:1; min-width:200px; position:relative;}
+  .search-box input{width:100%; padding:10px 14px; border:1px solid #ddd; border-radius:6px; font-family:'Hind',sans-serif; font-size:14px;}
+  .search-box input:focus{outline:2px solid var(--saffron); border-color:var(--saffron);}
+  select{padding:10px 14px; border:1px solid #ddd; border-radius:6px; font-family:'Hind',sans-serif; font-size:14px; background:#fff; color:var(--indigo-deep); cursor:pointer;}
+  select:focus{outline:2px solid var(--saffron);}
+
+  .result-count{font-size:14px; color:#666; margin-bottom:20px;}
+
+  .mentors-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:30px;}
+
+  .mentor-card{background:#fff; border:1px solid #e0e0e0; border-radius:8px; padding:30px; text-align:center; transition:box-shadow 0.3s ease, transform 0.2s ease;}
+  .mentor-card:hover{box-shadow:0 8px 24px rgba(31, 44, 92, 0.15); transform:translateY(-2px);}
+
+  .mentor-avatar{width:72px; height:72px; border-radius:50%; background:linear-gradient(135deg, var(--saffron), var(--indigo-deep)); color:#fff; font-weight:700; font-size:24px; display:flex; align-items:center; justify-content:center; margin:0 auto 16px;}
+
+  .mentor-card h3{color:var(--saffron); margin-bottom:6px; font-size:20px;}
+  .mentor-card .role{color:#666; margin-bottom:10px; font-size:14px;}
+
+  .rating{display:flex; align-items:center; justify-content:center; gap:6px; margin-bottom:14px; font-size:14px; color:var(--indigo-deep);}
+  .rating .stars{color:var(--saffron); letter-spacing:1px;}
+  .rating .count{color:#999; font-size:13px;}
+
+  .mentor-card .expertise{color:var(--indigo-deep); font-weight:600; margin-bottom:18px; font-size:13px; line-height:1.5;}
+
+  .trust-badge{display:inline-flex; align-items:center; gap:5px; background:#fff3e3; color:var(--indigo-deep); padding:4px 12px; border-radius:14px; font-size:12px; font-weight:600; margin-bottom:14px;}
+  .trust-badge .star{color:var(--saffron);}
+
+  .video-indicator{display:inline-flex; align-items:center; gap:5px; font-size:12px; color:var(--emerald); font-weight:600; margin-bottom:10px;}
+  .video-indicator::before{content:"▶"; font-size:10px;}
+
+  .view-profile-btn{display:inline-block; padding:10px 24px; background:var(--indigo-deep); color:#fff; text-decoration:none; border-radius:6px; font-weight:600; font-size:14px; transition:background 0.2s ease;}
+  .view-profile-btn:hover{background:var(--saffron);}
+
+  .no-results{text-align:center; padding:60px 20px; color:#888; grid-column:1/-1;}
+
+  .pagination{display:flex; justify-content:center; gap:10px; margin-top:40px;}
+  .pagination button{padding:8px 16px; border:1px solid #ddd; background:#fff; border-radius:6px; cursor:pointer; font-family:'Hind',sans-serif;}
+  .pagination button.active{background:var(--indigo-deep); color:#fff; border-color:var(--indigo-deep);}
+  .pagination button:disabled{opacity:0.4; cursor:not-allowed;}
+
+  @media (max-width:768px){
+    .mentors-grid{grid-template-columns:1fr;}
+    .controls{flex-direction:column; align-items:stretch;}
+    .controls-left{flex-direction:column;}
+  }
+</style>
+
+  </head>
+<body>
+
+<header class="main">
+  <div class="wrap">
+    <nav>
+      <div class="brand">
+        <a href="./website.html">← Back to Home</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="hero-mentors">
+  <div class="wrap">
+    <h1>Our Expert Mentors</h1>
+    <p>Career Counselling &amp; Admission Guidance Experts - UtsavPath</p>
+  </div>
+</section>
+
+<section class="mentors-section">
+  <div class="wrap">
+
+    <div class="controls">
+      <div class="controls-left">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Search mentors by name..." onkeyup="renderMentors()">
+        </div>
+        <select id="expertiseFilter" onchange="renderMentors()">
+          <option value="">All Categories</option>
+          <option value="career">Career Counselling</option>
+          <option value="admission">College Admissions / CUET</option>
+          <option value="scholarship">Scholarship Guidance</option>
+          <option value="pg">Postgrad (PG) Counselling</option>
+        </select>
+        <select id="sortBy" onchange="renderMentors()">
+          <option value="rating">Top Rated First</option>
+          <option value="name">Name (A-Z)</option>
+        </select>
+      </div>
+    </div>
+    
+    <div class="result-count" id="resultCount">Showing 0 mentors</div>
+    <div class="mentors-grid" id="mentorsGrid"></div>
+    <div class="pagination" id="pagination"></div>
+
+  </div>
+</section>
+
+<script>
+  // ---- CONFIG ----
+  // Set to your Spring Boot endpoint, e.g. "http://localhost:8080/api/mentors"
+  // Leave as null to use the placeholder data below until your backend is ready.
+  const API_URL = 'http://localhost:8080/api/mentors';
+
+  // ---- PLACEHOLDER DATA (used until API_URL is set) ----
+  const placeholderMentors = [
+    { id: 1, fullName: "Priya Yadav", role: "Expert in Career Counselling", expertise: "Class 6-12, Stream Selection", category: "career", avgRating: 4.8, totalReviews: 32, introVideoUrl: null },
+    { id: 2, fullName: "Utsav ", role: "Admission Counselling Specialist", expertise: "CUET UG/PG, College Selection", category: "admission", avgRating: 4.6, totalReviews: 18, introVideoUrl: null },
+    { id: 3, fullName: "Depanjali Kushwaha", role: "Academic & Career Guide", expertise: "Scholarship Guidance, District Outreach", category: "scholarship", avgRating: 4.9, totalReviews: 27, introVideoUrl: null },
+    { id: 4, fullName: "Nidhi ", role: "Professional Development Coach", expertise: "PG Programs, Career Planning", category: "pg", avgRating: 4.5, totalReviews: 14, introVideoUrl: null }
+  ];
+
+  let allMentors = [];
+  const PAGE_SIZE = 6;
+  let currentPage = 1;
+
+  async function loadMentors() {
+    if (API_URL) {
+      try {
+        const res = await fetch(API_URL);
+        const data = await res.json();
+        const raw = data.content || data; // handles Spring Page<> or plain array
+        allMentors = raw.map(m => ({
+          ...m,
+          role: m.expertise || 'Mentor',
+          category: deriveCategoryFromExpertise(m.expertise),
+          introVideoUrl: m.videoFileName ? `http://localhost:8080/uploads/${m.videoFileName}` : (m.videoUrl || null),
+          photoUrl: m.photoName ? `http://localhost:8080/uploads/${m.photoName}` : null
+        }));
+      } catch (err) {
+        console.error("Failed to load mentors from API, using placeholder data.", err);
+        allMentors = placeholderMentors;
+      }
+    } else {
+      allMentors = placeholderMentors;
+    }
+    renderMentors();
+  }
+
+  function deriveCategoryFromExpertise(expertise) {
+    if (!expertise) return '';
+    const e = expertise.toLowerCase();
+    if (e.includes('career')) return 'career';
+    if (e.includes('cuet') || e.includes('admission') || e.includes('college')) return 'admission';
+    if (e.includes('scholarship')) return 'scholarship';
+    if (e.includes('pg') || e.includes('postgrad')) return 'pg';
+    return '';
+  }
+
+  function getInitials(name) {
+    return name.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
+  }
+
+  function renderStars(rating) {
+    const full = Math.round(rating);
+    return "★".repeat(full) + "☆".repeat(5 - full);
+  }
+
+  function applyFiltersAndSort() {
+    const search = document.getElementById("searchInput").value.toLowerCase();
+    const category = document.getElementById("expertiseFilter").value;
+    const sortBy = document.getElementById("sortBy").value;
+
+    let result = allMentors.filter(m => {
+      const matchesSearch = m.fullName.toLowerCase().includes(search);
+      const matchesCategory = !category || m.category === category;
+      return matchesSearch && matchesCategory;
+    });
+
+    if (sortBy === "rating") result.sort((a, b) => b.avgRating - a.avgRating);
+    else if (sortBy === "name") result.sort((a, b) => a.fullName.localeCompare(b.fullName));
+    else if (sortBy === "reviews") result.sort((a, b) => b.totalReviews - a.totalReviews);
+
+    return result;
+  }
+
+  function renderMentors() {
+    const filtered = applyFiltersAndSort();
+    const grid = document.getElementById("mentorsGrid");
+    const resultCount = document.getElementById("resultCount");
+    const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+    if (currentPage > totalPages) currentPage = totalPages;
+
+    resultCount.textContent = filtered.length + " mentor" + (filtered.length !== 1 ? "s" : "") + " found";
+
+    if (filtered.length === 0) {
+      grid.innerHTML = '<div style="width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:40px 20px; text-align:center; background:#fff; border-radius:16px; border:1px dashed rgba(31,44,92,0.15); grid-column:1/-1;"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--saffron)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:16px; opacity:0.8;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><h4 style="font-family:\'Fraunces\',serif; font-size:20px; color:var(--indigo-deep); margin-bottom:8px;">No mentors found</h4><p style="color:var(--ink-soft); font-size:15px; margin:0;">No mentors match your search. Try a different filter.</p></div>';
+      document.getElementById("pagination").innerHTML = "";
+      return;
+    }
+
+    const start = (currentPage - 1) * PAGE_SIZE;
+    const pageItems = filtered.slice(start, start + PAGE_SIZE);
+
+    grid.innerHTML = pageItems.map(m => `
+      <div class="mentor-card">
+        <div class="mentor-avatar">${m.photoUrl ? `<img src="${m.photoUrl}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">` : getInitials(m.fullName)}</div>
+        <h3>${m.fullName}</h3>
+        <p class="role">${m.role}</p>
+        <div class="trust-badge"><span class="star">★</span> Rated ${m.avgRating.toFixed(1)}+</div>
+        <div class="rating">
+          <span class="stars">${renderStars(m.avgRating)}</span>
+          <span>${m.avgRating.toFixed(1)}</span>
+          <span class="count">(${m.totalReviews})</span>
+        </div>
+        ${m.introVideoUrl ? `<a href="${m.introVideoUrl}" target="_blank" class="video-indicator" style="text-decoration:none; cursor:pointer;">Intro video available</a>` : ''}
+        <p class="expertise">Specialization: ${m.expertise}</p>
+        <a class="view-profile-btn" href="./mentor-profile.html?id=${m.id}">View Profile</a>
+      </div>
+    `).join("");
+
+    renderPagination(totalPages);
+  }
+
+  function renderPagination(totalPages) {
+    const pagination = document.getElementById("pagination");
+    if (totalPages <= 1) { pagination.innerHTML = ""; return; }
+
+    let html = `<button ${currentPage === 1 ? "disabled" : ""} onclick="goToPage(${currentPage - 1})">Prev</button>`;
+    for (let i = 1; i <= totalPages; i++) {
+      html += `<button class="${i === currentPage ? "active" : ""}" onclick="goToPage(${i})">${i}</button>`;
+    }
+    html += `<button ${currentPage === totalPages ? "disabled" : ""} onclick="goToPage(${currentPage + 1})">Next</button>`;
+    pagination.innerHTML = html;
+  }
+
+  function goToPage(page) {
+    currentPage = page;
+    renderMentors();
+  }
+
+  document.getElementById("searchInput").addEventListener("input", () => { currentPage = 1; renderMentors(); });
+  document.getElementById("expertiseFilter").addEventListener("change", () => { currentPage = 1; renderMentors(); });
+  document.getElementById("sortBy").addEventListener("change", renderMentors);
+
+  loadMentors();
+</script>
+
+</body>
+</html>

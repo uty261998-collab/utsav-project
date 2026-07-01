@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Submit Success Story | UtsavPath</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Hind:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css" />
+  <style>
+    .form-wrap {
+      max-width: 600px;
+      margin: 100px auto;
+      background: var(--paper);
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      border-top: 4px solid var(--saffron);
+    }
+    .form-group {
+      margin-bottom: 24px;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--indigo-deep);
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--hairline);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 15px;
+    }
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--saffron);
+      box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.2);
+    }
+  </style>
+</head>
+<body>
+  
+  <header class="navbar">
+    <div class="wrap nav-wrap">
+      <a href="./website.html" class="logo">Utsav<span>Path</span></a>
+      <a href="./website.html" class="btn-primary" style="padding: 10px 20px; font-size: 14px;">Back to Home</a>
+    </div>
+  </header>
+
+  <div class="form-wrap">
+    <div style="text-align:center; margin-bottom: 30px;">
+      <h2 style="font-family:'Fraunces', serif; color:var(--indigo-deep); font-size: 32px; margin-bottom: 10px;">Share Your Success</h2>
+      <p style="color:var(--ink-soft);">Did UtsavPath help you achieve your goals? Submit your story and inspire others!</p>
+    </div>
+
+    <form id="storyForm">
+      <div class="form-group">
+        <label for="studentName">Full Name</label>
+        <input type="text" id="studentName" required placeholder="e.g. Aditi Sharma" />
+      </div>
+      <div class="form-group">
+        <label for="studentDetails">Course / College Details</label>
+        <input type="text" id="studentDetails" required placeholder="e.g. B.Tech CS, Lucknow University" />
+      </div>
+      <div class="form-group">
+        <label for="achievementTag">Achievement Tag</label>
+        <input type="text" id="achievementTag" required placeholder="e.g. CUET UG Top Scorer" />
+      </div>
+      <div class="form-group">
+        <label for="story">Your Story</label>
+        <textarea id="story" required placeholder="Tell us how UtsavPath helped you..."></textarea>
+      </div>
+      <button type="submit" class="btn-primary" style="width: 100%; padding: 14px; font-size: 16px; border:none; cursor:pointer;">Submit Story</button>
+    </form>
+    <p id="responseMsg" style="text-align:center; margin-top: 20px; font-weight:600;"></p>
+  </div>
+
+  <script>
+    document.getElementById('storyForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector('button');
+      btn.disabled = true;
+      btn.innerText = 'Submitting...';
+
+      const data = {
+        studentName: document.getElementById('studentName').value,
+        studentDetails: document.getElementById('studentDetails').value,
+        achievementTag: document.getElementById('achievementTag').value,
+        story: document.getElementById('story').value
+      };
+
+      try {
+        const res = await fetch('http://localhost:8080/api/stories/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+
+        if (res.ok) {
+          document.getElementById('responseMsg').innerText = "Thank you! Your story has been submitted and is pending review.";
+          document.getElementById('responseMsg').style.color = "var(--emerald)";
+          e.target.reset();
+        } else {
+          document.getElementById('responseMsg').innerText = "Failed to submit story. Please try again.";
+          document.getElementById('responseMsg').style.color = "red";
+        }
+      } catch (err) {
+        document.getElementById('responseMsg').innerText = "Error connecting to server.";
+        document.getElementById('responseMsg').style.color = "red";
+      }
+      
+      btn.disabled = false;
+      btn.innerText = 'Submit Story';
+    });
+  </script>
+</body>
+</html>

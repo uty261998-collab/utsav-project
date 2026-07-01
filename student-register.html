@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration - UtsavPath</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Fraunces:opsz,wght@9..144,300..700&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+  :root{
+    --indigo: #16243F;
+    --indigo-deep: #0E1830;
+    --saffron: #E0832E;
+    --emerald: #1C7A4D;
+    --paper: #FFFFFF;
+    --parchment: #FBF6EC;
+    --ink: #1B1B1B;
+    --ink-soft: #4B4F58;
+    --hairline: rgba(22,36,63,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:'Hind',sans-serif; background:var(--parchment); color:var(--ink);}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1040px; margin:0 auto; padding:32px;}
+  .page-head{padding:28px 0 20px;}
+  .page-head h1{font-family:'Fraunces',serif; font-size:38px; color:var(--indigo); line-height:1.1; margin-bottom:14px;}
+  .page-head p{font-size:16px; color:var(--ink-soft); line-height:1.75; max-width:780px;}
+  .banner{background:linear-gradient(120deg, rgba(22,36,63,0.96), rgba(28,122,77,0.95)); color:#fff; border-radius:12px; padding:28px; margin-bottom:24px;}
+  .banner h2{font-size:24px; margin-bottom:10px;}
+  .banner p{font-size:15px; line-height:1.7;}
+  .student-form{background:var(--paper); border:1px solid var(--hairline); border-radius:12px; padding:30px; box-shadow:0 18px 40px rgba(22,36,63,0.08);}
+  .section-title{font-size:16px; font-weight:700; color:var(--indigo); margin:10px 0 14px;}
+  .form-grid{display:grid; gap:16px;}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .form-row.full{grid-template-columns:1fr;}
+  label{display:block; font-size:14px; font-weight:700; color:var(--indigo); margin-bottom:8px;}
+  input, select, textarea{width:100%; padding:13px 14px; border:1px solid var(--hairline); border-radius:8px; font-size:15px; color:var(--ink); background:#fff;}
+  textarea{min-height:120px; resize:vertical;}
+  .upload-note{font-size:13px; color:var(--ink-soft); margin-top:6px;}
+  .checkbox-row{display:flex; align-items:flex-start; gap:10px; margin-top:16px;}
+  .checkbox-row input{width:auto; margin-top:3px;}
+  .submit-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-top:24px;}
+  .btn-primary{background:var(--saffron); color:#19130a; padding:14px 28px; border-radius:6px; font-weight:700; display:inline-block; border:none; cursor:pointer;}
+  .btn-primary:hover{background:#f0954a;}
+  .secondary-link{font-size:14px; color:var(--indigo);}
+  .note-box{margin-top:22px; background:rgba(28,122,77,0.08); border-left:4px solid var(--emerald); padding:16px 18px; border-radius:8px; color:var(--ink-soft);}
+  .modal-overlay{position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(22,36,63,0.8); display:none; align-items:center; justify-content:center; z-index:999; backdrop-filter: blur(4px);}
+  .modal-box{background:var(--paper); padding:40px; border-radius:12px; max-width:400px; width:90%; text-align:center; box-shadow:0 24px 48px rgba(0,0,0,0.2);}
+  .modal-box h3{font-family:'Fraunces',serif; font-size:24px; color:var(--indigo); margin-bottom:12px;}
+  .modal-box p{color:var(--ink-soft); margin-bottom:24px; line-height:1.6;}
+  .modal-box .btn-primary{width:100%; text-decoration:none; display:inline-block; text-align:center;}
+  @media (max-width:860px){.form-row{grid-template-columns:1fr;}}
+</style>
+
+  </head>
+<body>
+  <div id="successModal" class="modal-overlay">
+    <div class="modal-box">
+      <i class="ti ti-circle-check" style="font-size: 64px; color: var(--emerald); margin-bottom: 16px; display: inline-block;"></i>
+      <h3>Registration Successful!</h3>
+      <p>Your student account has been created successfully. You can now log in to access your dashboard.</p>
+      <a href="student-dashboard.html" class="btn-primary">Login Now</a>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="page-head">
+      <h1>Student Registration</h1>
+      <p>Register with UtsavPath to receive guidance for career planning, college admission counselling, CUET preparation support, and scholarship opportunities.</p>
+    </div>
+
+    <div class="banner">
+      <h2>Start your journey with trusted guidance</h2>
+      <p>Fill in your details below. Our counselling team will contact you with the next steps for your personalised support.</p>
+    </div>
+
+    <form id="student-form" class="student-form" method="post" enctype="multipart/form-data">
+      <input type="hidden" name="dob" value="2000-01-01">
+      <div class="section-title">Student details</div>
+      <div class="form-grid">
+        <div class="form-row">
+          <div>
+            <label for="student-name">Full name</label>
+            <input id="student-name" name="name" type="text" placeholder="Your full name" required>
+          </div>
+          <div>
+            <label for="student-gender">Gender</label>
+            <select id="student-gender" name="gender" required>
+              <option value="">Select</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+              <option>Prefer not to say</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label for="student-class">Current class / level</label>
+            <select id="student-class" name="classLevel" required>
+              <option value="">Select</option>
+              <option>Class 6</option>
+              <option>Class 7</option>
+              <option>Class 8</option>
+              <option>Class 9</option>
+              <option>Class 10</option>
+              <option>Class 11</option>
+              <option>Class 12</option>
+              <option>Undergraduate</option>
+              <option>Postgraduate</option>
+            </select>
+          </div>
+          <div>
+            <label for="student-school">School / college name</label>
+            <input id="student-school" name="schoolCollege" type="text" placeholder="Enter school or college name">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label for="student-board">Board / university</label>
+            <input id="student-board" name="boardUniversity" type="text" placeholder="e.g. CBSE, UP Board, University name">
+          </div>
+          <div>
+            <label for="student-city">City / district</label>
+            <input id="student-city" name="city" type="text" placeholder="Your city or district" required>
+          </div>
+        </div>
+
+        <div class="section-title">Contact & Account Details</div>
+        <div class="form-row">
+          <div>
+            <label for="student-phone">Student phone</label>
+            <input id="student-phone" name="studentPhone" type="tel" placeholder="Mobile number" required>
+          </div>
+          <div>
+            <label for="student-email">Email address</label>
+            <input id="student-email" name="email" type="email" placeholder="Email address" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="student-password">Password</label>
+            <div style="position:relative;">
+              <input id="student-password" name="password" type="password" placeholder="Min 8 characters" required style="padding-right: 40px;">
+              <button type="button" onclick="toggleStudentPassword('student-password', this)" style="position:absolute; right:12px; top:13px; background:none; border:none; color:var(--ink-soft); cursor:pointer;"><i class="ti ti-eye"></i></button>
+            </div>
+          </div>
+          <div>
+            <label for="student-confirm">Confirm Password</label>
+            <div style="position:relative;">
+              <input id="student-confirm" name="confirmPassword" type="password" placeholder="Confirm your password" required style="padding-right: 40px;">
+              <button type="button" onclick="toggleStudentPassword('student-confirm', this)" style="position:absolute; right:12px; top:13px; background:none; border:none; color:var(--ink-soft); cursor:pointer;"><i class="ti ti-eye"></i></button>
+            </div>
+            <div id="passwordMismatch" style="color:#ef4444; font-size:13px; font-weight:600; margin-top:6px; display:none;">Passwords do not match!</div>
+          </div>
+        </div>
+
+        <div class="section-title">Support needed</div>
+        <div class="form-row full">
+          <div>
+            <label for="student-service">Service interested in</label>
+            <select id="student-service" name="service" required>
+              <option value="">Select</option>
+              <option>Career counselling</option>
+              <option>College counselling & CUET guidance</option>
+              <option>Scholarship award guidance</option>
+              <option>All of the above</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row full">
+          <div>
+            <label for="student-goals">Your goals / concerns</label>
+            <textarea id="student-goals" name="goals" placeholder="Tell us about your academic goals, career interests, or concerns"></textarea>
+          </div>
+        </div>
+
+        <div class="form-row full">
+          <div>
+            <label for="student-doc">Upload marksheet / document (optional)</label>
+            <input id="student-doc" name="document" type="file">
+            <div class="upload-note">Optional: upload a recent marksheet, admit card, or any relevant document.</div>
+          </div>
+        </div>
+
+        <div class="checkbox-row">
+          <input id="student-consent" name="consent" type="checkbox" required>
+          <label for="student-consent" style="margin:0; font-weight:500;">I agree to share my information with UtsavPath for counselling and registration support.</label>
+        </div>
+      </div>
+
+      <div class="submit-row">
+        <button type="submit" class="btn-primary">Submit registration</button>
+        <a href="website.html" class="secondary-link">Back to home</a>
+      </div>
+
+      <div class="note-box">
+        <strong>Note:</strong> After submission, our team will review your registration and contact you shortly with the next steps for counselling, admission guidance, or scholarship support.
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function toggleStudentPassword(id, btn) {
+      const pwd = document.getElementById(id);
+      const icon = btn.querySelector('i');
+      if(pwd.type === 'password') { pwd.type = 'text'; icon.className = 'ti ti-eye-off'; }
+      else { pwd.type = 'password'; icon.className = 'ti ti-eye'; }
+    }
+
+    const pwdInput = document.getElementById('student-password');
+    const confirmInput = document.getElementById('student-confirm');
+    const mismatchWarning = document.getElementById('passwordMismatch');
+
+    function checkMismatch() {
+      if(pwdInput.value && confirmInput.value && pwdInput.value !== confirmInput.value) {
+        mismatchWarning.style.display = 'block';
+      } else {
+        mismatchWarning.style.display = 'none';
+      }
+    }
+    pwdInput.addEventListener('input', checkMismatch);
+    confirmInput.addEventListener('input', checkMismatch);
+
+    const form = document.getElementById('student-form');
+    const noteBox = document.querySelector('.note-box');
+    
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalText = submitBtn.textContent;
+      
+      try {
+        submitBtn.textContent = 'Submitting...';
+        submitBtn.disabled = true;
+        
+        const res = await fetch(`http://localhost:8080/api/students/register`, {
+          method: 'POST',
+          body: formData,
+          mode: 'cors'
+        });
+        
+        const data = await res.json();
+        
+        if (res.ok && data.success) {
+          form.reset();
+          document.getElementById('successModal').style.display = 'flex';
+        } else {
+          noteBox.innerHTML = '<strong>Error:</strong> ' + (data.message || 'Failed to submit registration. Please try again.');
+          noteBox.style.backgroundColor = 'rgba(220,53,69,0.15)';
+          noteBox.style.borderLeftColor = '#dc3545';
+        }
+      } catch (err) {
+        console.error(err);
+        noteBox.innerHTML = '<strong>Error:</strong> Network error. Make sure the backend is running.';
+        noteBox.style.backgroundColor = 'rgba(220,53,69,0.15)';
+        noteBox.style.borderLeftColor = '#dc3545';
+      } finally {
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mentor Profile - UtsavPath</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--saffron:#FF9933; --indigo-deep:#1F2C5C; --emerald:#138808; --paper:#F9F7F4;}
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:'Hind', sans-serif; color:var(--indigo-deep); background:var(--paper);}
+  .wrap{max-width:900px; margin:0 auto; padding:0 20px;}
+
+  header.main{background:#fff; border-bottom:1px solid #e0e0e0; padding:20px 0;}
+  nav{display:flex; align-items:center; justify-content:space-between;}
+  .brand a{color:var(--indigo-deep); text-decoration:none; font-weight:700;}
+
+  .profile-section{padding:50px 20px;}
+
+  .profile-header{display:flex; gap:24px; align-items:center; margin-bottom:30px; flex-wrap:wrap;}
+  .mentor-avatar-lg{width:96px; height:96px; border-radius:50%; background:linear-gradient(135deg, var(--saffron), var(--indigo-deep)); color:#fff; font-weight:700; font-size:32px; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .profile-header h1{font-family:'Fraunces', serif; font-size:32px; margin-bottom:6px;}
+  .profile-header .role{color:#666; font-size:16px;}
+
+  .rating-row{display:flex; align-items:center; gap:8px; margin-top:8px; font-size:15px;}
+  .rating-row .stars{color:var(--saffron); letter-spacing:1px;}
+  .rating-row .count{color:#999;}
+
+  .video-card{background:#000; border-radius:12px; overflow:hidden; margin-bottom:30px; aspect-ratio:16/9; position:relative; cursor:default;}
+  .video-card video, .video-card iframe{width:100%; height:100%; display:block; object-fit:contain; border:none;}
+  .video-placeholder{width:100%; height:100%; display:flex; align-items:center; justify-content:center; color:#fff; background:linear-gradient(135deg, var(--saffron), var(--indigo-deep)); font-size:15px; text-align:center; padding:20px;}
+  .video-thumb-wrap{position:relative; width:100%; height:100%;}
+  .video-thumb-wrap img{width:100%; height:100%; object-fit:cover; display:block;}
+  .play-btn{position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:64px; height:64px; border-radius:50%; background:rgba(255,255,255,0.92); display:flex; align-items:center; justify-content:center; transition:transform 0.2s ease; cursor:pointer;}
+  .play-btn::after{content:""; border-style:solid; border-width:12px 0 12px 20px; border-color:transparent transparent transparent var(--indigo-deep); margin-left:4px;}
+  .video-thumb-wrap:hover .play-btn{transform:translate(-50%,-50%) scale(1.08);}
+  .video-label{position:absolute; bottom:12px; left:14px; color:#fff; font-size:13px; font-weight:600; text-shadow:0 1px 3px rgba(0,0,0,0.6); z-index:10;}
+
+  /* Carousel Styles */
+  .carousel-slide {
+    position: absolute; inset: 0; opacity: 0; transition: opacity 0.4s ease; z-index:1;
+  }
+  .carousel-slide.active {
+    opacity: 1; z-index: 2;
+  }
+  .carousel-slide img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .carousel-controls {
+    position: absolute; bottom: 16px; right: 16px; display: flex; gap: 8px; z-index: 10;
+  }
+  .carousel-dot {
+    width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,0.4); cursor: pointer; transition: background 0.2s ease; box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  }
+  .carousel-dot.active {
+    background: #fff;
+  }
+
+  .trust-badge{display:inline-flex; align-items:center; gap:6px; background:#fff3e3; color:var(--indigo-deep); padding:6px 14px; border-radius:20px; font-size:13px; font-weight:600; margin-top:10px;}
+  .trust-badge .stars{color:var(--saffron);}
+
+  .info-card{background:#fff; border:1px solid #e0e0e0; border-radius:10px; padding:24px; margin-bottom:24px;}
+  .info-card h2{font-size:18px; margin-bottom:12px; color:var(--indigo-deep);}
+  .info-card p{font-size:15px; color:#444; line-height:1.7;}
+
+  .expertise-tags{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;}
+  .tag{background:#fdf0e0; color:var(--indigo-deep); padding:6px 14px; border-radius:20px; font-size:13px; font-weight:600;}
+
+  .book-btn{display:inline-block; padding:14px 32px; background:var(--indigo-deep); color:#fff; text-decoration:none; border-radius:8px; font-weight:600; font-size:16px; border:none; cursor:pointer; transition:background 0.2s ease;}
+  .cta-banner .book-btn{background:#fff; color:var(--indigo-deep);}
+  .cta-banner .book-btn:hover{background:var(--indigo-deep); color:#fff;}
+
+  .loading-msg, .error-msg{text-align:center; padding:40px; color:#888;}
+
+  /* ── AVAILABILITY SECTION ── */
+  .avail-card{background:#fff; border:1px solid #e0e0e0; border-radius:10px; padding:24px; margin-bottom:24px;}
+  .avail-card h2{font-size:18px; margin-bottom:6px; color:var(--indigo-deep);}
+  .avail-sub{font-size:13px; color:#888; margin-bottom:16px;}
+  .avail-day-group{margin-bottom:16px;}
+  .avail-day-label{font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--saffron); margin-bottom:8px;}
+  .avail-chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .avail-chip{display:inline-flex; align-items:center; gap:5px; padding:7px 14px; background:#f0f4ff; border:1px solid #c7d2fe; border-radius:20px; font-size:13px; font-weight:600; color:var(--indigo-deep);}
+  .avail-chip .chip-dot{width:7px; height:7px; border-radius:50%; background:var(--emerald); flex-shrink:0;}
+  .no-avail-msg{font-size:14px; color:#999; padding:16px; background:#fafafa; border-radius:8px; border:1px dashed #e0e0e0; text-align:center;}
+  .book-now-strip{background:linear-gradient(135deg, var(--saffron), var(--indigo-deep)); border-radius:10px; padding:20px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-top:16px;}
+  .book-now-strip p{color:rgba(255,255,255,0.9); font-size:14px; margin:0;}
+  .mentor-dash-link{font-size:12px; color:#aaa; text-align:center; margin-top:8px; display:block;}
+  .mentor-dash-link a{color:var(--saffron); text-decoration:underline;}
+
+  @media (max-width:600px){
+    .profile-header{flex-direction:column; text-align:center;}
+    .book-now-strip{flex-direction:column; text-align:center;}
+  }
+
+  /* ===== BOOKING MODAL ===== */
+  .modal-overlay{
+    display:none;
+    position:fixed; inset:0;
+    background:rgba(0,0,0,0.55);
+    z-index:200;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+  }
+  .modal-overlay.open{display:flex;}
+  .modal-box{
+    background:#fff;
+    border-radius:16px;
+    padding:32px;
+    max-width:440px;
+    width:100%;
+    box-shadow:0 32px 64px rgba(0,0,0,0.22);
+    animation:modalIn 0.25s ease;
+  }
+  @keyframes modalIn{
+    from{opacity:0;transform:translateY(16px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  .modal-box h3{font-family:'Fraunces',serif; font-size:22px; color:var(--indigo-deep); margin-bottom:8px;}
+  .modal-box p{font-size:14px; color:#555; line-height:1.6; margin-bottom:20px;}
+  .modal-options{display:flex; flex-direction:column; gap:12px;}
+  .modal-opt-btn{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:14px 18px;
+    border-radius:10px;
+    font-weight:600;
+    font-size:15px;
+    text-decoration:none;
+    border:none;
+    cursor:pointer;
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .modal-opt-btn:hover{transform:translateY(-2px); box-shadow:0 8px 20px rgba(0,0,0,0.12);}
+  .modal-opt-btn .opt-icon{font-size:22px; flex-shrink:0;}
+  .modal-opt-btn.whatsapp{background:#25D366; color:#fff;}
+  .modal-opt-btn.email{background:var(--indigo-deep); color:#fff;}
+  .modal-close-btn{
+    display:block;
+    width:100%;
+    margin-top:14px;
+    background:none;
+    border:1px solid #e0e0e0;
+    border-radius:8px;
+    padding:10px;
+    cursor:pointer;
+    font-size:14px;
+    color:#888;
+    font-family:'Hind',sans-serif;
+    transition:background 0.15s ease;
+  }
+  .modal-close-btn:hover{background:#f5f5f5;}
+</style>
+
+  </head>
+<body>
+
+<!-- Booking Modal -->
+<div class="modal-overlay" id="bookingModal" onclick="closeBookingModalOnOverlay(event)">
+  <div class="modal-box">
+    <h3 id="modalTitle">Request a Session</h3>
+    <p id="modalDesc">Choose how you'd like to reach out and request your session.</p>
+    <div class="modal-options">
+      <a id="whatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="modal-opt-btn whatsapp">
+        <span class="opt-icon">💬</span>
+        <span>Message on WhatsApp</span>
+      </a>
+      <a id="emailBtn" href="#" class="modal-opt-btn email">
+        <span class="opt-icon">✉️</span>
+        <span>Send an Email</span>
+      </a>
+    </div>
+    <button class="modal-close-btn" onclick="closeBookingModal()">Cancel</button>
+  </div>
+</div>
+
+<header class="main">
+  <div class="wrap">
+    <nav>
+      <div class="brand"><a href="./mentors.html">← Back to Mentors</a></div>
+    </nav>
+  </div>
+</header>
+
+<section class="profile-section">
+  <div class="wrap" id="profileContent">
+    <p class="loading-msg">Loading UtsavPath mentor profile...</p>
+  </div>
+</section>
+
+<script>
+  const API_URL = 'http://localhost:8080/api/mentors';
+
+  const placeholderMentor = {
+    id: 1,
+    fullName: "Mentor Name 1",
+    role: "Expert in Career Counselling",
+    bio: "Helps students from Class 6-12 navigate stream selection and early career planning, with 5+ years guiding first-generation learners through board exam stress and subject choices.",
+    expertiseTags: ["Stream Selection", "Class 6-12", "Career Counselling"],
+    avgRating: 4.8,
+    totalReviews: 32,
+    introVideoUrl: null,
+    reviews: [
+      { reviewer: "Priya S.", rating: 5, text: "Very patient and explained stream options clearly." },
+      { reviewer: "Rahul K.", rating: 4, text: "Helpful session, gave me a clear plan for board exams." }
+    ]
+  };
+
+  function getInitials(name) {
+    return name.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
+  }
+  function renderStars(rating) {
+    const full = Math.round(rating);
+    return "★".repeat(full) + "☆".repeat(5 - full);
+  }
+
+  function getMentorIdFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    return params.get("id") || "1";
+  }
+
+  async function loadMentorProfile() {
+    const id = getMentorIdFromUrl();
+    let mentor = placeholderMentor;
+
+    if (API_URL) {
+      try {
+        const res = await fetch(`${API_URL}/${id}`);
+        if (!res.ok) throw new Error("Mentor not found");
+        const raw = await res.json();
+        
+        // videoFileName = uploaded file served at /uploads/<filename>
+        // videoUrl     = external URL (YouTube, direct .mp4, etc.)
+        let resolvedUploadedSrc = raw.videoFileName
+          ? `http://localhost:8080/uploads/${raw.videoFileName}`
+          : null;
+        let resolvedExternalUrl = raw.videoUrl || null;
+
+        mentor = {
+          ...raw,
+          role: raw.expertise || 'Mentor',
+          uploadedVideoSrc: resolvedUploadedSrc,
+          externalVideoUrl: resolvedExternalUrl,
+          introVideoUrl: resolvedUploadedSrc || resolvedExternalUrl,
+          expertiseTags: raw.expertise ? [raw.expertise] : [],
+          reviews: []
+        };
+      } catch (err) {
+        console.error("Failed to load mentor from API, using placeholder.", err);
+      }
+    }
+
+    renderProfile(mentor);
+    loadAvailabilityOnProfile(mentor.id);
+  }
+
+  const faqs = [
+    { q: "How long is the session?", a: "Sessions typically run 30-45 minutes, scheduled at a time that works for both you and the mentor." },
+    { q: "What happens after I request a session?", a: "The mentor confirms your requested time slot. You'll get a confirmation by email/notification once it's accepted." },
+    { q: "Are the sessions free?", a: "Yes! All sessions and services on UtsavPath are completely free of charge for all students." },
+    { q: "Can I reschedule?", a: "Yes, you can reschedule from your dashboard up to a few hours before the session, depending on the mentor's policy." }
+  ];
+
+  function renderProfile(m) {
+    const container = document.getElementById("profileContent");
+
+    // Determine best video rendering strategy
+    const uploadedSrc   = m.uploadedVideoSrc || null;
+    const externalUrl   = m.externalVideoUrl || null;
+    const isYouTube     = externalUrl && (externalUrl.includes('youtube.com') || externalUrl.includes('youtu.be'));
+    const isDirectMp4   = externalUrl && !isYouTube && /\.(mp4|mov|webm|ogg)(\?.*)?$/i.test(externalUrl);
+
+    let videoHtml;
+    if (uploadedSrc) {
+      // Uploaded file: plays fully inline - no redirect, no new tab
+      videoHtml = `
+        <div class="video-card" style="cursor:default; background:#000;">
+          <video
+            controls
+            preload="metadata"
+            src="${uploadedSrc}"
+            style="width:100%;height:100%;display:block;object-fit:contain;background:#000;"
+            playsinline
+          >
+            Your browser does not support HTML5 video.
+          </video>
+          <div class="video-label">${m.fullName} - UtsavPath intro video</div>
+        </div>`;
+    } else if (isYouTube) {
+      // YouTube: embed as iframe - plays inline in page
+      const ytMatch = externalUrl.match(/(?:v=|youtu\.be\/)([A-Za-z0-9_\-]{11})/);
+      const ytId = ytMatch ? ytMatch[1] : null;
+      videoHtml = ytId
+        ? `<div class="video-card" style="cursor:default;">
+             <iframe
+               src="https://www.youtube.com/embed/${ytId}"
+               style="width:100%;height:100%;border:none;"
+               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    const isDirectMp4   = externalUrl && !isYouTube && /\.(mp4|mov|webm|ogg)(\?.*)?$/i.test(externalUrl);
+
+    let videoInnerHtml = "";
+    if (uploadedSrc) {
+      videoInnerHtml = `<video controls preload="metadata" src="${uploadedSrc}" playsinline>Your browser does not support HTML5 video.</video><div class="video-label">${m.fullName} - UtsavPath intro video</div>`;
+    } else if (isYouTube) {
+      const ytMatch = externalUrl.match(/(?:v=|youtu\.be\/)([A-Za-z0-9_\-]{11})/);
+      const ytId = ytMatch ? ytMatch[1] : null;
+      if (ytId) {
+        videoInnerHtml = `<iframe src="https://www.youtube.com/embed/${ytId}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      }
+    } else if (isDirectMp4) {
+      videoInnerHtml = `<video controls preload="metadata" src="${externalUrl}" playsinline>Your browser does not support HTML5 video.</video><div class="video-label">${m.fullName} - UtsavPath intro video</div>`;
+    } else if (externalUrl) {
+      videoInnerHtml = `<div class="video-thumb-wrap" onclick="window.open('${externalUrl}','_blank')"><div class="video-placeholder" style="position:absolute;inset:0;"></div><div class="play-btn"></div><div class="video-label">${m.fullName} - view intro video</div></div>`;
+    }
+
+    if (videoInnerHtml) {
+      slides.push(videoInnerHtml);
+    }
+
+    if (slides.length === 0) {
+      slides.push(`<div class="video-placeholder">Profile media coming soon</div>`);
+    }
+
+    // Build Carousel HTML
+    let carouselHtml = `<div class="video-card" id="mediaCarousel">`;
+    slides.forEach((slideHtml, idx) => {
+      carouselHtml += `<div class="carousel-slide ${idx === 0 ? 'active' : ''}" data-slide="${idx}">${slideHtml}</div>`;
+    });
+    
+    if (slides.length > 1) {
+      carouselHtml += `<div class="carousel-controls">`;
+      slides.forEach((_, idx) => {
+        carouselHtml += `<div class="carousel-dot ${idx === 0 ? 'active' : ''}" onclick="switchSlide(${idx})"></div>`;
+      });
+      carouselHtml += `</div>`;
+    }
+    carouselHtml += `</div>`;
+
+    const tagsHtml = (m.expertiseTags || []).map(t => `<span class="tag">${t}</span>`).join("");
+    `).join("") || "<p>No reviews yet.</p>";
+
+    const faqHtml = faqs.map((f, i) => `
+      <div class="faq-item" id="faq-${i}">
+        <button class="faq-question" onclick="toggleFaq(${i})">${f.q}</button>
+        <div class="faq-answer"><p>${f.a}</p></div>
+      </div>
+    `).join("");
+
+    container.innerHTML = `
+      <div class="profile-header">
+        <div class="mentor-avatar-lg">${getInitials(m.fullName)}</div>
+        <div>
+          <h1>${m.fullName}</h1>
+          <p class="role">${m.role}</p>
+          <div class="rating-row">
+            <span class="stars">${renderStars(m.avgRating)}</span>
+            <span>${m.avgRating.toFixed(1)}</span>
+            <span class="count">(${m.totalReviews} reviews)</span>
+          </div>
+          <div class="trust-badge"><span class="stars">★</span> UtsavPath Verified Mentor</div>
+        </div>
+      </div>
+
+      ${videoHtml}
+
+      <div class="info-card">
+        <h2>About</h2>
+        <p>${m.bio}</p>
+        <div class="expertise-tags">${tagsHtml}</div>
+      </div>
+
+      <div class="avail-card" id="availCard">
+        <h2>Available for Sessions</h2>
+        <div class="avail-sub">Upcoming slots set by ${m.fullName.split(' ')[0]}. Pick a time that works for you.</div>
+        <div id="availSlotsContent"><p class="no-avail-msg">Loading availability…</p></div>
+        <div class="book-now-strip">
+          <p>Ready to book? Choose a slot and confirm your session in 2 quick steps.</p>
+          <a class="book-btn" href="./book-session.html?mentorId=${m.id}">Book a Session</a>
+        </div>
+        <span class="mentor-dash-link">Are you ${m.fullName.split(' ')[0]}? <a href="./mentor-dashboard.html">Manage your availability here</a></span>
+      </div>
+
+      <div class="info-card">
+        <h2>Student reviews</h2>
+        <div class="reviews-list">${reviewsHtml}</div>
+      </div>
+
+      <div class="info-card">
+        <h2>Frequently asked questions</h2>
+        ${faqHtml}
+      </div>
+    `;
+  }
+
+  function loadAvailabilityOnProfile(mentorId) {
+    const DAYS_LONG = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const MONS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    function fmtTime(t){ const[h,m]=t.split(':').map(Number); return `${h%12||12}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`; }
+    function parseKey(s){ const[y,mo,d]=s.split('-').map(Number); return new Date(y,mo-1,d); }
+    function fmtDateDisp(k){ const d=parseKey(k); return `${DAYS_LONG[d.getDay()]}, ${d.getDate()} ${MONS[d.getMonth()]}`; }
+
+    let slots = [];
+    try { slots = JSON.parse(localStorage.getItem('vpt_availability')||'[]').filter(s=>s.mentorId==mentorId && !s.isBooked); } catch(e){}
+
+    const now = new Date(); now.setHours(0,0,0,0);
+    const upcoming = slots.filter(s=>parseKey(s.date)>=now).sort((a,b)=>a.date.localeCompare(b.date)||a.time.localeCompare(b.time));
+
+    const container = document.getElementById('availSlotsContent');
+    if (!upcoming.length) {
+      container.innerHTML = `<p class="no-avail-msg">📅 No slots added yet. Check back soon - the mentor updates their schedule regularly.</p>`;
+      return;
+    }
+
+    try { slots = JSON.parse(localStorage.getItem('vpt_availability')||'[]').filter(s=>s.mentorId==mentorId && !s.isBooked); } catch(e){}
+
+    const now = new Date(); now.setHours(0,0,0,0);
+    const upcoming = slots.filter(s=>parseKey(s.date)>=now).sort((a,b)=>a.date.localeCompare(b.date)||a.time.localeCompare(b.time));
+
+    const container = document.getElementById('availSlotsContent');
+    if (!upcoming.length) {
+      container.innerHTML = `<p class="no-avail-msg">📅 No slots added yet. Check back soon - the mentor updates their schedule regularly.</p>`;
+      return;
+    }
+
+    const byDay = {};
+    upcoming.slice(0, 18).forEach(s => { (byDay[s.day] = byDay[s.day]||[]).push(s); });
+
+    container.innerHTML = Object.entries(byDay).slice(0,3).map(([day, ds]) => `
+      <div class="avail-day-group">
+        <div class="avail-day-label">${day}</div>
+        <div class="avail-chips">
+          ${ds.slice(0,6).map(s=>`
+            <span class="avail-chip">
+              <span class="chip-dot"></span>
+              ${fmtDateDisp(s.date)} · ${fmtTime(s.time)}
+            </span>`).join('')}
+          ${ds.length>6?`<span class="avail-chip" style="opacity:.6">+${ds.length-6} more</span>`:''}
+        </div>
+      </div>`).join('');
+  }
+
+
+  function toggleFaq(i) {
+    const el = document.getElementById("faq-" + i);    const p = el.parentElement;
+    if(p.classList.contains('active')) {
+      p.classList.remove('active');
+    } else {
+      p.classList.add('active');
+    }
+  }
+
+  // init
+  loadProfile();
+</script>
+</body>
+</html>

@@ -1,0 +1,2528 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UtsavPath - Career Counselling, College Counselling & Scholarships, Uttar Pradesh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Fraunces:opsz,wght@9..144,300..700&family=Hind:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --indigo: #16243F;
+      --indigo-deep: #0E1830;
+      --saffron: #E0832E;
+      --saffron-deep: #C76A1B;
+      --emerald: #1C7A4D;
+      --parchment: #FBF6EC;
+      --paper: #FFFFFF;
+      --ink: #1B1B1B;
+      --ink-soft: #4B4F58;
+      --hairline: rgba(22, 36, 63, 0.14);
+      --ring-gold: #D9A441;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Hind', sans-serif;
+      color: var(--ink);
+      background: var(--parchment);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    .display {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .hindi {
+      font-family: 'Tiro Devanagari Hindi', serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ===== TOP RIBBON ===== */
+    .top-ribbon {
+      background: var(--indigo-deep);
+      color: #EDEFF4;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      padding: 8px 0;
+    }
+
+    .top-ribbon .wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ribbon-flag {
+      display: inline-flex;
+      gap: 3px;
+      margin-right: 8px;
+    }
+
+    .ribbon-flag span {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .ribbon-flag span:nth-child(1) {
+      background: var(--saffron);
+    }
+
+    .ribbon-flag span:nth-child(2) {
+      background: #fff;
+    }
+
+    .ribbon-flag span:nth-child(3) {
+      background: var(--emerald);
+    }
+
+    /* ===== HEADER / NAV ===== */
+    header.main {
+      background: var(--paper);
+      border-bottom: 1px solid var(--hairline);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .seal {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: conic-gradient(from 90deg, var(--saffron) 0deg 120deg, #fff 120deg 240deg, var(--emerald) 240deg 360deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.15);
+    }
+
+    .seal::after {
+      content: "VP";
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--indigo-deep);
+      background: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-text .name {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--indigo-deep);
+    }
+
+    .brand-text .name .hindi {
+      font-size: 13px;
+      color: var(--ink-soft);
+      font-weight: 400;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    nav ul a {
+      color: var(--indigo-deep);
+      position: relative;
+      padding-bottom: 4px;
+      white-space: nowrap;
+    }
+
+    nav ul a:hover {
+      color: var(--saffron-deep);
+    }
+
+    .nav-cta {
+      background: var(--saffron);
+      color: #fff !important;
+      padding: 10px 22px;
+      border-radius: 3px;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      transition: background .2s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--saffron-deep);
+    }
+
+    .nav-links-wrap {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    /* ===== NAV DROPDOWN (Our Services) ===== */
+    .has-dropdown {
+      position: relative;
+    }
+
+    .has-dropdown>a {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .has-dropdown .caret {
+      width: 8px;
+      height: 8px;
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      transform: rotate(45deg);
+      margin-top: -3px;
+      transition: transform .2s ease;
+    }
+
+    .has-dropdown:hover .caret {
+      transform: rotate(225deg);
+      margin-top: 3px;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%) translateY(6px);
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      box-shadow: 0 18px 40px -16px rgba(22, 36, 63, 0.28);
+      min-width: 280px;
+      padding: 8px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .18s ease, visibility .18s ease, transform .18s ease;
+      z-index: 60;
+    }
+
+    .has-dropdown:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(2px);
+    }
+
+    .dropdown-menu a {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 10px 14px;
+      border-radius: 3px;
+      color: var(--indigo-deep) !important;
+    }
+
+    .dropdown-menu a:hover {
+      background: var(--parchment);
+    }
+
+    .dropdown-menu .dd-title {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .dropdown-menu .dd-sub {
+      font-weight: 400;
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+
+    .dropdown-menu .dd-divider {
+      height: 1px;
+      background: var(--hairline);
+      margin: 4px 6px;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background:
+        radial-gradient(ellipse 900px 500px at 85% -10%, rgba(224, 131, 46, 0.16), transparent 60%),
+        linear-gradient(180deg, var(--indigo-deep) 0%, var(--indigo) 100%);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      padding: 84px 0 0;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 26px);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 50px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--saffron);
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 26px;
+      height: 1px;
+      background: var(--saffron);
+      display: inline-block;
+    }
+
+    .hero h1 {
+      font-size: 50px;
+      line-height: 1.08;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--saffron);
+    }
+
+    .hero .hindi-line {
+      font-size: 22px;
+      color: rgba(255, 255, 255, 0.78);
+      margin-bottom: 26px;
+    }
+
+    .hero p.lede {
+      font-size: 17px;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.82);
+      max-width: 520px;
+      margin-bottom: 34px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--saffron);
+      color: #19130a;
+      padding: 15px 30px;
+      font-weight: 700;
+      font-size: 15px;
+      border-radius: 3px;
+      transition: transform .2s ease, background .2s ease;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: #f0954a;
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+      padding: 15px 28px;
+      font-weight: 600;
+      font-size: 15px;
+      border-radius: 3px;
+      transition: border-color .2s ease, background .2s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 30px;
+      margin-top: 46px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .hero-stats div .num {
+      font-family: 'Fraunces', serif;
+      font-size: 28px;
+      color: var(--saffron);
+      font-weight: 600;
+    }
+
+    .hero-stats div .lab {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.65);
+      margin-top: 3px;
+    }
+
+    /* Hero badge/medal signature element */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      height: 100%;
+      padding-bottom: 0;
+    }
+
+    .medal-frame {
+      position: relative;
+      width: 340px;
+    }
+
+    .medal-ring {
+      position: absolute;
+      top: -26px;
+      left: -26px;
+      right: -26px;
+      bottom: 54px;
+      border-radius: 50%;
+      border: 2px dashed rgba(217, 164, 65, 0.55);
+      animation: spin 38s linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .medal-ring {
+        animation: none;
+      }
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .goal-card {
+      background: linear-gradient(160deg, #fff, #f2ede1);
+      padding: 26px 26px 22px;
+      border-radius: 6px;
+      width: 340px;
+      box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .goal-card-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      font-size: 16px;
+      color: var(--indigo-deep);
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 18px;
+    }
+
+    .seal-mini {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: conic-gradient(from 90deg, var(--saffron) 0deg 120deg, #fff 120deg 240deg, var(--emerald) 240deg 360deg);
+      box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.08);
+      flex-shrink: 0;
+    }
+
+    .goal-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+      padding: 9px 0;
+      border-bottom: 1px dashed var(--hairline);
+    }
+
+    .goal-row:last-child {
+      border-bottom: none;
+    }
+
+    .goal-row .gnum {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--saffron-deep);
+      flex-shrink: 0;
+    }
+
+    .pillar-row {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 11px 0;
+      border-bottom: 1px dashed var(--hairline);
+    }
+
+    .pillar-row:last-of-type {
+      border-bottom: none;
+      margin-bottom: 14px;
+    }
+
+    .pillar-ic {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .pillar-saffron .pillar-ic {
+      background: var(--saffron);
+    }
+
+    .pillar-emerald .pillar-ic {
+      background: var(--emerald);
+    }
+
+    .pillar-indigo .pillar-ic {
+      background: var(--indigo);
+    }
+
+    .pillar-text h5 {
+      font-family: 'Fraunces', serif;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--indigo-deep);
+      margin-bottom: 2px;
+    }
+
+    .pillar-text p {
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+
+    .goal-card-foot {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    .ribbon-tag {
+      position: absolute;
+      top: -16px;
+      right: -22px;
+      background: var(--emerald);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 14px 9px;
+      border-radius: 2px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+      transform: rotate(4deg);
+    }
+
+    .ribbon-tag::after {
+      content: "";
+      position: absolute;
+      bottom: -7px;
+      left: 14px;
+      width: 0;
+      height: 0;
+      border-left: 7px solid transparent;
+      border-right: 7px solid transparent;
+      border-top: 7px solid #115535;
+    }
+
+    /* ===== SECTION BASE ===== */
+    section {
+      padding: 60px 0;
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 32px;
+    }
+
+    .section-head .eyebrow {
+      color: var(--saffron-deep);
+    }
+
+    .section-head h2 {
+      font-size: 36px;
+      color: var(--indigo-deep);
+      line-height: 1.18;
+    }
+
+    .section-head p {
+      font-size: 16px;
+      color: var(--ink-soft);
+      margin-top: 14px;
+      line-height: 1.7;
+    }
+
+    .tri-dots {
+      display: flex;
+      gap: 7px;
+      margin-top: 18px;
+    }
+
+    .tri-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .light {
+      background: var(--paper);
+    }
+
+    /* ===== ABOUT / FOUNDER ===== */
+    .about {
+      background: var(--paper);
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.62fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .mv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-bottom: 54px;
+    }
+
+    .mv-card {
+      background: var(--parchment);
+      border: 1px solid var(--hairline);
+      border-radius: 2px;
+      padding: 32px 30px;
+      position: relative;
+    }
+
+    .mv-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .mv-mission {
+      background: radial-gradient(circle at 35% 35%, var(--saffron), var(--saffron-deep));
+    }
+
+    .mv-mission::after {
+      content: "";
+      position: absolute;
+      inset: 11px;
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      border-radius: 50%;
+    }
+
+    .mv-vision {
+      background: radial-gradient(circle at 35% 35%, #2a9863, var(--emerald));
+    }
+
+    .mv-vision::after {
+      content: "";
+      position: absolute;
+      top: 18px;
+      left: 8px;
+      right: 8px;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 3px;
+    }
+
+    .mv-card h3 {
+      font-size: 21px;
+      color: var(--indigo-deep);
+      margin-bottom: 12px;
+    }
+
+    .mv-card p {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--ink-soft);
+    }
+
+    .goals-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .goal-tile {
+      padding: 26px 24px;
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      border-radius: 2px;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+
+    .goal-tile:hover {
+      transform: translateY(-4px);
+      border-color: var(--saffron);
+      box-shadow: 0 16px 30px -16px rgba(22, 36, 63, 0.2);
+    }
+
+    .gt-num {
+      font-family: 'Fraunces', serif;
+      font-size: 26px;
+      font-weight: 600;
+      color: rgba(22, 36, 63, 0.18);
+      margin-bottom: 10px;
+    }
+
+    .goal-tile h4 {
+      font-size: 15.5px;
+      color: var(--indigo-deep);
+      margin-bottom: 8px;
+      font-family: 'Hind', sans-serif;
+      font-weight: 700;
+    }
+
+    .goal-tile p {
+      font-size: 13.8px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+    }
+
+    /* ===== PROGRAM CARDS ===== */
+    .levels {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 1024px) {
+      .levels { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .levels { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .levels { grid-template-columns: 1fr; }
+    }
+
+    .insta-reel-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.15);
+      background: #111;
+      transition: transform .3s ease, box-shadow .3s ease;
+      cursor: pointer;
+    }
+    .insta-reel-card:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 14px 28px rgba(0,0,0,0.25);
+    }
+    .insta-reel-media {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .insta-reel-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.5) 50%, transparent 100%);
+      padding: 30px 20px 20px 20px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .insta-reel-tag {
+      align-self: flex-start;
+      background: var(--saffron);
+      color: var(--indigo-deep);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .insta-reel-name {
+      font-family: 'Fraunces', serif;
+      font-size: 19px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .insta-reel-story {
+      font-size: 13.5px;
+      line-height: 1.4;
+      opacity: 0.95;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    
+    .insta-reel-play-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 64px;
+      height: 64px;
+      background: rgba(0,0,0,0.6);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      cursor: pointer;
+      z-index: 10;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(4px);
+    }
+    .insta-reel-play-btn:hover {
+      background: var(--saffron);
+      color: var(--indigo-deep);
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+    .insta-reel-play-btn svg {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+      margin-left: 4px;
+    }
+
+    .level-card {
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      border-top: 4px solid var(--saffron);
+      padding: 30px 26px;
+      border-radius: 2px;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .level-card:nth-child(2) {
+      border-top-color: var(--emerald);
+    }
+
+    .level-card:nth-child(2) .tag {
+      color: var(--emerald);
+    }
+
+    .level-card:nth-child(3) {
+      border-top-color: var(--indigo);
+    }
+
+    .level-card:nth-child(3) .tag {
+      color: var(--indigo);
+    }
+
+    .level-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 34px -16px rgba(22, 36, 63, 0.25);
+    }
+
+    .level-card .tag {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--saffron-deep);
+      margin-bottom: 14px;
+    }
+
+    .lc-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .level-card h3 {
+      font-size: 21px;
+      color: var(--indigo-deep);
+      margin-bottom: 10px;
+    }
+
+    .level-card p {
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+
+    .level-card .fee {
+      font-family: 'Fraunces', serif;
+      font-size: 24px;
+      color: var(--indigo-deep);
+      font-weight: 600;
+    }
+
+    .level-card .fee span {
+      font-size: 13px;
+      color: var(--ink-soft);
+      font-weight: 400;
+      font-family: 'Hind', sans-serif;
+    }
+
+    /* ===== TIMELINE ===== */
+    .timeline-strip {
+      background: var(--indigo-deep);
+      color: #fff;
+    }
+
+    .timeline-strip .section-head h2 {
+      color: #fff;
+    }
+
+    .timeline-strip .section-head p {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .timeline-strip .eyebrow {
+      color: var(--saffron);
+    }
+
+    .admission-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .admission-item {
+      display: grid;
+      grid-template-columns: 120px 1fr 120px;
+      gap: 16px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 4px;
+      padding: 12px 16px;
+    }
+
+    .adm-status {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 20px;
+      text-align: center;
+      width: fit-content;
+    }
+
+    .status-open {
+      background: rgba(28, 122, 77, 0.22);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      margin-bottom: 12px;
+    }
+
+    .team-card h4 {
+      font-size: 16.5px;
+      color: var(--indigo-deep);
+      margin-bottom: 8px;
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+    }
+
+    .team-card p {
+      font-size: 13.8px;
+      color: var(--ink-soft);
+      line-height: 1.65;
+    }
+
+    /* ===== OUTREACH / WHY ===== */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .why-item {
+      display: flex;
+      gap: 18px;
+      padding: 24px;
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+    }
+
+    .why-item .num {
+      font-family: 'Fraunces', serif;
+      font-size: 22px;
+      color: var(--saffron-deep);
+      font-weight: 600;
+      min-width: 34px;
+    }
+
+    .why-item h4 {
+      font-size: 16px;
+      color: var(--indigo-deep);
+      margin-bottom: 6px;
+    }
+
+    .why-item p {
+      font-size: 14px;
+      color: var(--ink-soft);
+      line-height: 1.6;
+    }
+
+    /* ===== GEOGRAPHY ===== */
+    .geo-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .geo-grid h2 {
+      font-size: 32px;
+      color: var(--indigo-deep);
+      margin-bottom: 14px;
+    }
+
+    .geo-grid>div:first-child>p {
+      font-size: 15.5px;
+      color: var(--ink-soft);
+      line-height: 1.75;
+      margin-bottom: 24px;
+    }
+
+    .geo-list {
+      list-style: none;
+    }
+
+    .geo-list li {
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      line-height: 1.7;
+      padding: 12px 0 12px 22px;
+      border-bottom: 1px solid var(--hairline);
+      position: relative;
+    }
+
+    .geo-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 19px;
+      width: 8px;
+      height: 8px;
+      background: var(--saffron);
+      border-radius: 50%;
+    }
+
+    .geo-list li strong {
+      color: var(--indigo-deep);
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(224, 131, 46, 0.1);
+      margin-bottom: 16px;
+    }
+
+    .geography-card h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: var(--indigo-deep);
+    }
+
+    .geography-card p {
+      color: var(--ink-soft);
+      line-height: 1.75;
+    }
+
+    .mentor-cta-wrap {
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    .mentor-cta-wrap .btn-primary {
+      padding: 14px 32px;
+    }
+
+    .tehsil-card {
+      background: var(--indigo-deep);
+      color: #fff;
+      border-radius: 4px;
+      padding: 30px 28px;
+      box-shadow: 0 24px 50px -20px rgba(22, 36, 63, 0.4);
+    }
+
+    .tehsil-head {
+      font-family: 'Fraunces', serif;
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .tehsil-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 0;
+      font-size: 14.5px;
+      color: rgba(255, 255, 255, 0.85);
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+    }
+
+    .tehsil-row:last-child {
+      border-bottom: none;
+    }
+
+    .dot-g {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--saffron);
+    }
+
+    .tehsil-foot {
+      margin-top: 18px;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.55);
+      font-weight: 600;
+    }
+
+    /* ===== CTA BAND ===== */
+    .cta-band {
+      background: linear-gradient(120deg, var(--emerald), #145c39);
+      color: #fff;
+      text-align: center;
+    }
+
+    .cta-band h2 {
+      font-size: 32px;
+      margin-bottom: 14px;
+    }
+
+    .cta-band p {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.85);
+      max-width: 560px;
+      margin: 0 auto 32px;
+      line-height: 1.7;
+    }
+
+    .cta-band .btn-primary {
+      background: #fff;
+      color: var(--indigo-deep);
+    }
+
+    .cta-band .btn-primary:hover {
+      background: var(--saffron);
+      color: #19130a;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--indigo-deep);
+      color: rgba(255, 255, 255, 0.7);
+      padding: 56px 0 26px;
+      font-size: 14px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-grid h5 {
+      color: #fff;
+      font-family: 'Fraunces', serif;
+      font-size: 16px;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .footer-grid ul {
+      list-style: none;
+    }
+
+    .footer-grid li {
+      margin-bottom: 9px;
+    }
+
+    .footer-grid a:hover {
+      color: var(--saffron);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 22px;
+      font-size: 12.5px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* ===== RESPONSIVE & MOBILE NAV ===== */
+    .mobile-header-controls {
+      display: none;
+      align-items: center;
+      gap: 12px;
+    }
+    .mobile-menu-toggle {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 5px;
+      z-index: 100;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .mobile-menu-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--indigo-deep);
+      transition: all 0.3s ease;
+    }
+    .mobile-menu-toggle.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .mobile-menu-toggle.active span:nth-child(2) { opacity: 0; }
+    .mobile-menu-toggle.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .desktop-cta { display: block; }
+
+    /* Sticky Mobile CTA */
+    .mobile-sticky-cta {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--saffron);
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 99px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(224, 131, 46, 0.4);
+      z-index: 90;
+      white-space: nowrap;
+      text-align: center;
+      text-decoration: none;
+      font-size: 15px;
+    }
+
+    @media (max-width:900px) {
+      .mobile-header-controls { display: flex; }
+      .desktop-cta { display: none; }
+      .nav-links-wrap {
+        position: fixed;
+        top: 0; right: -100%; width: 100%; height: 100vh;
+        background: #fff;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 90;
+        padding: 80px 20px;
+        box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+        overflow-y: auto;
+      }
+      .nav-links-wrap.open { right: 0; }
+      nav ul {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        text-align: center;
+        font-size: 18px;
+      }
+      .dropdown-menu {
+        position: static;
+        box-shadow: none;
+        background: #f8fafc;
+        margin-top: 10px;
+        border-radius: 12px;
+        display: none;
+        opacity: 1; visibility: visible;
+        transform: none;
+        border: 1px solid rgba(0,0,0,0.05);
+      }
+      nav ul li.has-dropdown:hover .dropdown-menu, nav ul li.has-dropdown.active .dropdown-menu {
+        display: block;
+      }
+      .mobile-sticky-cta { display: block; }
+      .mobile-cta { font-size: 13px !important; padding: 8px 14px !important; }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+
+      .hero h1 {
+        font-size: 36px;
+      }
+
+      .hero-visual {
+        margin-top: 40px;
+        justify-content: flex-start;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .levels {
+        grid-template-columns: 1fr;
+      }
+
+      .admission-item {
+        grid-template-columns: 1fr;
+        text-align: left;
+        gap: 10px;
+      }
+
+      .why-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .medal-frame {
+        width: 260px;
+      }
+      .mentor-cta-layout {
+        grid-template-columns: 1fr !important;
+        gap: 40px !important;
+      }
+      .mentor-features-grid {
+        grid-template-columns: 1fr !important;
+      }
+      .mentor-feature-card {
+        transform: translateY(0) !important;
+      }
+    }
+  </style>
+
+  </head>
+
+<body>
+
+  <div class="top-ribbon">
+    <div class="wrap">
+      <span><span class="ribbon-flag"><span></span><span></span><span></span></span>Registered Educational Trust ·
+        State-Level Career &amp; College Counselling, Uttar Pradesh</span>
+      <span>Helpline: +91 9565640535 &nbsp;|&nbsp; info@UtsavPath.org</span>
+    </div>
+  </div>
+
+  <header class="main">
+    <div class="wrap">
+      <nav>
+        <div class="brand">
+          <div class="seal"></div>
+          <div class="brand-text">
+            <div class="name">UtsavPath<br><span class="hindi">उत्सवपथ</span></div>
+          </div>
+        </div>
+        
+        <!-- Mobile Header Controls -->
+        <div class="mobile-header-controls">
+          <a href="#register" class="nav-cta mobile-cta">Student Registration</a>
+          <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle Menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+
+        <div class="nav-links-wrap" id="navLinksWrap">
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li class="has-dropdown">
+              <a href="#services">Our Services <span class="caret"></span></a>
+              <div class="dropdown-menu">
+                <a href="#career-counselling">
+                  <span class="dd-title">Career Counselling @ 99</span>
+                  <span class="dd-sub">1-on-1 mentoring, Class 6 to PG</span>
+                </a>
+                <div class="dd-divider"></div>
+                <a href="#college-counselling">
+                  <span class="dd-title">College Counselling &amp; Mentoring</span>
+                  <span class="dd-sub">CUET UG/PG &amp; college selection</span>
+                </a>
+                <div class="dd-divider"></div>
+                <a href="#scholarship">
+                  <span class="dd-title">Scholarship Award</span>
+                  <span class="dd-sub">Merit-based recognition &amp; support</span>
+                </a>
+                <div class="dd-divider"></div>
+                <a href="#academic-help">
+                  <span class="dd-title">Academic &amp; Semester Help</span>
+                  <span class="dd-sub">Notes, projects, and exam prep</span>
+                </a>
+                <div class="dd-divider"></div>
+                <a href="#govt-schemes">
+                  <span class="dd-title">Govt Schemes &amp; Loans</span>
+                  <span class="dd-sub">Financial support navigation</span>
+                </a>
+              </div>
+            </li>
+            <li><a href="#programs">Success Stories</a></li>
+            <li><a href="#admissions">Admission Info</a></li>
+            <li><a href="./mentors.html">Mentors</a></li>
+            <li><a href="./mentor-register.html">Become a Mentor</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li class="has-dropdown">
+              <a href="#" style="color: var(--saffron); font-weight: 700;">Login <span class="caret" style="border-color: var(--saffron);"></span></a>
+              <div class="dropdown-menu">
+                <a href="mentor-dashboard.html">
+                  <span class="dd-title">Mentor Login</span>
+                  <span class="dd-sub">Access your mentor dashboard</span>
+                </a>
+                <div class="dd-divider"></div>
+                <a href="student-dashboard.html">
+                  <span class="dd-title">Student Login</span>
+                  <span class="dd-sub">Manage your sessions and profile</span>
+                </a>
+              </div>
+            </li>
+          </ul>
+          <a href="#register" class="nav-cta desktop-cta">Student Registration</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class>State-Level Initiative · Uttar Pradesh</span>
+          <h1>"Honoring Every Student, <em> Empowering </em> Every Dream."</h1>
+          <div class="hindi-line">"हर विद्यार्थी का सम्मान, हर सपने को नई पहचान।"</div>
+          <p class="lede">UtsavPath supports students across Uttar Pradesh through five core services - Career
+            Counselling, College/CUET Guidance, Scholarship Awards, and Academic/Semester Help - so every student can
+            choose the right path and succeed.</p>
+          <div class="hero-ctas">
+            <a href="#register" class="btn-primary">Book 1-on-1 Counselling</a>
+            <a href="#services" class="btn-ghost">Explore Our Services</a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <div class="num">6–PG</div>
+              <div class="lab">Class 6 to Postgraduate</div>
+            </div>
+            <div>
+              <div class="num">75</div>
+              <div class="num">6–PG</div>
+              <div class="lab">Class 6 to Postgraduate</div>
+            </div>
+            <div>
+              <div class="num">75</div>
+              <div class="lab">Districts of Uttar Pradesh</div>
+            </div>
+            <div>
+              <div class="num">CUET</div>
+              <div class="lab">UG &amp; PG Counselling Support</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="medal-frame">
+            <div class="medal-ring"></div>
+            <div class="ribbon-tag">Est. 2026</div>
+            <div class="goal-card">
+              <div class="goal-card-head">
+                <span class="seal-mini"></span>
+                <span>Five Ways We Help</span>
+              </div>
+              <div class="pillar-row pillar-saffron">
+                <div class="pillar-ic">①</div>
+                <div class="pillar-text">
+                  <h5>Career Counselling</h5>
+                  <p>1-on-1 mentoring, Class 6–PG</p>
+                </div>
+              </div>
+              <div class="pillar-row pillar-emerald">
+                <div class="pillar-ic">②</div>
+                <div class="pillar-text">
+                  <h5>College Admissions</h5>
+                  <p>CUET UG &amp; PG Guidance</p>
+                </div>
+              </div>
+              <div class="pillar-row">
+                <div class="pillar-ic" style="background:var(--indigo);">③</div>
+                <div class="pillar-text">
+                  <h5>Scholarship Award</h5>
+                  <p>Merit-based recognition</p>
+                </div>
+              </div>
+              <div class="pillar-row">
+                <div class="pillar-ic" style="background:#3b82f6;">④</div>
+                <div class="pillar-text">
+                  <h5>Academic Help</h5>
+                  <p>Exam &amp; assignment support</p>
+                </div>
+              </div>
+              <div class="pillar-row">
+                <div class="pillar-ic" style="background:var(--saffron-deep);">⑤</div>
+                <div class="pillar-text">
+                  <h5>Govt Schemes &amp; Loans</h5>
+                  <p>Scholarship &amp; loan guidance</p>
+                </div>
+              </div>
+              <div class="goal-card-foot">Academic Year 2026 – 2027</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about" style="padding: 60px 0;">
+    <div class="wrap">
+      <div class="about-grid">
+        <div style="padding-right: 20px;">
+          <div class="section-head" style="margin-bottom:30px;">
+            <span class="eyebrow" style="font-weight: 700; letter-spacing: 1px; text-transform: uppercase;">About UtsavPath</span>
+            <h2 style="font-size: 40px; margin-top: 15px;">Bridging the gap between classrooms and career success.</h2>
+          </div>
+          <p style="font-size: 17px; line-height: 1.8; color: var(--ink-soft); margin-bottom: 24px;">
+            Founded with a vision to transform education into a concrete pathway for opportunity, our mission is to empower every student to make informed decisions about their academic and professional journeys.
+          </p>
+          <p style="font-size: 17px; line-height: 1.8; color: var(--ink-soft); margin-bottom: 40px;">
+            Operating at the Uttar Pradesh state level, we work closely with schools, colleges, educational institutions, teachers, parents, and local communities across 75 districts. Together, we are building a positive learning ecosystem that inspires confidence, leadership, and lifelong learning.
+          </p>
+          <a href="#register" class="btn-primary" style="padding: 14px 32px; border-radius: 99px; font-size: 16px; font-weight: 600; box-shadow: 0 8px 20px rgba(255, 153, 51, 0.3);">Join Our Ecosystem</a>
+        </div>
+        
+        <div>
+          <div class="mv-grid">
+            <div class="mv-card" style="box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: none; border-top: 4px solid var(--saffron);">
+              <div class="mv-icon mv-mission"></div>
+              <h3 style="font-family: 'Fraunces', serif;">Our Mission</h3>
+              <p>To provide accessible, high-quality career counselling, admission guidance, and financial support so that every student can confidently navigate their future.</p>
+            </div>
+            <div class="mv-card" style="box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: none; border-top: 4px solid var(--emerald);">
+              <div class="mv-icon mv-vision"></div>
+              <h3 style="font-family: 'Fraunces', serif;">Our Vision</h3>
+              <p>To create a state-wide ecosystem where no student's potential is limited by a lack of guidance, resources, or awareness.</p>
+            </div>
+          </div>
+          
+          <div class="goals-strip">
+            <div class="goal-tile">
+              <div class="gt-num">01</div>
+              <h4>Clarity</h4>
+              <p>Eliminate confusion with 1-on-1 expert mentoring.</p>
+            </div>
+            <div class="goal-tile">
+              <div class="gt-num">02</div>
+              <h4>Access</h4>
+              <p>Bring premier CUET guidance directly to students.</p>
+            </div>
+            <div class="goal-tile">
+              <div class="gt-num">03</div>
+              <h4>Support</h4>
+              <p>Provide merit scholarships and academic help.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="light" id="services" style="padding: 60px 0; background: var(--paper);">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom: 40px;">
+        <span class="eyebrow" style="font-weight: 700; letter-spacing: 1px; text-transform: uppercase;">What We Do</span>
+        <h2 style="font-size: 40px; margin-top: 15px;">Five services. One mission - the right path for every student.</h2>
+        <p style="font-size: 17px; line-height: 1.8; color: var(--ink-soft); margin-top: 15px;">UtsavPath operates across Uttar Pradesh through five dedicated services, each designed to guide a student at
+          a critical decision point in their academic journey.</p>
+        <div class="tri-dots" style="margin-top:20px; display:flex; gap:8px;">
+          <span style="background:var(--saffron); width:12px; height:12px; border-radius:50%;"></span>
+          <span style="background:var(--emerald); width:12px; height:12px; border-radius:50%;"></span>
+          <span style="background:var(--indigo); width:12px; height:12px; border-radius:50%;"></span>
+          <span style="background:#3b82f6; width:12px; height:12px; border-radius:50%;"></span>
+          <span style="background:var(--saffron-deep); width:12px; height:12px; border-radius:50%;"></span>
+        </div>
+      </div>
+      
+      <style>
+        .bento-grid {
+          display: grid;
+          grid-template-columns: repeat(6, 1fr);
+          grid-auto-rows: minmax(320px, auto);
+          gap: 24px;
+        }
+        .bento-card {
+          background: #fff;
+          border-radius: 28px;
+          padding: 40px;
+          position: relative;
+          overflow: hidden;
+          box-shadow: 0 10px 40px rgba(31, 44, 92, 0.04);
+          border: 1px solid rgba(31, 44, 92, 0.04);
+          transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+        }
+        .bento-card:hover {
+          transform: translateY(-8px);
+          box-shadow: 0 24px 48px rgba(31, 44, 92, 0.08);
+        }
+        .bento-card::before {
+          content: '';
+          position: absolute;
+          top: 0; right: 0; bottom: 0; left: 0;
+          background: radial-gradient(circle at top right, rgba(255,255,255,0.9) 0%, transparent 70%);
+          opacity: 0;
+          transition: opacity 0.4s ease;
+        }
+        .bento-card:hover::before { opacity: 1; }
+        
+        .bento-span-3 { grid-column: span 3; }
+        .bento-span-2 { grid-column: span 2; }
+        
+        @media (max-width: 992px) {
+          .bento-span-3, .bento-span-2 { grid-column: span 6; }
+        }
+        
+        .bento-icon-wrap {
+          width: 72px; height: 72px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 36px; margin-bottom: 30px; position: relative; z-index: 2;
+        }
+        .bento-content { position: relative; z-index: 2; }
+        .bento-card .btn-link {
+          display: inline-flex; align-items: center; gap: 8px; font-weight: 800; text-decoration: none; font-size: 16px; margin-top: 30px; transition: gap 0.3s ease; text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .bento-card:hover .btn-link { gap: 14px; }
+        .watermark-icon {
+          position: absolute; top: -30px; right: -30px; font-size: 200px; opacity: 0.04; transform: rotate(15deg); z-index: 1; pointer-events: none; transition: transform 0.5s ease;
+        }
+        .bento-card:hover .watermark-icon { transform: rotate(0deg) scale(1.1); }
+      </style>
+
+      <div class="bento-grid">
+        <!-- 1. Career Counselling -->
+        <div class="bento-card bento-span-3" id="career-counselling" style="background: linear-gradient(145deg, #ffffff 0%, #fff6ed 100%);">
+          <div class="watermark-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div>
+          <div class="bento-icon-wrap" style="background: rgba(255,153,51,0.15); color: var(--saffron);"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div>
+          <div class="bento-content">
+            <div style="font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:1.5px; color:var(--saffron); margin-bottom:14px;">Class 6 to Postgrad</div>
+            <h3 style="font-family:'Fraunces',serif; font-size:32px; color:var(--indigo-deep); margin-bottom:16px;">Career Counselling</h3>
+            <p style="font-size:17px; color:rgba(31, 44, 92, 0.7); line-height:1.6; margin:0;">1-on-1 expert mentoring to help students discover their aptitude, choose the right subjects, and map out a long-term career trajectory.</p>
+            <a href="#register" class="btn-link" style="color:var(--saffron);">Book Counselling &rarr;</a>
+          </div>
+        </div>
+
+        <!-- 2. College Admissions -->
+        <div class="bento-card bento-span-3" id="college-counselling" style="background: linear-gradient(145deg, #ffffff 0%, #ecfdf5 100%);">
+          <div class="watermark-icon" style="transform: rotate(-15deg);"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+          <div class="bento-icon-wrap" style="background: rgba(16,185,129,0.15); color: var(--emerald);"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+          <div class="bento-content">
+            <div style="font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:1.5px; color:var(--emerald); margin-bottom:14px;">CUET UG & PG</div>
+            <h3 style="font-family:'Fraunces',serif; font-size:32px; color:var(--indigo-deep); margin-bottom:16px;">College Admissions</h3>
+            <p style="font-size:17px; color:rgba(31, 44, 92, 0.7); line-height:1.6; margin:0;">End-to-end guidance for university entrances, including exam strategy, college shortlisting, and support during counselling rounds.</p>
+            <a href="#register" class="btn-link" style="color:var(--emerald);">Get Admission Help &rarr;</a>
+          </div>
+        </div>
+
+        <!-- 3. Scholarship Award -->
+        <div class="bento-card bento-span-2" id="scholarship" style="background: linear-gradient(145deg, #ffffff 0%, #eff6ff 100%); padding: 32px;">
+          <div class="bento-icon-wrap" style="width:56px; height:56px; background: rgba(30,58,138,0.1); color: var(--indigo); margin-bottom: 24px;"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div>
+          <div class="bento-content">
+            <div style="font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:1px; color:var(--indigo); margin-bottom:10px;">Merit Recognition</div>
+            <h3 style="font-family:'Fraunces',serif; font-size:26px; color:var(--indigo-deep); margin-bottom:12px;">Scholarship Award</h3>
+            <p style="font-size:16px; color:rgba(31, 44, 92, 0.7); line-height:1.6; margin:0;">A transparent, examination-based programme supporting deserving students.</p>
+            <a href="./toppers.html" class="btn-link" style="color:var(--indigo); font-size: 14px;">View Scholars &rarr;</a>
+          </div>
+        </div>
+
+        <!-- 4. Academic Help -->
+        <div class="bento-card bento-span-2" id="academic-help" style="background: linear-gradient(145deg, #ffffff 0%, #eff6ff 100%); padding: 32px;">
+          <div class="bento-icon-wrap" style="width:56px; height:56px; background: rgba(59,130,246,0.1); color: #3b82f6; margin-bottom: 24px;"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></div>
+          <div class="bento-content">
+            <div style="font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:1px; color:#3b82f6; margin-bottom:10px;">Semester Prep</div>
+            <h3 style="font-family:'Fraunces',serif; font-size:26px; color:var(--indigo-deep); margin-bottom:12px;">Academic Help</h3>
+            <p style="font-size:16px; color:rgba(31, 44, 92, 0.7); line-height:1.6; margin:0;">Comprehensive academic support designed to help you ace exams and complex projects.</p>
+            <a href="#register" class="btn-link" style="color:#3b82f6; font-size: 14px;">Get Help &rarr;</a>
+          </div>
+        </div>
+
+        <!-- 5. Govt Schemes & Loans -->
+        <div class="bento-card bento-span-2" id="govt-schemes" style="background: linear-gradient(145deg, #ffffff 0%, #fff6ed 100%); padding: 32px;">
+          <div class="bento-icon-wrap" style="width:56px; height:56px; background: rgba(230,105,20,0.1); color: var(--saffron-deep); margin-bottom: 24px;"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg></div>
+          <div class="bento-content">
+            <div style="font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:1px; color:var(--saffron-deep); margin-bottom:10px;">Financial Support</div>
+            <h3 style="font-family:'Fraunces',serif; font-size:26px; color:var(--indigo-deep); margin-bottom:12px;">Govt Schemes</h3>
+            <p style="font-size:16px; color:rgba(31, 44, 92, 0.7); line-height:1.6; margin:0;">Navigate complex loans and govt schemes with ease, ensuring finances never block education.</p>
+            <a href="#register" class="btn-link" style="color:var(--saffron-deep); font-size: 14px;">Explore Options &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="light" id="programs" style="background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%); position: relative; overflow: hidden;">
+    <!-- Decorative Graphics -->
+    <div style="position: absolute; top: -100px; left: -100px; width: 300px; height: 300px; background: rgba(79,70,229,0.1); border-radius: 50%; filter: blur(50px);"></div>
+    <div style="position: absolute; bottom: -100px; right: -100px; width: 400px; height: 400px; background: rgba(255,153,51,0.08); border-radius: 50%; filter: blur(60px);"></div>
+    
+    <div class="wrap" style="position: relative; z-index: 2;">
+      <div class="section-head">
+        <span class="eyebrow">Success Stories</span>
+        <h2>Real students. Real results.</h2>
+        <p>See how UtsavPath has helped students across Uttar Pradesh discover their potential, clear top entrance exams
+          like CUET, and secure merit scholarships.</p>
+      </div>
+      <div style="position:relative;">
+        <button onclick="scrollStories(-1)" style="position:absolute; top:50%; left:-20px; transform:translateY(-50%); background:rgba(0,0,0,0.5); color:#fff; border:none; width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:10; font-size:18px; transition:background 0.2s; box-shadow:0 4px 12px rgba(0,0,0,0.15);" onmouseover="this.style.background='var(--saffron)'" onmouseout="this.style.background='rgba(0,0,0,0.5)'">❮</button>
+        <button onclick="scrollStories(1)" style="position:absolute; top:50%; right:-20px; transform:translateY(-50%); background:rgba(0,0,0,0.5); color:#fff; border:none; width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:10; font-size:18px; transition:background 0.2s; box-shadow:0 4px 12px rgba(0,0,0,0.15);" onmouseover="this.style.background='var(--saffron)'" onmouseout="this.style.background='rgba(0,0,0,0.5)'">❯</button>
+        <div class="team-grid-slider" id="dynamicStoriesFeed" style="display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:30px; padding-bottom:20px; scrollbar-width:thin; -webkit-overflow-scrolling:touch; scroll-behavior:smooth;">
+          <!-- Dynamically populated from API -->
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <section class="about" id="team">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Our Expert Mentors</span>
+        <h2>Mentors expert in career counselling and admission guidance.</h2>
+        <p>Connect with experienced career counsellors, university alumni, and admission specialists who work directly
+          with you to discover your strengths and secure your dream college.</p>
+      </div>
+      <div style="position:relative;">
+        <button onclick="scrollMentors(-1)" style="position:absolute; top:50%; left:-20px; transform:translateY(-50%); background:rgba(0,0,0,0.5); color:#fff; border:none; width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:10; font-size:18px; transition:background 0.2s; box-shadow:0 4px 12px rgba(0,0,0,0.15);" onmouseover="this.style.background='var(--saffron)'" onmouseout="this.style.background='rgba(0,0,0,0.5)'">❮</button>
+        <button onclick="scrollMentors(1)" style="position:absolute; top:50%; right:-20px; transform:translateY(-50%); background:rgba(0,0,0,0.5); color:#fff; border:none; width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:10; font-size:18px; transition:background 0.2s; box-shadow:0 4px 12px rgba(0,0,0,0.15);" onmouseover="this.style.background='var(--saffron)'" onmouseout="this.style.background='rgba(0,0,0,0.5)'">❯</button>
+        
+        <div class="team-grid-slider" id="dynamicMentorsGrid" style="display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:30px; padding-bottom:20px; scrollbar-width:thin; -webkit-overflow-scrolling:touch; scroll-behavior:smooth;">
+          <!-- Dynamically populated from API -->
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:40px;">
+        <a href="./mentors.html" style="display:inline-block; padding:14px 32px; background:var(--saffron); color:var(--indigo-deep); font-weight:700; border-radius:30px; text-decoration:none; font-size:16px; transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">View all Mentors</a>
+      </div>
+    </div>
+  </section>
+  <section class="timeline-strip" id="admissions">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Admission Information</span>
+        <h2>Uttar Pradesh admission updates, in one place.</h2>
+        <p>Live updates on when admissions open and close at universities and colleges across Uttar Pradesh - for UG,
+          PG, and CUET-linked programmes. Checked and refreshed regularly by the Trust's counselling team.</p>
+      </div>
+      <div class="admission-feed" id="dynamicAdmissionFeed">
+        <!-- Dynamically populated from localStorage -->
+      </div>
+      <p class="adm-note">This section is updated regularly by our team. For your specific course, college, or district,
+        book a free college counselling call and we'll confirm the latest admission status for you.</p>
+      <div style="text-align:center; margin-top:30px;">
+        <a href="./admission-info.html" style="display:inline-block; padding:14px 32px; background:var(--saffron); color:var(--indigo-deep); font-weight:700; border-radius:30px; text-decoration:none; font-size:16px; transition:transform 0.2s; box-shadow:0 4px 12px rgba(255,153,51,0.2);" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">View Complete Admission Updates</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="light" id="award">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Award Distribution</span>
+        <h2>Recognition delivered to the student - not the other way around.</h2>
+        <p>We celebrate the relentless dedication, late-night studies, and unwavering focus of our brightest minds. May this recognition be a stepping stone to even greater achievements in your academic journey. Your hard work inspires us all, and we wish you continued success as you shape a brilliant future!</p>
+      </div>
+
+      <div class="why-grid" id="dynamicQuotesGrid">
+        <!-- Quotes will be injected here dynamically -->
+      </div>
+
+      <style>
+        @keyframes popIn {
+          0% { transform: scale(0.8); opacity: 0; }
+          60% { transform: scale(1.05); opacity: 1; }
+          100% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes popOut {
+          0% { transform: scale(1); opacity: 1; }
+          100% { transform: scale(0.8); opacity: 0; }
+        }
+        .pop-in { animation: popIn 0.4s ease-out forwards; }
+        .pop-out { animation: popOut 0.3s ease-in forwards; }
+      </style>
+
+      <script>
+        let dynamicQuotes = [];
+        let currentQuotes = [];
+        
+        async function fetchQuotes() {
+          try {
+            const res = await fetch('http://localhost:8080/api/quotes');
+            if (res.ok) {
+              const data = await res.json();
+              if (data && data.length > 0) {
+                dynamicQuotes = data;
+                return;
+              }
+            }
+          } catch (e) { console.error('Failed to fetch quotes', e); }
+          // Fallback
+          dynamicQuotes = [
+            { author: "Nelson Mandela", text: "Education is the most powerful weapon which you can use to change the world." },
+            { author: "Eleanor Roosevelt", text: "The future belongs to those who believe in the beauty of their dreams." },
+            { author: "Winston Churchill", text: "Success is not final, failure is not fatal: it is the courage to continue that counts." },
+            { author: "John Wooden", text: "Don't let what you cannot do interfere with what you can do." }
+          ];
+        }
+
+        function getRandomQuote() {
+          let q;
+          let attempts = 0;
+          do {
+            q = dynamicQuotes[Math.floor(Math.random() * dynamicQuotes.length)];
+            attempts++;
+          } while (dynamicQuotes.length > 4 && currentQuotes.find(cq => cq && cq.author === q.author) && attempts < 10);
+          return q;
+        }
+
+        function renderQuoteBox(index, quote) {
+          return `
+            <div class="why-item pop-in" id="quote-box-${index}" style="justify-content:center;">
+              <div style="flex:1;">
+                <h4 style="color:var(--saffron); font-size:18px; margin-bottom:8px;">${quote.author}</h4>
+                <p style="font-style:italic; font-size:16px;">"${quote.text}"</p>
+              </div>
+            </div>
+          `;
+        }
+
+        async function initQuotes() {
+          await fetchQuotes();
+          const grid = document.getElementById('dynamicQuotesGrid');
+          let html = '';
+          const count = Math.min(4, Math.max(1, dynamicQuotes.length));
+          for (let i = 0; i < count; i++) {
+            const q = getRandomQuote();
+            currentQuotes[i] = q;
+            html += renderQuoteBox(i, q);
+          }
+          grid.innerHTML = html;
+
+          if (dynamicQuotes.length > 1) {
+            setInterval(() => {
+              const indexToChange = Math.floor(Math.random() * count);
+              const box = document.getElementById(`quote-box-${indexToChange}`);
+              if(box) {
+                box.classList.remove('pop-in');
+                box.classList.add('pop-out');
+                
+                setTimeout(() => {
+                  const newQ = getRandomQuote();
+                  currentQuotes[indexToChange] = newQ;
+                  box.outerHTML = renderQuoteBox(indexToChange, newQ);
+                }, 300); // wait for popOut animation
+              }
+            }, 4000);
+          }
+        }
+
+        document.addEventListener('DOMContentLoaded', initQuotes);
+        // Fallback if DOM is already loaded
+        if(document.readyState === "complete" || document.readyState === "interactive") {
+          initQuotes();
+        }
+      </script>
+
+      <!-- DYNAMIC TOPPERS RENDERED HERE -->
+      <div style="position:relative; margin-top:40px;">
+        <button onclick="scrollToppers(-1)" style="position:absolute; top:50%; left:-20px; transform:translateY(-50%); background:rgba(0,0,0,0.5); color:#fff; border:none; width:40px; height:40px; border-radius:50%; font-size:20px; cursor:pointer; z-index:10;">&#10094;</button>
+        
+        <div id="dynamicToppersGrid" class="team-grid-slider" style="display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:24px; padding:20px 0; scrollbar-width:none;">
+        </div>
+        
+        <button onclick="scrollToppers(1)" style="position:absolute; top:50%; right:-20px; transform:translateY(-50%); background:rgba(0,0,0,0.5); color:#fff; border:none; width:40px; height:40px; border-radius:50%; font-size:20px; cursor:pointer; z-index:10;">&#10095;</button>
+      </div>
+      
+      <div style="text-align:center; margin-top:40px;">
+        <a href="./toppers.html" style="display:inline-block; padding:14px 32px; background:var(--saffron); color:var(--indigo-deep); border-radius:999px; text-decoration:none; font-weight:700; font-size:16px; transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">View All Toppers</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="mentor-cta-section" id="become-mentor" style="padding: 100px 0; background: linear-gradient(135deg, var(--indigo-deep) 0%, #0f172a 100%); color: #fff; position: relative; overflow: hidden;">
+    <!-- Abstract Shapes -->
+    <div style="position:absolute; top:-150px; right:-100px; width:500px; height:500px; background:radial-gradient(circle, rgba(255,153,51,0.15) 0%, transparent 70%); border-radius:50%; filter:blur(40px);"></div>
+    <div style="position:absolute; bottom:-150px; left:-100px; width:400px; height:400px; background:radial-gradient(circle, rgba(19,136,8,0.15) 0%, transparent 70%); border-radius:50%; filter:blur(40px);"></div>
+    
+    <div class="wrap" style="position:relative; z-index:2;">
+      <div class="mentor-cta-layout" style="display:grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: center;">
+        
+        <!-- Left Column: Content -->
+        <div>
+          <span style="display:inline-block; padding:6px 16px; background:rgba(255,153,51,0.15); color:var(--saffron); border-radius:30px; font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:1px; margin-bottom:24px; border:1px solid rgba(255,153,51,0.3);">Join Our Mission</span>
+          <h2 style="font-family:'Fraunces',serif; font-size: 44px; font-weight: 700; line-height: 1.15; margin-bottom: 24px; color:#fff;">
+            Become a Mentor with <span style="color:var(--saffron);">UtsavPath</span>
+          </h2>
+          <p style="font-size: 17px; line-height: 1.7; color: rgba(255,255,255,0.85); margin-bottom: 32px;">
+            Share your knowledge, support students across Uttar Pradesh, and help shape the next generation of careers, college admissions, and scholarship success. Your guidance can be the turning point in a student's life.
+          </p>
+          
+          <div style="display:flex; flex-direction:column; gap:16px; margin-bottom:40px;">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div style="width:24px; height:24px; border-radius:50%; background:var(--emerald); display:flex; align-items:center; justify-content:center; color:#fff; flex-shrink:0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+              <span style="font-size:16px; font-weight:500;">Flexible remote volunteering (2-4 hours/week)</span>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div style="width:24px; height:24px; border-radius:50%; background:var(--emerald); display:flex; align-items:center; justify-content:center; color:#fff; flex-shrink:0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+              <span style="font-size:16px; font-weight:500;">Network with other industry professionals</span>
+            </div>
+          </div>
+          
+          <a href="./mentor-register.html" style="display:inline-flex; align-items:center; gap:10px; padding:16px 36px; background:var(--saffron); color:var(--indigo-deep); font-weight:700; border-radius:30px; text-decoration:none; font-size:17px; transition:all 0.3s; box-shadow:0 8px 24px rgba(255,153,51,0.3);" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 12px 28px rgba(255,153,51,0.4)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 24px rgba(255,153,51,0.3)';">
+            Apply to be a Mentor 
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+        </div>
+
+        <!-- Right Column: Grid of Responsibilities/Details -->
+        <div class="mentor-features-grid" style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+          <div class="mentor-feature-card" style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); padding:28px 24px; border-radius:20px; backdrop-filter:blur(10px); transition:transform 0.3s, background 0.3s;" onmouseover="this.style.transform='translateY(-5px)'; this.style.background='rgba(255,255,255,0.06)';" onmouseout="this.style.transform='translateY(0)'; this.style.background='rgba(255,255,255,0.03)';">
+            <div style="width:48px; height:48px; border-radius:14px; background:linear-gradient(135deg, rgba(255,153,51,0.2), rgba(255,153,51,0.05)); margin-bottom:20px; display:flex; align-items:center; justify-content:center; color:var(--saffron);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <h3 style="font-family:'Fraunces',serif; font-size:20px; font-weight:600; margin-bottom:10px; color:#fff;">Career Guidance</h3>
+            <p style="color:rgba(255,255,255,0.6); line-height:1.6; font-size:14.5px; margin:0;">Guide learners through subject choices, aptitude discovery, and modern career options.</p>
+          </div>
+          
+          <div class="mentor-feature-card" style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); padding:28px 24px; border-radius:20px; backdrop-filter:blur(10px); transition:transform 0.3s, background 0.3s; transform:translateY(30px);" onmouseover="this.style.transform='translateY(25px)'; this.style.background='rgba(255,255,255,0.06)';" onmouseout="this.style.transform='translateY(30px)'; this.style.background='rgba(255,255,255,0.03)';">
+            <div style="width:48px; height:48px; border-radius:14px; background:linear-gradient(135deg, rgba(19,136,8,0.2), rgba(19,136,8,0.05)); margin-bottom:20px; display:flex; align-items:center; justify-content:center; color:var(--emerald);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div>
+            <h3 style="font-family:'Fraunces',serif; font-size:20px; font-weight:600; margin-bottom:10px; color:#fff;">Mental Support</h3>
+            <p style="color:rgba(255,255,255,0.6); line-height:1.6; font-size:14.5px; margin:0;">Provide emotional encouragement and motivation during high-stress admission periods.</p>
+          </div>
+
+          <div class="mentor-feature-card" style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); padding:28px 24px; border-radius:20px; backdrop-filter:blur(10px); transition:transform 0.3s, background 0.3s;" onmouseover="this.style.transform='translateY(-5px)'; this.style.background='rgba(255,255,255,0.06)';" onmouseout="this.style.transform='translateY(0)'; this.style.background='rgba(255,255,255,0.03)';">
+            <div style="width:48px; height:48px; border-radius:14px; background:linear-gradient(135deg, rgba(19,136,8,0.2), rgba(19,136,8,0.05)); margin-bottom:20px; display:flex; align-items:center; justify-content:center; color:var(--emerald);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+            <h3 style="font-family:'Fraunces',serif; font-size:20px; font-weight:600; margin-bottom:10px; color:#fff;">CUET & Exams</h3>
+            <p style="color:rgba(255,255,255,0.6); line-height:1.6; font-size:14.5px; margin:0;">Help students map their strengths to the right colleges and build test strategies.</p>
+          </div>
+          
+          <div class="mentor-feature-card" style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); padding:28px 24px; border-radius:20px; backdrop-filter:blur(10px); transition:transform 0.3s, background 0.3s; transform:translateY(30px);" onmouseover="this.style.transform='translateY(25px)'; this.style.background='rgba(255,255,255,0.06)';" onmouseout="this.style.transform='translateY(30px)'; this.style.background='rgba(255,255,255,0.03)';">
+            <div style="width:48px; height:48px; border-radius:14px; background:linear-gradient(135deg, rgba(255,153,51,0.2), rgba(255,153,51,0.05)); margin-bottom:20px; display:flex; align-items:center; justify-content:center; color:var(--saffron);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></div>
+            <h3 style="font-family:'Fraunces',serif; font-size:20px; font-weight:600; margin-bottom:10px; color:#fff;">Scholarship Help</h3>
+            <p style="color:rgba(255,255,255,0.6); line-height:1.6; font-size:14.5px; margin:0;">Join a network that brings equal access to financial aid and university scholarships.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    
+    <style>
+      @media (max-width: 900px) {
+        .mentor-features-grid { grid-template-columns: 1fr !important; }
+      }
+    </style>
+  </section>
+
+  <section class="cta-band" id="register" style="padding: 60px 0; background-color: #f8fafc; background-image: radial-gradient(rgba(31, 44, 92, 0.1) 2px, transparent 2px); background-size: 30px 30px; color: var(--indigo-deep); text-align: center; position: relative; border-top: 1px solid rgba(31, 44, 92, 0.05); overflow: hidden;">
+    
+    <!-- Modern Graphic Elements -->
+    <div style="position: absolute; top: 15%; left: 8%; width: 180px; height: 180px; border: 2px dashed rgba(31, 44, 92, 0.15); border-radius: 50%; animation: cta-spin 30s linear infinite;"></div>
+    <div style="position: absolute; bottom: 10%; right: 5%; width: 250px; height: 250px; background: linear-gradient(135deg, rgba(255,153,51,0.05), rgba(255,153,51,0)); border-radius: 30px; transform: rotate(15deg);"></div>
+    <div style="position: absolute; top: 10%; right: 15%; width: 80px; height: 80px; border: 4px solid rgba(79,70,229,0.05); border-radius: 16px; transform: rotate(-20deg);"></div>
+    <div style="position: absolute; bottom: 20%; left: 15%; width: 40px; height: 40px; background: rgba(79,70,229,0.05); border-radius: 50%;"></div>
+
+    <div class="wrap" style="position: relative; z-index: 2; max-width: 800px; margin: 0 auto; background: #fff; padding: 50px 40px; border-radius: 16px; box-shadow: 0 10px 30px rgba(31, 44, 92, 0.05); border: 1px solid rgba(31, 44, 92, 0.05);">
+      <h2 style="font-size: 32px; font-weight: 700; margin-bottom: 16px; line-height: 1.3; color:var(--indigo-deep);">Registration for 2026–2027 is now open.</h2>
+      <p style="font-size: 16px; line-height: 1.6; margin-bottom: 32px; font-weight: 400; color: rgba(31, 44, 92, 0.8); max-width: 600px; margin-left: auto; margin-right: auto;">
+        Join students across Uttar Pradesh in career counselling, college counselling for CUET UG/PG, and the Trust's scholarship programmes.
+      </p>
+      <a href="./student-register.html" style="background: var(--saffron); color: var(--indigo-deep); padding: 14px 36px; font-size: 16px; font-weight: 600; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; transition: all 0.2s ease; box-shadow: 0 4px 12px rgba(255,153,51,0.2);" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 16px rgba(255,153,51,0.3)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(255,153,51,0.2)';">
+        Register as Student
+        <span style="font-size: 18px; line-height:1;">🎓</span>
+      </a>
+    </div>
+
+    <style>
+      @keyframes cta-spin { 100% { transform: rotate(360deg); } }
+      @media (max-width: 768px) {
+        .cta-band .wrap { padding: 40px 24px !important; }
+        .cta-band h2 { font-size: 32px !important; }
+      }
+    </style>
+  </section>
+
+  <footer id="contact">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="brand">
+            <div class="seal"></div>
+            <div class="brand-text">
+              <div class="name">UtsavPath</div>
+            </div>
+          </div>
+          <p style="margin-top: 14px; font-size: 14px; color: var(--ink-soft); line-height: 1.6; max-width: 260px;">Guidance for higher education admissions and scholarships across Uttar Pradesh.</p>
+        </div>
+        <div>
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="#about">About the Founder</a></li>
+            <li><a href="#services">Our Services</a></li>
+            <li><a href="#programs">Success Stories</a></li>
+            <li><a href="#award">Scholarship Award</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Contact</h5>
+          <ul>
+            <li>Uttar Pradesh, India (State-Level Operations)</li>
+            <li>info@utsavpath.org</li>
+            <li>+91 9565640535</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 UtsavPath. All rights reserved.</span>
+        <span>Academic Year 2026–2027 · Empowering Futures Through Education</span>
+      </div>
+    </div>
+  </footer>
+  </section>
+  <!-- Video Modal -->
+  <div id="videoModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:9999; align-items:center; justify-content:center; flex-direction:column;" onclick="if(event.target===this) closeVideoModal()">
+    <button onclick="closeVideoModal()" style="position:absolute; top:20px; right:30px; background:transparent; border:none; color:#fff; font-size:36px; cursor:pointer;">&times;</button>
+    <div id="videoModalContent" style="width:80%; height:70%; max-width:800px; background:#000;"></div>
+  </div>
+
+  <script>
+    // ── DYNAMIC ADMISSION FEED ──
+    const FALLBACK_ADMS = [
+      { id: 'a1', status: 'Open', title: 'Lucknow University - UG & PG Admissions 2026–27', date: 'Updated 28 Jun 2026' },
+      { id: 'a2', status: 'Closing Soon', title: 'University of Allahabad (Prayagraj) - UG Admission Window', date: 'Updated 28 Jun 2026' },
+      { id: 'a3', status: 'Upcoming', title: 'Banaras Hindu University (BHU) - PG Admissions via CUET PG', date: 'Updated 28 Jun 2026' },
+      { id: 'a4', status: 'Open', title: 'Dr. A.P.J. Abdul Kalam Technical University (AKTU) - B.Tech Registrations', date: 'Updated 27 Jun 2026' },
+      { id: 'a5', status: 'Upcoming', title: 'Deen Dayal Upadhyaya Gorakhpur University - Admission Notifications', date: 'Updated 25 Jun 2026' }
+    ];
+
+    function getStatusClass(status) {
+      if (status === 'Open') return 'status-open';
+      if (status === 'Closing Soon') return 'status-closing';
+      return 'status-upcoming';
+    }
+
+    async function loadAdmUpdates() {
+      const feed = document.getElementById('dynamicAdmissionFeed');
+      if(!feed) return;
+      try {
+        const res = await fetch('http://localhost:8080/api/admission-updates');
+        let data = await res.json();
+        const toRender = ((data && data.length > 0) ? data : FALLBACK_ADMS).slice(0, 5);
+        feed.innerHTML = toRender.map(u => `
+          <div class="admission-item">
+            <div class="adm-status ${getStatusClass(u.status)}">${u.status}</div>
+            <div>
+              <h4 style="font-family:'Fraunces',serif; font-size:16px; color:#fff; margin:0;">${u.title}</h4>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:12px; color:rgba(255,255,255,0.4);">${u.date}</div>
+            </div>
+          </div>
+        `).join('');
+      } catch (err) {
+        feed.innerHTML = FALLBACK_ADMS.slice(0, 5).map(u => `
+          <div class="admission-item">
+            <div class="adm-status ${getStatusClass(u.status)}">${u.status}</div>
+            <div>
+              <h4 style="font-family:'Fraunces',serif; font-size:16px; color:#fff; margin:0;">${u.title}</h4>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:12px; color:rgba(255,255,255,0.4);">${u.date}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    async function loadStories() {
+      const feed = document.getElementById('dynamicStoriesFeed');
+      if (!feed) return;
+      try {
+        const res = await fetch('http://localhost:8080/api/stories');
+        let toRender = await res.json();
+        if(!toRender || toRender.length === 0) {
+          feed.innerHTML = '<div style="width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:40px 20px; text-align:center; background:#fff; border-radius:16px; border:1px dashed rgba(31,44,92,0.15); grid-column:1/-1;"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--saffron)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:16px; opacity:0.8;"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg><h4 style="font-family:\'Fraunces\',serif; font-size:20px; color:var(--indigo-deep); margin-bottom:8px;">No stories published yet</h4><p style="color:var(--ink-soft); font-size:15px; margin:0;">Check back soon for new student success stories.</p></div>';
+          return;
+        }
+        
+        const colors = ['#E0832E', '#1C7A4D', '#16243F', '#3b82f6'];
+        feed.innerHTML = toRender.map((s, idx) => {
+          let color = s.color || colors[idx % colors.length];
+          let mediaHtml = '';
+          
+          if (s.videoName) {
+            mediaHtml = `
+              <video src="http://localhost:8080/uploads/${s.videoName}" class="insta-reel-media" playsinline loop onclick="toggleReelVideo(this)"></video>
+              <div class="insta-reel-play-btn" onclick="toggleReelVideo(this.previousElementSibling)">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            `;
+          } else if (s.photoName) {
+            mediaHtml = `<img src="http://localhost:8080/uploads/${s.photoName}" class="insta-reel-media" alt="${s.studentName}">`;
+          } else {
+            mediaHtml = `<div class="insta-reel-media" style="background: linear-gradient(135deg, var(--indigo), var(--indigo-deep)); display:flex; align-items:center; justify-content:center; color:white; font-family:'Fraunces',serif; font-size:48px;">${(s.studentName || 'S').charAt(0).toUpperCase()}</div>`;
+          }
+
+          return `
+          <div class="insta-reel-card" style="border: 1px solid rgba(255,255,255,0.1); flex: 0 0 280px; scroll-snap-align: start;">
+            ${mediaHtml}
+            <div class="insta-reel-overlay">
+              <span class="insta-reel-tag" style="background: ${color}; color: #fff;">${s.achievementTag || 'Success'}</span>
+              <h3 class="insta-reel-name">${s.studentName}</h3>
+              <div class="insta-reel-story">"${s.story}"</div>
+            </div>
+          </div>
+          `;
+        }).join('');
+      } catch (err) {
+        feed.innerHTML = '<div style="width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:40px 20px; text-align:center; background:#fff; border-radius:16px; border:1px dashed rgba(31,44,92,0.15); grid-column:1/-1;"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:16px; opacity:0.8;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><h4 style="font-family:\'Fraunces\',serif; font-size:20px; color:var(--indigo-deep); margin-bottom:8px;">Error loading stories</h4><p style="color:var(--ink-soft); font-size:15px; margin:0;">We encountered a problem fetching the stories.</p></div>';
+      }
+    }
+
+    function toggleReelVideo(videoEl) {
+      const playBtn = videoEl.nextElementSibling;
+      if (videoEl.paused) {
+        videoEl.play();
+        if (playBtn && playBtn.classList.contains('insta-reel-play-btn')) {
+          playBtn.style.opacity = '0';
+          playBtn.style.pointerEvents = 'none';
+        }
+      } else {
+        videoEl.pause();
+        if (playBtn && playBtn.classList.contains('insta-reel-play-btn')) {
+          playBtn.style.opacity = '1';
+          playBtn.style.pointerEvents = 'auto';
+        }
+      }
+    }
+
+    async function loadHomeMentors() {
+      try {
+        const res = await fetch('http://localhost:8080/api/mentors');
+        let data = await res.json();
+        const raw = data.content || data;
+        raw.sort((a, b) => b.id - a.id);
+        const top6 = raw.slice(0, 6);
+        
+        const grid = document.getElementById("dynamicMentorsGrid");
+        if(!top6 || top6.length === 0) {
+           grid.innerHTML = '<div style="width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:40px 20px; text-align:center; background:#fff; border-radius:16px; border:1px dashed rgba(31,44,92,0.15); grid-column:1/-1;"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--saffron)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:16px; opacity:0.8;"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><h4 style="font-family:\'Fraunces\',serif; font-size:20px; color:var(--indigo-deep); margin-bottom:8px;">Mentors joining soon</h4><p style="color:var(--ink-soft); font-size:15px; margin:0;">Our expert mentors are getting ready.</p></div>';
+           return;
+        }
+
+        grid.innerHTML = top6.map((m, idx) => {
+          const initial = m.fullName.charAt(0).toUpperCase();
+          const role = m.expertise || 'Career & Admission Mentor';
+          
+          let bgColors = [
+            'linear-gradient(135deg,var(--saffron),var(--indigo-deep))',
+            'linear-gradient(135deg,var(--emerald),#115535)',
+            'linear-gradient(135deg,#7e22ce,#4c1d95)'
+          ];
+          const bg = bgColors[idx % bgColors.length];
+
+          const photoHtml = m.photoName 
+            ? `<img src="http://localhost:8080/uploads/${m.photoName}" alt="${m.fullName}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1;">`
+            : `<div style="position:absolute; inset:0; width:100%; height:100%; background:${bg}; z-index:1; display:flex; align-items:center; justify-content:center; font-size:80px; font-weight:700; color:rgba(255,255,255,0.5); font-family:'Fraunces',serif;">${initial}</div>`;
+
+          const externalUrl = m.videoUrl || null;
+          const uploadedSrc = m.videoFileName ? `http://localhost:8080/uploads/${m.videoFileName}` : null;
+          
+          let playBtn = "";
+          if (uploadedSrc || externalUrl) {
+            const isExt = externalUrl && !uploadedSrc;
+            const srcToPass = uploadedSrc ? uploadedSrc : externalUrl;
+            playBtn = `<button onclick="event.preventDefault(); playMentorVideoInline(this, '${srcToPass}', ${isExt})" style="position:absolute; top:16px; right:16px; background:rgba(0,0,0,0.6); color:#fff; border:none; border-radius:50%; width:44px; height:44px; display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:10; backdrop-filter:blur(4px); font-size:16px; transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">▶</button>`;
+          }
+
+          return `
+            <a href="./mentor-profile.html?id=${m.id}" class="team-card-link" style="text-decoration:none; color:inherit; flex:0 0 auto; scroll-snap-align:start;">
+              <div class="team-card" style="position:relative; width:300px; height:400px; border-radius:16px; overflow:hidden; box-shadow:0 12px 24px rgba(0,0,0,0.15);">
+                ${photoHtml}
+                ${playBtn}
+                <div class="team-card-overlay" style="position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 50%, transparent 100%); z-index:2; display:flex; flex-direction:column; justify-content:flex-end; padding:24px; color:#fff; text-align:center;">
+                  
+                  <h4 style="font-family:'Fraunces',serif; font-size:24px; margin:0 0 8px 0; text-shadow:0 2px 4px rgba(0,0,0,0.5);">${m.fullName}</h4>
+                  
+                  <div style="display:flex; align-items:center; justify-content:center; gap:12px; font-size:14px; font-weight:600; margin-bottom:16px; color:rgba(255,255,255,0.9);">
+                    <span>★ ${m.avgRating ? m.avgRating.toFixed(1) : '5.0'}</span>
+                    <span style="width:1px; height:12px; background:rgba(255,255,255,0.5);"></span>
+                    <span>${m.totalReviews || 0} sessions</span>
+                  </div>
+
+                  <div style="width:100%; height:1px; background:rgba(255,255,255,0.2); margin-bottom:16px;"></div>
+
+                  <div style="display:flex; align-items:center; justify-content:center; gap:8px; font-size:13px; font-weight:600;">
+                    <span style="color:rgba(255,255,255,0.8);">Rated for</span>
+                    <span style="background:var(--saffron); color:var(--indigo-deep); padding:6px 12px; border-radius:20px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:150px; font-weight:700;">${role}</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+          `;
+        }).join('');
+
+      } catch (e) {
+        console.error("Failed to load mentors", e);
+      }
+    }
+
+    function playMentorVideoInline(btnEl, src, isExternal) {
+      const card = btnEl.closest('.team-card');
+      if (!card) return;
+      
+      let mediaHtml = '';
+      if (!isExternal) {
+        mediaHtml = `<video playsinline autoplay loop src="${src}" onclick="this.paused ? this.play() : this.pause()" style="position:absolute; inset:0; width:100%; height:100%; object-fit:contain; z-index:15; background:#000; cursor:pointer;"></video>`;
+      } else {
+        const isYouTube = src.includes('youtube.com') || src.includes('youtu.be');
+        if (isYouTube) {
+          const ytMatch = src.match(/(?:v=|youtu\.be\/)([A-Za-z0-9_\-]{11})/);
+          const ytId = ytMatch ? ytMatch[1] : null;
+          if (ytId) {
+             mediaHtml = `<iframe src="https://www.youtube.com/embed/${ytId}?autoplay=1&controls=0&fs=0" style="position:absolute; inset:0; width:100%; height:100%; border:none; z-index:15; background:#000;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>`;
+          } else {
+             mediaHtml = `<video playsinline autoplay loop src="${src}" onclick="this.paused ? this.play() : this.pause()" style="position:absolute; inset:0; width:100%; height:100%; object-fit:contain; z-index:15; background:#000; cursor:pointer;"></video>`;
+          }
+        } else {
+          mediaHtml = `<video playsinline autoplay loop src="${src}" onclick="this.paused ? this.play() : this.pause()" style="position:absolute; inset:0; width:100%; height:100%; object-fit:contain; z-index:15; background:#000; cursor:pointer;"></video>`;
+        }
+      }
+
+      const closeBtn = `<button onclick="event.preventDefault(); this.parentElement.remove();" style="position:absolute; top:16px; right:16px; background:rgba(0,0,0,0.6); color:#fff; border:none; border-radius:50%; width:36px; height:36px; display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:20; backdrop-filter:blur(4px); font-size:16px;">✖</button>`;
+
+      const container = document.createElement('div');
+      container.style.position = 'absolute';
+      container.style.inset = '0';
+      container.style.zIndex = '15';
+      container.innerHTML = mediaHtml + closeBtn;
+      container.onclick = (e) => { e.stopPropagation(); };
+      
+      card.appendChild(container);
+    }
+
+    function openVideoModal(src, isExternal) {
+      const modal = document.getElementById('videoModal');
+      const content = document.getElementById('videoModalContent');
+      if (!modal || !content) return;
+      
+      let html = "";
+      if (!isExternal) {
+        html = `<video controls autoplay src="${src}" style="width:100%; height:100%; object-fit:contain;"></video>`;
+      } else {
+        const isYouTube = src.includes('youtube.com') || src.includes('youtu.be');
+        if (isYouTube) {
+          const ytMatch = src.match(/(?:v=|youtu\.be\/)([A-Za-z0-9_\-]{11})/);
+          const ytId = ytMatch ? ytMatch[1] : null;
+          if (ytId) {
+             html = `<iframe src="https://www.youtube.com/embed/${ytId}?autoplay=1" style="width:100%;height:100%;border:none;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+          } else {
+             html = `<video controls autoplay src="${src}" style="width:100%; height:100%; object-fit:contain;"></video>`;
+          }
+        } else {
+          html = `<video controls autoplay src="${src}" style="width:100%; height:100%; object-fit:contain;"></video>`;
+        }
+      }
+      content.innerHTML = html;
+      modal.style.display = 'flex';
+    }
+
+    function closeVideoModal() {
+      const modal = document.getElementById('videoModal');
+      const content = document.getElementById('videoModalContent');
+      if (modal) modal.style.display = 'none';
+      if (content) content.innerHTML = "";
+    }
+
+    function scrollStories(dir) {
+      const grid = document.getElementById("dynamicStoriesFeed");
+      if (grid) grid.scrollBy({ left: dir * 310, behavior: 'smooth' });
+    }
+
+    function scrollMentors(dir) {
+      const grid = document.getElementById("dynamicMentorsGrid");
+      if (grid) grid.scrollBy({ left: dir * 330, behavior: 'smooth' });
+    }
+
+    function scrollToppers(dir) {
+      const grid = document.getElementById("dynamicToppersGrid");
+      if (grid) grid.scrollBy({ left: dir * 330, behavior: 'smooth' });
+    }
+
+    async function loadToppers() {
+      try {
+        const res = await fetch('http://localhost:8080/api/toppers');
+        const toppers = await res.json();
+        const grid = document.getElementById('dynamicToppersGrid');
+        
+        if(!toppers || toppers.length === 0) {
+          if (grid) grid.innerHTML = '<div style="width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:40px 20px; text-align:center; background:#fff; border-radius:16px; border:1px dashed rgba(31,44,92,0.15); grid-column:1/-1;"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--saffron)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:16px; opacity:0.8;"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg><h4 style="font-family:\'Fraunces\',serif; font-size:20px; color:var(--indigo-deep); margin-bottom:8px;">No toppers announced yet</h4><p style="color:var(--ink-soft); font-size:15px; margin:0;">Check back soon for the latest scholarship awardees.</p></div>';
+          return;
+        }
+
+        if (grid) {
+          grid.innerHTML = toppers.map(t => {
+            const bg = 'linear-gradient(135deg,var(--saffron),var(--indigo-deep))';
+            const photoHtml = t.photoName 
+              ? `<img src="http://localhost:8080/uploads/${t.photoName}" alt="${t.studentName}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1;">`
+              : `<div style="position:absolute; inset:0; width:100%; height:100%; background:${bg}; z-index:1; display:flex; align-items:center; justify-content:center; font-size:80px; font-weight:700; color:rgba(255,255,255,0.5); font-family:'Fraunces',serif;">${t.studentName.charAt(0).toUpperCase()}</div>`;
+
+            return `
+              <div class="team-card" style="position:relative; width:300px; height:400px; border-radius:16px; overflow:hidden; box-shadow:0 12px 24px rgba(0,0,0,0.15); flex:0 0 auto; scroll-snap-align:start;">
+                ${photoHtml}
+                <div class="team-card-overlay" style="position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 50%, transparent 100%); z-index:2; display:flex; flex-direction:column; justify-content:flex-end; padding:24px; color:#fff; text-align:center;">
+                  
+                  <h4 style="font-family:'Fraunces',serif; font-size:24px; margin:0 0 8px 0; text-shadow:0 2px 4px rgba(0,0,0,0.5);">${t.studentName}</h4>
+                  
+                  <div style="display:flex; align-items:center; justify-content:center; gap:12px; font-size:14px; font-weight:600; margin-bottom:16px; color:rgba(255,255,255,0.9);">
+                    <span>🎓 ${t.location}</span>
+                  </div>
+
+                  <div style="background:rgba(255,255,255,0.1); padding:10px; border-radius:8px; font-family:'Fraunces',serif; font-size:28px; font-weight:700; color:var(--saffron);">
+                    ${t.percentage}%
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      } catch (e) {
+        console.error('Error fetching toppers:', e);
+        const grid = document.getElementById('dynamicToppersGrid');
+        if (grid) grid.innerHTML = '<div style="width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:40px 20px; text-align:center; background:#fff; border-radius:16px; border:1px dashed rgba(31,44,92,0.15); grid-column:1/-1;"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:16px; opacity:0.8;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><h4 style="font-family:\'Fraunces\',serif; font-size:20px; color:var(--indigo-deep); margin-bottom:8px;">Unable to load toppers</h4><p style="color:var(--ink-soft); font-size:15px; margin:0;">We encountered a problem fetching the data.</p></div>';
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadToppers();
+      loadHomeMentors();
+      loadStories();
+      loadAdmUpdates();
+    });
+  </script>
+  <a href="#register" class="mobile-sticky-cta">Book Counselling</a>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+      const navLinksWrap = document.getElementById('navLinksWrap');
+      
+      if(mobileMenuToggle && navLinksWrap) {
+        mobileMenuToggle.addEventListener('click', () => {
+          mobileMenuToggle.classList.toggle('active');
+          navLinksWrap.classList.toggle('open');
+          document.body.style.overflow = navLinksWrap.classList.contains('open') ? 'hidden' : '';
+        });
+        
+        navLinksWrap.querySelectorAll('a:not(.has-dropdown > a)').forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenuToggle.classList.remove('active');
+            navLinksWrap.classList.remove('open');
+            document.body.style.overflow = '';
+          });
+        });
+        
+        document.querySelectorAll('.has-dropdown > a').forEach(link => {
+          link.addEventListener('click', (e) => {
+            if(window.innerWidth <= 900) {
+              e.preventDefault();
+              link.parentElement.classList.toggle('active');
+            }
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html>

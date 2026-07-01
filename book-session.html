@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Session - UtsavPath</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --indigo:#1F2C5C; --indigo-light:#2e3f80;
+    --saffron:#E0832E; --saffron-l:#FFF3E3;
+    --emerald:#138808; --paper:#F5F4F1;
+    --white:#FFFFFF; --border:#E4E4E7;
+    --text:#1A1A2E; --muted:#6B7280;
+    --radius:14px; --shadow:0 4px 24px rgba(31,44,92,0.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter',sans-serif;background:var(--paper);color:var(--text);min-height:100vh;}
+  a{color:inherit;text-decoration:none;}
+  code{font-size:12px;background:#f3f4f6;padding:2px 6px;border-radius:4px;}
+
+  .topbar{background:var(--indigo);padding:16px 32px;display:flex;align-items:center;justify-content:space-between;}
+  .topbar-brand{color:#fff;font-family:'Fraunces',serif;font-size:20px;font-weight:700;}
+  .topbar-back{color:rgba(255,255,255,0.75);font-size:14px;display:flex;align-items:center;gap:6px;transition:color .2s;}
+  .topbar-back:hover{color:#fff;}
+
+  .progress-bar{height:4px;background:#e5e7eb;}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--saffron),var(--indigo));transition:width .4s ease;}
+
+  .page{max-width:1100px;margin:32px auto;padding:0 20px 60px;display:grid;grid-template-columns:320px 1fr;gap:28px;}
+
+  /* MENTOR CARD */
+  .mentor-card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px;position:sticky;top:24px;height:fit-content;}
+  .mc-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--saffron),var(--indigo));color:#fff;font-weight:700;font-size:28px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;}
+  .mc-name{font-family:'Fraunces',serif;font-size:22px;text-align:center;color:var(--indigo);margin-bottom:4px;}
+  .mc-role{text-align:center;font-size:13px;color:var(--muted);margin-bottom:14px;}
+  .stars-row{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:18px;}
+  .stars{color:var(--saffron);letter-spacing:1px;font-size:15px;}
+  .stars-label{font-size:13px;color:var(--muted);}
+  .mc-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px;justify-content:center;}
+  .mc-tag{background:var(--saffron-l);color:var(--indigo);padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;}
+  .divider{height:1px;background:var(--border);margin:16px 0;}
+  .info-row{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px;font-size:13.5px;}
+  .info-icon{font-size:16px;flex-shrink:0;margin-top:1px;}
+  .info-label{font-weight:600;color:var(--indigo);}
+  .info-val{color:var(--muted);}
+  .session-summary{background:linear-gradient(135deg,rgba(31,44,92,0.05),rgba(224,131,46,0.07));border:1px solid var(--border);border-radius:10px;padding:16px;margin-top:18px;}
+  .ss-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:8px;}
+  .ss-row:last-child{margin-bottom:0;}
+  .ss-label{color:var(--muted);}
+  .ss-val{font-weight:600;color:var(--indigo);}
+  .ss-val.pending{color:var(--saffron);font-style:italic;}
+
+  /* BOOKING PANEL */
+  .booking-panel{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:32px;}
+  .panel-title{font-family:'Fraunces',serif;font-size:26px;color:var(--indigo);margin-bottom:6px;}
+  .panel-sub{font-size:14px;color:var(--muted);margin-bottom:26px;}
+
+  /* STEP PILLS */
+  .steps{display:flex;align-items:center;gap:8px;margin-bottom:28px;}
+  .step-pill{display:flex;align-items:center;gap:7px;padding:8px 16px;border-radius:30px;font-size:13px;font-weight:600;background:#f3f4f6;color:var(--muted);transition:all .25s;}
+  .step-pill.active{background:var(--indigo);color:#fff;}
+  .step-pill.done{background:var(--emerald);color:#fff;}
+  .step-num{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;}
+  .step-arrow{color:#d1d5db;font-size:16px;}
+
+  .sec-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;}
+
+  /* DATE STRIP */
+  .date-strip-wrap{overflow-x:auto;padding-bottom:8px;margin-bottom:26px;}
+  .date-strip-wrap::-webkit-scrollbar{height:4px;}
+  .date-strip-wrap::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;}
+  .date-strip{display:flex;gap:10px;width:max-content;padding:2px;}
+  .date-chip{display:flex;flex-direction:column;align-items:center;padding:12px 16px;border-radius:12px;border:2px solid var(--border);cursor:pointer;min-width:66px;background:var(--white);transition:all .18s ease;user-select:none;}
+  .date-chip:hover:not(.no-slots){border-color:var(--saffron);background:var(--saffron-l);}
+  .date-chip.selected{border-color:var(--indigo);background:var(--indigo);color:#fff;}
+  .date-chip.no-slots{opacity:.35;cursor:not-allowed;}
+  .date-chip .d-day{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
+  .date-chip .d-num{font-size:22px;font-weight:800;line-height:1;}
+  .date-chip .d-mon{font-size:10px;margin-top:4px;opacity:.75;}
+
+  /* TIME SLOTS GRID */
+  .slots-grid{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px;min-height:52px;}
+  .slot-chip{padding:11px 20px;border-radius:10px;border:2px solid var(--border);cursor:pointer;font-size:14px;font-weight:600;background:var(--white);transition:all .18s ease;user-select:none;display:flex;align-items:center;gap:8px;}
+  .slot-chip:hover:not(.booked){border-color:var(--saffron);background:var(--saffron-l);}
+  .slot-chip.selected{border-color:var(--indigo);background:var(--indigo);color:#fff;}
+  .slot-chip.booked{color:#d1d5db;border-color:#e5e7eb;cursor:not-allowed;text-decoration:line-through;font-size:13px;}
+  .slot-dot{width:8px;height:8px;border-radius:50%;background:var(--emerald);flex-shrink:0;}
+  .slot-chip.selected .slot-dot{background:rgba(255,255,255,0.7);}
+  .slot-chip.booked .slot-dot{background:#e5e7eb;}
+  .slot-placeholder{font-size:14px;color:var(--muted);padding:16px 20px;background:#f9fafb;border-radius:10px;border:2px dashed var(--border);width:100%;text-align:center;}
+
+  /* FORM */
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;}
+  .form-field{display:flex;flex-direction:column;gap:6px;}
+  .form-field.full{grid-column:1/-1;}
+  .form-field label{font-size:13px;font-weight:600;color:var(--indigo);}
+  .form-field input,.form-field textarea{padding:12px 14px;border:2px solid var(--border);border-radius:10px;font-family:'Inter',sans-serif;font-size:14px;color:var(--text);transition:border-color .18s;background:var(--white);outline:none;}
+  .form-field input:focus,.form-field textarea:focus{border-color:var(--indigo);}
+  .form-field textarea{resize:vertical;min-height:80px;}
+  .field-hint{font-size:11px;color:var(--muted);margin-top:2px;}
+
+  .btn-primary{width:100%;padding:16px;border-radius:12px;border:none;background:linear-gradient(135deg,var(--indigo),var(--indigo-light));color:#fff;font-size:16px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:transform .18s ease,box-shadow .18s ease;display:flex;align-items:center;justify-content:center;gap:10px;}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(31,44,92,0.3);}
+  .btn-primary:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none;}
+  .btn-link{display:inline-block;margin-top:14px;background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer;font-family:'Inter',sans-serif;text-decoration:underline;}
+
+  /* SUCCESS */
+  #successView{display:none;text-align:center;padding:20px 0;}
+  .success-icon{font-size:64px;margin-bottom:16px;animation:pop .4s ease;}
+  @keyframes pop{0%{transform:scale(0.5);opacity:0}100%{transform:scale(1);opacity:1}}
+  .success-title{font-family:'Fraunces',serif;font-size:30px;color:var(--indigo);margin-bottom:10px;}
+  .success-sub{font-size:15px;color:var(--muted);line-height:1.7;max-width:500px;margin:0 auto 24px;}
+  .success-card{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;text-align:left;max-width:500px;margin:0 auto 24px;font-size:14px;line-height:1.9;}
+  .success-card strong{color:var(--indigo);}
+  .action-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+  .wa-btn,.em-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:10px;font-size:14px;font-weight:700;transition:transform .18s ease;}
+  .wa-btn:hover,.em-btn:hover{transform:translateY(-2px);}
+  .wa-btn{background:#25D366;color:#fff;}
+  .em-btn{background:var(--indigo);color:#fff;}
+
+  @media(max-width:768px){
+    .page{grid-template-columns:1fr;}
+    .mentor-card{position:static;}
+    .form-grid{grid-template-columns:1fr;}
+  }
+</style>
+
+  </head>
+<body>
+
+<div class="topbar">
+  <span class="topbar-brand">UtsavPath</span>
+  <a class="topbar-back" id="backLink" href="./mentor-profile.html">
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+    Back to Profile
+  </a>
+</div>
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:33%"></div></div>
+
+<div class="page">
+
+  <!-- LEFT PANEL: Mentor Card -->
+  <aside class="mentor-card">
+    <div class="mc-avatar" id="mcAvatar">VP</div>
+    <div class="mc-name" id="mcName">Loading…</div>
+    <div class="mc-role" id="mcRole"></div>
+    <div class="stars-row">
+      <span class="stars" id="mcStars">★★★★★</span>
+      <span class="stars-label" id="mcRating"></span>
+    </div>
+    <div class="mc-tags" id="mcTags"></div>
+    <div class="divider"></div>
+    <div class="info-row">
+      <span class="info-icon">⏱</span>
+      <div><div class="info-label">Session Duration</div><div class="info-val" id="mcDuration">45 min</div></div>
+    </div>
+    <div class="info-row">
+      <span class="info-icon">📅</span>
+      <div><div class="info-label">Available On</div><div class="info-val" id="mcDays">-</div></div>
+    </div>
+    <div class="session-summary">
+      <div class="ss-row"><span class="ss-label">Date</span><span class="ss-val pending" id="ssDate">Not selected</span></div>
+      <div class="ss-row"><span class="ss-label">Time</span><span class="ss-val pending" id="ssTime">Not selected</span></div>
+      <div class="ss-row"><span class="ss-label">Duration</span><span class="ss-val" id="ssDur">-</span></div>
+    </div>
+  </aside>
+
+  <!-- RIGHT PANEL: Booking Flow -->
+  <main class="booking-panel">
+
+    <div class="steps">
+      <div class="step-pill active" id="pill1"><span class="step-num">1</span> Pick a Slot</div>
+      <span class="step-arrow">›</span>
+      <div class="step-pill" id="pill2"><span class="step-num">2</span> Your Details</div>
+    </div>
+
+    <!-- STEP 1 -->
+    <div id="step1">
+      <div class="panel-title">Book a Session</div>
+      <div class="panel-sub">Pick any available date and time slot from the mentor's schedule.</div>
+
+      <div class="sec-label">Choose a Date</div>
+      <div class="date-strip-wrap"><div class="date-strip" id="dateStrip"></div></div>
+
+      <div class="sec-label">Available Time Slots</div>
+      <div class="slots-grid" id="slotsGrid">
+        <div class="slot-placeholder">👆 Select a date above to see available slots</div>
+      </div>
+
+      <button class="btn-primary" id="nextBtn" disabled onclick="goStep2()">
+        Continue to Your Details &nbsp;
+      </button>
+    </div>
+
+    <!-- STEP 2 -->
+    <div id="step2" style="display:none">
+      <div class="panel-title">Your Details</div>
+      <div class="panel-sub">We'll share your info with the mentor and send the Meet link here.</div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="sName">Full Name *</label>
+          <input id="sName" type="text" placeholder="e.g. Rahul Verma">
+        </div>
+        <div class="form-field">
+          <label for="sPhone">WhatsApp Number *</label>
+          <input id="sPhone" type="tel" placeholder="10-digit mobile" maxlength="10">
+          <span class="field-hint">Meet link will be sent here</span>
+        </div>
+        <div class="form-field full">
+          <label for="sEmail">Email Address *</label>
+          <input id="sEmail" type="email" placeholder="e.g. rahul@gmail.com">
+          <span class="field-hint">Confirmation will also be sent to this email</span>
+        </div>
+        <div class="form-field full">
+          <label for="sMsg">Message for Mentor <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+          <textarea id="sMsg" placeholder="Tell the mentor what you'd like to discuss - e.g. stream selection, CUET prep, scholarship guidance…"></textarea>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="confirmBooking()">🎓 &nbsp;Confirm Booking</button>
+      <button class="btn-link" onclick="goStep1()">← Back to slot selection</button>
+    </div>
+
+    <!-- SUCCESS -->
+    <div id="successView">
+      <div class="success-icon">🎉</div>
+      <div class="success-title">Session Requested!</div>
+      <p class="success-sub">Your booking request has been sent to the mentor. Once they confirm, you'll receive the Google Meet link directly on <strong>WhatsApp</strong> and <strong>Email</strong>.</p>
+      <div class="success-card" id="successDetail"></div>
+      <div class="action-row">
+        <a class="wa-btn" id="waBtn" href="#" target="_blank" rel="noopener">💬 WhatsApp Confirmation</a>
+        <a class="em-btn" id="emBtn" href="#">✉️ Email Confirmation</a>
+      </div>
+      <br>
+      <a href="./mentors.html" style="font-size:13px;color:var(--muted);text-decoration:underline;">← Browse more mentors</a>
+    </div>
+
+  </main>
+</div>
+
+<script>
+const TRUST_PHONE = '919565640535';
+const TRUST_EMAIL = 'info@utsavpath.org';
+const params = new URLSearchParams(location.search);
+const mentorId = parseInt(params.get('mentorId') || '1');
+
+const FALLBACK_MENTORS = {
+  1:{fullName:'Priya Yadav',role:'Career Counselling Expert',avgRating:4.8,totalReviews:32,expertiseTags:['Stream Selection','Class 6-12','Career Counselling']},
+  2:{fullName:'Utsav Sharma',role:'Admission Counselling Specialist',avgRating:4.6,totalReviews:18,expertiseTags:['CUET UG/PG','College Selection']},
+  3:{fullName:'Depanjali Kushwaha',role:'Academic & Career Guide',avgRating:4.9,totalReviews:27,expertiseTags:['Scholarship Guidance','District Outreach']},
+  4:{fullName:'Nidhi Sharma',role:'Professional Development Coach',avgRating:4.5,totalReviews:14,expertiseTags:['PG Programs','Career Planning']}
+};
+
+let mentor = FALLBACK_MENTORS[mentorId] || FALLBACK_MENTORS[1];
+let allSlots = [], selectedDate = null, selectedSlot = null;
+
+const DAY_NAMES = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const LONG_DAYS  = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MON_NAMES  = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+async function init() {
+  try {
+    const r = await fetch(`http://localhost:8080/api/mentors/${mentorId}`);
+    if (r.ok) { const d = await r.json(); mentor = {...d, expertiseTags: d.expertise?[d.expertise]:[]}; }
+  } catch(e){}
+  renderMentor();
+  loadSlots();
+}
+
+function initials(n){ return (n||'VP').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase(); }
+function stars(r){ const f=Math.round(r||5); return '★'.repeat(f)+'☆'.repeat(5-f); }
+
+function renderMentor(){
+  document.getElementById('mcAvatar').textContent = initials(mentor.fullName);
+  document.getElementById('mcName').textContent   = mentor.fullName;
+  document.getElementById('mcRole').textContent   = mentor.role||'Mentor';
+  document.getElementById('mcStars').textContent  = stars(mentor.avgRating);
+  document.getElementById('mcRating').textContent = `${(mentor.avgRating||5).toFixed(1)} · ${mentor.totalReviews||0} reviews`;
+  document.getElementById('mcTags').innerHTML = (mentor.expertiseTags||[]).map(t=>`<span class="mc-tag">${t}</span>`).join('');
+  document.getElementById('backLink').href = `./mentor-profile.html?id=${mentorId}`;
+  document.title = `Book with ${mentor.fullName} - UtsavPath`;
+}
+
+function fmtKey(d){ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+function parseKey(s){ const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); }
+function fmtTime(t){
+  const [h,m]=t.split(':').map(Number);
+  return `${h%12||12}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`;
+}
+function fmtDateDisp(key){
+  const d=parseKey(key);
+  return `${LONG_DAYS[d.getDay()]}, ${d.getDate()} ${MON_NAMES[d.getMonth()]}`;
+}
+
+function loadSlots(){
+  try {
+    const raw = localStorage.getItem('vpt_availability');
+    if(raw) allSlots = JSON.parse(raw).filter(s=>s.mentorId==mentorId);
+  } catch(e){}
+  if(!allSlots.length) allSlots = makeDemoSlots();
+
+  const dur = allSlots[0]?.duration || 45;
+  const uniqueDays = [...new Set(allSlots.map(s=>s.day))];
+  document.getElementById('mcDuration').textContent = `${dur} min`;
+  document.getElementById('mcDays').textContent     = uniqueDays.join(', ') || '-';
+  document.getElementById('ssDur').textContent      = `${dur} min`;
+  renderDateStrip();
+}
+
+function makeDemoSlots(){
+  const slots=[], today=new Date();
+  today.setHours(0,0,0,0);
+  const timesMap = {Monday:['09:00','10:00','11:00','14:00','15:00'],Wednesday:['10:00','11:00','15:00','16:00'],Friday:['09:00','11:00','14:00','16:00']};
+  for(let i=1;i<=21;i++){
+    const d=new Date(today); d.setDate(today.getDate()+i);
+    const dayName=LONG_DAYS[d.getDay()];
+    if(timesMap[dayName]) timesMap[dayName].forEach(t=>{
+      slots.push({id:`demo-${fmtKey(d)}-${t}`,mentorId,day:dayName,date:fmtKey(d),time:t,duration:45,isBooked:Math.random()<0.2});
+    });
+  }
+  return slots;
+}
+
+function isBooked(slotId){
+  const bks = JSON.parse(localStorage.getItem('vpt_bookings')||'[]');
+  return bks.some(b=>b.slotId===slotId && b.status!=='rejected');
+}
+
+function renderDateStrip(){
+  const datesWithSlots = new Set(allSlots.map(s=>s.date));
+  const today = new Date(); today.setHours(0,0,0,0);
+  const strip = document.getElementById('dateStrip');
+  strip.innerHTML='';
+  for(let i=1;i<=21;i++){
+    const d=new Date(today); d.setDate(today.getDate()+i);
+    const key=fmtKey(d), has=datesWithSlots.has(key);
+    const chip=document.createElement('div');
+    chip.className='date-chip'+(has?'':' no-slots');
+    chip.dataset.key=key;
+    chip.innerHTML=`<div class="d-day">${DAY_NAMES[d.getDay()]}</div><div class="d-num">${d.getDate()}</div><div class="d-mon">${MON_NAMES[d.getMonth()]}</div>`;
+    if(has) chip.addEventListener('click',()=>pickDate(key,chip));
+    strip.appendChild(chip);
+  }
+}
+
+function pickDate(key,chip){
+  document.querySelectorAll('.date-chip').forEach(c=>c.classList.remove('selected'));
+  chip.classList.add('selected');
+  selectedDate=key; selectedSlot=null;
+  document.getElementById('ssDate').textContent=fmtDateDisp(key);
+  document.getElementById('ssDate').className='ss-val';
+  document.getElementById('ssTime').textContent='Not selected';
+  document.getElementById('ssTime').className='ss-val pending';
+  document.getElementById('nextBtn').disabled=true;
+  renderSlots(key);
+}
+
+function renderSlots(date){
+  const daySlots = allSlots.filter(s=>s.date===date).sort((a,b)=>a.time.localeCompare(b.time));
+  const grid = document.getElementById('slotsGrid');
+  if(!daySlots.length){ grid.innerHTML='<div class="slot-placeholder">😕 No slots on this date</div>'; return; }
+  grid.innerHTML = daySlots.map(s=>{
+    const booked = s.isBooked || isBooked(s.id);
+    return `<div class="slot-chip${booked?' booked':''}" data-id="${s.id}" ${booked?'':''}>
+      <span class="slot-dot"></span>
+      ${fmtTime(s.time)}
+      ${booked?'<small style="font-weight:400">(Booked)</small>':''}
+    </div>`;
+  }).join('');
+  if(!booked) grid.querySelectorAll('.slot-chip:not(.booked)').forEach(el=>{
+    el.addEventListener('click',()=>pickSlot(el,el.dataset.id));
+  });
+}
+
+function pickSlot(el,slotId){
+  document.querySelectorAll('.slot-chip').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedSlot=allSlots.find(s=>s.id===slotId);
+  document.getElementById('ssTime').textContent=fmtTime(selectedSlot.time);
+  document.getElementById('ssTime').className='ss-val';
+  document.getElementById('nextBtn').disabled=false;
+}
+
+function goStep2(){
+  document.getElementById('step1').style.display='none';
+  document.getElementById('step2').style.display='block';
+  document.getElementById('progressFill').style.width='66%';
+  document.getElementById('pill1').className='step-pill done';
+  document.getElementById('pill2').className='step-pill active';
+}
+function goStep1(){
+  document.getElementById('step2').style.display='none';
+  document.getElementById('step1').style.display='block';
+  document.getElementById('progressFill').style.width='33%';
+  document.getElementById('pill1').className='step-pill active';
+  document.getElementById('pill2').className='step-pill';
+}
+
+function confirmBooking(){
+  const name=document.getElementById('sName').value.trim();
+  const phone=document.getElementById('sPhone').value.trim();
+  const email=document.getElementById('sEmail').value.trim();
+  const msg=document.getElementById('sMsg').value.trim();
+  if(!name||!phone||!email){alert('Please fill all required fields.');return;}
+  if(!/^[6-9]\d{9}$/.test(phone)){alert('Please enter a valid 10-digit Indian mobile number.');return;}
+  if(!/\S+@\S+\.\S+/.test(email)){alert('Please enter a valid email address.');return;}
+
+  const btn = document.getElementById('confirmBtn');
+  btn.disabled = true;
+  btn.textContent = 'Booking…';
+
+  const payload = {
+    mentorId,
+    mentorName: mentor.fullName,
+    mentorEmail: mentor.email || '',
+    mentorPhone: mentor.phone || '',
+    studentName: name,
+    studentEmail: email,
+    studentPhone: phone,
+    studentClass: msg,   // reuse message field as class/note
+    studentGoal: msg,
+    scheduledDate: selectedSlot.date,
+    scheduledTime: selectedSlot.time,
+    duration: selectedSlot.duration || 45
+  };
+
+  fetch('http://localhost:8080/api/bookings', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  })
+  .then(r => { if(!r.ok) throw new Error('Server error'); return r.json(); })
+  .then(b => {
+    showSuccess({
+      id: 'BK-' + b.id,
+      mentorName: b.mentorName,
+      studentName: b.studentName,
+      studentPhone: b.studentPhone,
+      studentEmail: b.studentEmail,
+      scheduledDate: b.scheduledDate,
+      scheduledTime: b.scheduledTime,
+      duration: b.duration
+    });
+  })
+  .catch(() => {
+    btn.disabled = false;
+    btn.textContent = 'Confirm Booking';
+    alert('❌ Could not connect to the server. Please make sure the backend is running.');
+  });
+}
+
+function showSuccess(b){
+  document.getElementById('step2').style.display='none';
+  document.getElementById('successView').style.display='block';
+  document.getElementById('progressFill').style.width='100%';
+  document.getElementById('pill2').className='step-pill done';
+
+  const dateDisp=fmtDateDisp(b.scheduledDate);
+  const timeDisp=fmtTime(b.scheduledTime);
+
+  document.getElementById('successDetail').innerHTML=`
+    <strong>Mentor:</strong> ${b.mentorName}<br>
+    <strong>Date:</strong> ${dateDisp}<br>
+    <strong>Time:</strong> ${timeDisp}<br>
+    <strong>Duration:</strong> ${b.duration} minutes<br>
+    <strong>Your Name:</strong> ${b.studentName}<br>
+    <strong>Booking ID:</strong> <code>${b.id}</code><br>
+    <strong>Status:</strong> ⏳ Pending mentor confirmation
+  `;
+
+  const waMsg=encodeURIComponent(`✅ Session Booking Requested!\n\nDear ${b.studentName},\nYour session with ${b.mentorName} at UtsavPath is pending confirmation.\n\n📅 Date: ${dateDisp}\n🕐 Time: ${timeDisp}\n⏱ Duration: ${b.duration} min\n📌 Booking ID: ${b.id}\n\nOnce the mentor confirms, we will send you the Google Meet link on this number.\n\n- UtsavPath\n📞 +91 9565640535`);
+  const emSub=encodeURIComponent(`Session Booking Requested - ${b.mentorName} | UtsavPath`);
+  const emBody=encodeURIComponent(`Dear ${b.studentName},\n\nThank you for booking a session with ${b.mentorName}.\n\nDetails:\nDate: ${dateDisp}\nTime: ${timeDisp}\nDuration: ${b.duration} minutes\nBooking ID: ${b.id}\nStatus: Pending mentor confirmation\n\nOnce the mentor approves your booking, the Google Meet link will be sent to:\n• WhatsApp: +91 ${b.studentPhone}\n• Email: ${b.studentEmail}\n\nFor any queries, contact us at info@utsavpath.org or +91 9565640535.\n\nBest regards,\nUtsavPath`);
+
+  document.getElementById('waBtn').href=`https://wa.me/${TRUST_PHONE}?text=${waMsg}`;
+  document.getElementById('emBtn').href=`mailto:${b.studentEmail}?subject=${emSub}&body=${emBody}`;
+}
+
+init();
+</script>
+</body>
+</html>

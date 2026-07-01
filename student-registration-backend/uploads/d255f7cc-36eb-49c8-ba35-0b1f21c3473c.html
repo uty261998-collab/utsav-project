@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard | UtsavPath</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Fraunces:opsz,wght@9..144,300..700&family=Hind:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary: #1F2C5C;
+    --primary-light: #2D428B;
+    --secondary: rgba(31, 44, 92, 0.05);
+    --accent: #FF9933;
+    --accent-light: rgba(255, 153, 51, 0.15);
+    --emerald:#138808;
+    --paper:#FFFFFF;
+    --white:#FFFFFF;
+    --border:rgba(31, 44, 92, 0.15);
+    --text:#1F2937;
+    --muted:#4B5563;
+    --shadow: 0 4px 6px -1px rgba(31, 44, 92, 0.05), 0 2px 4px -2px rgba(31, 44, 92, 0.025);
+    --radius:12px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Hind',sans-serif;background:#F8FAFC;color:var(--text);min-height:100vh;}
+  a{color:inherit;text-decoration:none;}
+
+  /* ── HEADER ── */
+  .topbar{background:var(--primary);padding:0 36px;display:flex;align-items:center;justify-content:space-between;height:70px;}
+  .topbar-brand{color:#fff;font-family:'Fraunces',serif;font-size:22px;font-weight:700;display:flex;align-items:center;gap:12px;}
+  .topbar-right{display:flex;align-items:center;gap:24px;}
+  .topbar-link{color:rgba(255,255,255,0.8);font-size:14px;font-weight:600;transition:color .2s;text-decoration:none;}
+  .topbar-link:hover{color:#fff;}
+  .topbar-avatar{width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;display:none;align-items:center;justify-content:center;font-weight:700;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,0.2);}
+
+  /* ── LOGIN VIEW ── */
+  #loginWrap{display:none;align-items:center;justify-content:center;min-height:calc(100vh - 70px);padding:20px;}
+  .login-card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:48px 40px;width:100%;max-width:440px;text-align:center;}
+  .login-icon{font-size:54px;margin-bottom:20px;}
+  .login-card h1{font-family:'Hind',sans-serif;font-weight:800;font-size:28px;color:var(--primary);margin-bottom:12px;letter-spacing:-0.03em;}
+  .login-card p{font-size:15px;color:var(--muted);margin-bottom:32px;line-height:1.6;}
+  .input-field{width:100%;padding:16px 20px;border:2px solid var(--border);border-radius:999px;font-family:'Hind',sans-serif;font-size:16px;outline:none;margin-bottom:20px;transition:all .2s;text-align:center;letter-spacing:1px;background:#f9fafb;}
+  .input-field:focus{border-color:var(--primary);background:#fff;box-shadow:0 0 0 4px var(--secondary);}
+  .primary-btn{width:100%;padding:16px;background:linear-gradient(135deg,var(--primary-light),var(--primary));color:#fff;border:none;border-radius:999px;font-family:'Hind',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:all .2s;box-shadow:0 4px 12px rgba(109,40,217,0.25);}
+  .primary-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(109,40,217,0.35);}
+  .back-btn{background:none;border:none;color:var(--muted);font-size:13px;font-weight:500;cursor:pointer;text-decoration:underline;margin-top:20px;font-family:'Hind',sans-serif;}
+
+  #otpStep{display:none;}
+  .otp-sent-msg{font-size:13px;color:var(--emerald);background:#f0fdf4;padding:10px;border-radius:8px;margin-bottom:16px;font-weight:500;}
+
+  /* ── DASHBOARD VIEW ── */
+  #dashWrap{display:none;max-width:1140px;margin:32px auto;padding:0 20px 80px;grid-template-columns:280px 1fr;gap:32px;}
+  
+  /* SIDEBAR */
+  .profile-sidebar{display:flex;flex-direction:column;gap:20px;}
+  .student-card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:36px 24px;text-align:center;border:1px solid rgba(0,0,0,0.03);}
+  .sc-avatar{width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,var(--primary-light),var(--primary));color:#fff;font-weight:700;font-size:42px;display:flex;align-items:center;justify-content:center;border:4px solid #fff;box-shadow:0 8px 16px rgba(109,40,217,0.2);overflow:hidden;}
+  .sc-avatar-wrap{position:relative;width:120px;height:120px;margin:0 auto 16px;cursor:pointer;border-radius:50%;}
+  .sc-avatar-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.5);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;opacity:0;transition:opacity 0.2s;font-size:24px;}
+  .sc-avatar-wrap:hover .sc-avatar-overlay{opacity:1;}
+  .sc-name{font-family:'Hind',sans-serif;font-weight:700;font-size:20px;color:var(--text);margin-bottom:4px;}
+  .sc-phone{font-size:15px;color:var(--muted);font-weight:500;margin-bottom:20px;}
+  .sc-badge{display:inline-block;padding:8px 16px;background:var(--secondary);color:var(--primary);border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.03em;}
+  
+  .prof-input:disabled { background: transparent !important; border-color: transparent !important; padding-left: 0; color: var(--text); opacity: 1; -webkit-text-fill-color: var(--text); cursor: default; appearance: none; }
+
+  .side-nav{display:flex;flex-direction:column;gap:2px;background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px;}
+  .side-link{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:10px;font-size:13.5px;font-weight:600;color:var(--muted);transition:all .2s;cursor:pointer;border:none;background:none;text-align:left;}
+  .side-link:hover{background:var(--secondary);color:var(--primary);}
+  .side-link.active{background:var(--primary);color:#fff;}
+  .side-link-icon{font-size:16px;}
+
+  /* MAIN CONTENT */
+  .dash-main{display:flex;flex-direction:column;gap:24px;}
+  .nav-section{display:none;}
+  .nav-section.active{display:block;}
+
+  .card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px;}
+  .card-title{font-family:'Fraunces',serif;font-size:20px;color:var(--primary);margin-bottom:6px;}
+  .card-sub{font-size:13px;color:var(--muted);margin-bottom:24px;line-height:1.6;}
+  
+  .stats-grid{display:flex; justify-content:space-around; align-items:center; padding:30px; background:var(--white); border-radius:var(--radius); box-shadow:var(--shadow); margin-bottom:24px;}
+  .stat-col{text-align:center;}
+  .stat-col h4{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:6px;}
+  .stat-col .stat-val{font-weight:800;font-size:32px;color:var(--primary);}
+  .stat-col .stat-val.green{color:var(--emerald);}
+  .stat-col .stat-val.orange{color:var(--accent);}
+
+  .empty-state{background:var(--white);border-radius:var(--radius);padding:60px 20px;text-align:center;box-shadow:var(--shadow);border:1px solid rgba(0,0,0,0.03);}
+  .empty-state h3{font-size:18px;color:var(--text);margin-bottom:8px;font-weight:700;}
+  .empty-state p{color:var(--muted);font-size:15px;margin-bottom:24px;}
+  .empty-state a{display:inline-block;padding:14px 28px;background:var(--primary);color:#fff;border-radius:999px;font-weight:700;font-size:15px;box-shadow:0 4px 12px rgba(109,40,217,0.25);}
+
+  .bookings-grid{display:grid;gap:20px;}
+  .b-card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px;display:flex;flex-direction:column;gap:20px;border-left:4px solid transparent;border:1px solid rgba(0,0,0,0.03);}
+  .b-card.s-pending{border-left-color:var(--accent);}
+  .b-card.s-accepted{border-left-color:var(--emerald);}
+  .b-card.s-rejected{border-left-color:#ef4444;}
+
+  .b-header{display:flex;justify-content:space-between;align-items:flex-start;}
+  .b-mentor-info{display:flex;align-items:center;gap:16px;}
+  .b-mentor-av{width:54px;height:54px;border-radius:50%;background:var(--secondary);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--primary);font-size:18px;}
+  .b-mentor-name{font-family:'Hind',sans-serif;font-weight:700;font-size:18px;color:var(--text);}
+  .s-rejected .b-status{background:#FEE2E2;color:#991B1B;}
+
+  .b-schedule{display:flex;align-items:center;gap:20px;background:#F9FAFB;padding:16px 20px;border-radius:14px;}
+  .sch-item{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--text);}
+  .sch-item span{color:var(--muted);font-weight:500;}
+
+  .b-footer{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px dashed var(--border);}
+  .b-id{font-size:13px;color:var(--muted);font-weight:500;}
+  .meet-link-btn{display:inline-flex;align-items:center;gap:10px;padding:12px 24px;background:var(--emerald);color:#fff;border-radius:999px;font-weight:700;font-size:14px;transition:all .2s;box-shadow:0 4px 12px rgba(16,185,129,0.25);}
+  .meet-link-btn:hover{background:#059669;box-shadow:0 6px 16px rgba(16,185,129,0.35);transform:translateY(-1px);}
+  .pending-txt{font-size:13px;color:var(--muted);font-style:italic;}
+
+  @media(max-width:768px){
+    #dashWrap{grid-template-columns:1fr;}
+    .b-header{flex-direction:column;gap:12px;}
+    .b-schedule{flex-direction:column;align-items:flex-start;gap:8px;}
+    .b-footer{flex-direction:column;align-items:flex-start;gap:12px;}
+  }
+</style>
+
+  </head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-brand">
+    <a href="website.html" style="color:white; text-decoration:none;">UtsavPath Student</a>
+  </div>
+  <div class="topbar-right">
+    <a href="website.html" class="topbar-link">Home</a>
+  </div>
+</div>
+
+<!-- ── LOGIN WRAP ── -->
+<div id="loginWrap">
+  <div class="login-left">
+    <div class="login-graphic-content">
+      <h1>Your Future Starts Here.</h1>
+      <p>Connect with expert mentors, get personalized guidance, and achieve your academic and career goals with UtsavPath.</p>
+    </div>
+  </div>
+  <div class="login-right">
+    <div class="login-card">
+      <div class="login-icon">👨‍🎓</div>
+      
+      <div id="phoneStep">
+        <h1>Student Login</h1>
+        <p>Enter your registered email and password to access your dashboard.</p>
+        <input type="email" id="loginEmail" class="input-field" placeholder="Email Address">
+        <div style="position: relative; width: 100%; margin-bottom: 20px;">
+          <input type="password" id="loginPassword" class="input-field" placeholder="Password" style="margin-bottom: 0; padding-right: 45px; box-sizing: border-box; width: 100%;">
+          <span style="position: absolute; right: 16px; top: 50%; transform: translateY(-50%); cursor: pointer; font-size: 18px; user-select: none;" onclick="const pwd = document.getElementById('loginPassword'); if(pwd.type === 'password') { pwd.type = 'text'; this.textContent = '👁️‍🗨️'; } else { pwd.type = 'password'; this.textContent = '👁️'; }" title="Toggle Password Visibility">👁️</span>
+        </div>
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; font-size: 14px; padding: 0 4px;">
+          <a href="student-register.html" style="color: var(--primary); font-weight: 600; text-decoration: none;">Create Account</a>
+          <a href="#" style="color: var(--muted); font-weight: 500; text-decoration: none;">Forgot Password?</a>
+        </div>
+
+        <button class="primary-btn" onclick="loginStudent()">Login</button>
+        <div id="loginMsg" style="margin-top:12px; font-size:14px; font-weight:600; color:var(--danger); display:none;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── DASHBOARD WRAP ── -->
+<div id="dashWrap">
+  
+  <!-- LEFT: Sidebar Navigation -->
+  <aside class="profile-sidebar">
+    <div class="student-card">
+      <div class="sc-avatar-wrap" onclick="document.getElementById('sidebarPhotoInput').click()">
+        <div class="sc-avatar" id="scAvatar">ST</div>
+        <div class="sc-avatar-overlay">📷</div>
+        <input type="file" id="sidebarPhotoInput" accept="image/*" style="display:none;" onchange="uploadProfilePhotoSidebar(this)">
+      </div>
+      <div class="sc-name" id="scName">Loading...</div>
+      <div class="sc-phone" id="scPhone">+91 XXXXX XXXXX</div>
+      <div class="sc-badge">🎓 UtsavPath Scholar</div>
+    </div>
+
+    <nav class="side-nav">
+      <button class="side-link active" onclick="switchNav('dashboard', this)"><span class="side-link-icon">🏠</span> Dashboard</button>
+      <button class="side-link" onclick="switchNav('bookings', this)"><span class="side-link-icon">📹</span> My Sessions</button>
+      <a class="side-link" href="mentors.html" style="text-decoration:none;"><span class="side-link-icon">📅</span> Book session</a>
+      <a class="side-link" href="mentors.html" style="text-decoration:none;"><span class="side-link-icon">👨‍🏫</span> Mentors</a>
+      <button class="side-link" onclick="switchNav('notes', this)"><span class="side-link-icon">📚</span> Notes</button>
+      <button class="side-link" onclick="switchNav('curriculum', this)"><span class="side-link-icon">🎓</span> Curriculum</button>
+      <button class="side-link" onclick="switchNav('profile', this)"><span class="side-link-icon">👤</span> My Profile</button>
+      <button class="side-link" onclick="switchNav('refer', this)"><span class="side-link-icon">🎁</span> Refer & Earn</button>
+      <button class="side-link" onclick="switchNav('level', this)"><span class="side-link-icon">📈</span> My Level</button>
+      <button class="side-link" onclick="switchNav('faqs', this)"><span class="side-link-icon">❓</span> FAQs</button>
+      <button class="side-link" onclick="logout()" style="color:#ef4444;"><span class="side-link-icon">🚪</span> Logout</button>
+    </nav>
+  </aside>
+
+  <!-- RIGHT: Main Content -->
+  <main class="dash-main">
+    
+    <!-- ══ DASHBOARD OVERVIEW ══ -->
+    <div id="sec-dashboard" class="nav-section active">
+      <div class="stats-grid">
+        <div class="stat-col"><h4>Total Sessions</h4><div class="stat-val" id="statTotal">0</div></div>
+        <div class="stat-col"><h4>Pending</h4><div class="stat-val orange" id="statPending">0</div></div>
+        <div class="stat-col"><h4>Confirmed</h4><div class="stat-val green" id="statUpcoming">0</div></div>
+      </div>
+      
+      <div class="card">
+        <div class="card-title">Welcome back!</div>
+        <div class="card-sub">Select an option from the sidebar to manage your student journey.</div>
+      </div>
+
+      <!-- SHARE SUCCESS STORY SECTION (Visible on Dashboard) -->
+      <div class="card" style="margin-top:40px;">
+        <div class="card-title">Share Your Success Story</div>
+        <div class="card-sub">Did our mentoring or scholarship help you? Share your journey to inspire other students!</div>
+        <div style="display:grid; gap:16px; margin-top: 20px;">
+          <div>
+            <label style="display:block; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:6px;">Profile Picture (Optional)</label>
+            <input type="file" id="storyPhoto" accept="image/*" class="input-field" style="text-align:left; padding:12px; margin-bottom:0; background:white;">
+          </div>
+          <div>
+            <label style="display:block; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:6px;">Video Story (Optional - Insta Reel Format)</label>
+            <input type="file" id="storyVideo" accept="video/*" class="input-field" style="text-align:left; padding:12px; margin-bottom:0; background:white;" onchange="previewReel(this)">
+            <video id="reelPreview" controls style="display:none; width: 100%; max-width: 240px; aspect-ratio: 9/16; object-fit: cover; border-radius: 12px; box-shadow: var(--shadow); margin-top: 10px; background: #000;"></video>
+          </div>
+          <div>
+            <label style="display:block; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:6px;">Your Name</label>
+            <input type="text" id="storyName" class="input-field" placeholder="e.g. Rahul Kumar" style="text-align:left; padding:12px; margin-bottom:0;">
+          </div>
+          <div>
+            <label style="display:block; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:6px;">Student Details (Class/Location)</label>
+            <input type="text" id="storyDetails" class="input-field" placeholder="e.g. Class 12 • Varanasi" style="text-align:left; padding:12px; margin-bottom:0;">
+          </div>
+          <div>
+            <label style="display:block; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:6px;">Achievement Highlight</label>
+            <input type="text" id="storyAchievement" class="input-field" placeholder="e.g. Secured Top CUET Choice" style="text-align:left; padding:12px; margin-bottom:0;">
+          </div>
+          <div>
+            <label style="display:block; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:6px;">Your Story</label>
+            <textarea id="storyText" class="input-field" rows="4" placeholder="How did UtsavPath help you?" style="text-align:left; padding:12px; resize:vertical; border-radius:12px; margin-bottom:0;"></textarea>
+          </div>
+          <button class="primary-btn" id="storySubmitBtn" onclick="submitStory()" style="max-width:200px;">Submit Story</button>
+        </div>
+        <div id="storyMsg" style="margin-top:12px; font-size:14px; font-weight:600; color:var(--emerald); display:none;">✅ Story submitted successfully! It will appear on the homepage once approved.</div>
+      </div>
+    </div>
+
+    <!-- ══ MY BOOKINGS ══ -->
+    <div id="sec-bookings" class="nav-section">
+      <div class="card" style="margin-bottom:24px; padding:20px 28px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div class="card-title" style="margin-bottom:0;">My Sessions</div>
+            <div class="card-sub" style="margin-bottom:0;">Track your mentoring requests and join your confirmed Google Meet sessions.</div>
+          </div>
+          <a href="mentors.html" class="primary-btn" style="width:auto; padding:10px 20px; text-decoration:none;">Find a Mentor</a>
+        </div>
+        <div style="margin-top: 20px; display: flex; gap: 10px; border-top: 1px solid var(--border); padding-top: 16px;">
+          <button class="tab-btn active" id="t-upcoming" onclick="filterBookings('upcoming')" style="padding: 8px 16px; border: 1px solid var(--primary); border-radius: 999px; background: var(--primary); color: white; cursor: pointer; font-weight: 600;">Upcoming Sessions</button>
+          <button class="tab-btn" id="t-history" onclick="filterBookings('history')" style="padding: 8px 16px; border: 1px solid var(--border); border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; font-weight: 600;">Session History</button>
+        </div>
+      </div>
+      <div id="bookingsList" class="bookings-grid"></div>
+    </div>
+
+    <!-- ══ PLACEHOLDERS FOR NEW SECTIONS ══ -->
+    <div id="sec-notes" class="nav-section"><div class="card"><div class="card-title">Notes</div><div class="card-sub">Access your learning materials and downloadable notes here.</div></div></div>
+    <div id="sec-curriculum" class="nav-section"><div class="card"><div class="card-title">Curriculum</div><div class="card-sub">View your course structure and academic curriculum.</div></div></div>
+    <div id="sec-profile" class="nav-section">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+          <div>
+            <div class="card-title">My Profile</div>
+            <div class="card-sub">Manage your personal details and academic info.</div>
+          </div>
+          <button class="primary-btn" id="profEditBtn" onclick="toggleEditProfile()" style="max-width: 120px; padding: 8px 16px; font-size: 14px;">Edit Profile</button>
+        </div>
+        
+        <div style="margin-top: 24px;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div class="form-group"><label class="form-label">Full Name</label><input type="text" id="profName" class="input-field prof-input" disabled></div>
+            <div class="form-group"><label class="form-label">Email</label><input type="text" id="profEmail" class="input-field prof-input" disabled style="background:#f3f4f6;"></div>
+            <div class="form-group"><label class="form-label">Phone Number</label><input type="text" id="profPhone" class="input-field prof-input" disabled></div>
+            <div class="form-group"><label class="form-label">Gender</label>
+              <select id="profGender" class="input-field prof-input" disabled>
+                <option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group"><label class="form-label">Class Level</label><input type="text" id="profClass" class="input-field prof-input" disabled></div>
+            <div class="form-group"><label class="form-label">School / College</label><input type="text" id="profSchool" class="input-field prof-input" disabled></div>
+            <div class="form-group"><label class="form-label">Board / University</label><input type="text" id="profBoard" class="input-field prof-input" disabled></div>
+            <div class="form-group"><label class="form-label">City</label><input type="text" id="profCity" class="input-field prof-input" disabled></div>
+            <div class="form-group"><label class="form-label">Parent Name</label><input type="text" id="profParentName" class="input-field prof-input" disabled></div>
+            <div class="form-group"><label class="form-label">Parent Phone</label><input type="text" id="profParentPhone" class="input-field prof-input" disabled></div>
+          </div>
+          <div style="margin-top: 24px;">
+            <button class="primary-btn" id="profSaveBtn" onclick="updateProfileDetails()" style="max-width: 200px; display: none;">Save Changes</button>
+            <button class="tab-btn" id="profCancelBtn" onclick="cancelEditProfile()" style="padding: 12px 24px; border: 1px solid var(--border); border-radius: var(--radius); background: transparent; color: var(--text); cursor: pointer; font-weight: 600; display: none; margin-left: 12px;">Cancel</button>
+            <div id="profSaveMsg" style="font-size:14px;font-weight:600;margin-top:12px;display:none;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="sec-refer" class="nav-section"><div class="card"><div class="card-title">Refer & Earn</div><div class="card-sub">Invite your friends and earn rewards.</div></div></div>
+    <div id="sec-level" class="nav-section"><div class="card"><div class="card-title">My Level</div><div class="card-sub">Track your progress and current academic level.</div></div></div>
+    <div id="sec-faqs" class="nav-section"><div class="card"><div class="card-title">FAQs</div><div class="card-sub">Find answers to commonly asked questions.</div></div></div>
+    </div>
+  </div>
+
+<script>
+  let currentToken = localStorage.getItem('vpt_student_token');
+  let currentStudent = null;
+  let myBookings = [];
+  let currentFilter = 'upcoming';
+
+  const MONS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+  function parseKey(dStr) { return new Date(dStr); }
+  function fmtTime(tStr) { return tStr; }
+  function initials(name) { return name ? name.substring(0,2).toUpperCase() : 'ST'; }
+
+  // ── INIT ──
+  if(currentToken) {
+    showDashboard();
+  } else {
+    document.getElementById('loginWrap').style.display = 'flex';
+  }
+
+  // ── AUTHENTICATION ──
+  async function loginStudent() {
+    const email = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value.trim();
+    const msgEl = document.getElementById('loginMsg');
+
+    if(!email || !password) {
+      msgEl.textContent = 'Please enter email and password.';
+      msgEl.style.display = 'block';
+      return;
+    }
+    msgEl.style.display = 'none';
+
+    try {
+      const res = await fetch('http://localhost:8080/api/auth/student/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+      const data = await res.json();
+      
+      if(data.success) {
+        localStorage.setItem('vpt_student_token', data.token);
+        currentToken = data.token;
+        msgEl.style.display = 'none';
+        showDashboard();
+      } else {
+        msgEl.textContent = data.message || 'Login failed.';
+        msgEl.style.display = 'block';
+      }
+    } catch (e) {
+      msgEl.textContent = 'Server error. Is the backend running?';
+      msgEl.style.display = 'block';
+    }
+  }
+
+  function logout(){
+    localStorage.removeItem('vpt_student_token');
+    location.reload();
+  }
+
+  // ── NAVIGATION ────────────────────────────────────────────────────────
+  function switchNav(sectionId, btnEl) {
+    document.querySelectorAll('.nav-section').forEach(el => el.classList.remove('active'));
+    const target = document.getElementById('sec-' + sectionId);
+    if (target) target.classList.add('active');
+    
+    document.querySelectorAll('.side-link').forEach(el => el.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+    
+    if(sectionId === 'bookings') renderBookings();
+  }
+
+  // ── LOAD DASHBOARD ──
+  async function showDashboard(){
+    document.getElementById('loginWrap').style.display = 'none';
+    document.getElementById('dashWrap').style.display = 'grid';
+    
+    try {
+      // 1. Fetch Profile
+      let profileRes = await fetch('http://localhost:8080/api/students/me', {
+        headers: { 'Authorization': 'Bearer ' + currentToken }
+      });
+      if(profileRes.status === 401 || profileRes.status === 403) {
+        logout(); return;
+      }
+      let profile = await profileRes.json();
+      
+      document.getElementById('scName').textContent = profile.name || "Student";
+      
+      if (profile.photoName) {
+        document.getElementById('scAvatar').innerHTML = `<img src="http://localhost:8080/uploads/${profile.photoName}" style="width:100%;height:100%;object-fit:cover;">`;
+        document.getElementById('topAvatar').innerHTML = `<img src="http://localhost:8080/uploads/${profile.photoName}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
+      } else {
+        document.getElementById('scAvatar').textContent = initials(profile.name);
+        document.getElementById('topAvatar').textContent = initials(profile.name);
+      }
+      document.getElementById('topAvatar').style.display = 'flex';
+
+      // Populate Profile Form
+      document.getElementById('profName').value = profile.name || '';
+      document.getElementById('profEmail').value = profile.email || '';
+      document.getElementById('profPhone').value = profile.studentPhone || '';
+      if(profile.gender) document.getElementById('profGender').value = profile.gender;
+      document.getElementById('profClass').value = profile.classLevel || '';
+      document.getElementById('profSchool').value = profile.schoolCollege || '';
+      document.getElementById('profBoard').value = profile.boardUniversity || '';
+      document.getElementById('profCity').value = profile.city || '';
+      document.getElementById('profParentName').value = profile.parentName || '';
+      document.getElementById('profParentPhone').value = profile.parentPhone || '';
+
+      // 2. Fetch Bookings (Fallback to localStorage if API not ready)
+      let bookRes = await fetch('http://localhost:8080/api/bookings', {
+        headers: { 'Authorization': 'Bearer ' + currentToken }
+      });
+      if (bookRes.ok) {
+         myBookings = await bookRes.json();
+      } else {
+         myBookings = JSON.parse(localStorage.getItem('vpt_bookings') || '[]');
+      }
+
+      document.getElementById('statTotal').textContent = myBookings.length;
+      document.getElementById('statPending').textContent = myBookings.filter(b => b.status === 'pending').length;
+      document.getElementById('statUpcoming').textContent = myBookings.filter(b => b.status === 'confirmed' || b.status === 'accepted').length;
+
+      // Render bookings if that tab is active (or default to empty if switching is used)
+      renderBookings();
+    } catch(e) {
+      console.error(e);
+      document.getElementById('bookingsList').innerHTML = `<div class="empty-state"><h3>Error</h3><p>Could not load your dashboard. Make sure the backend is running.</p></div>`;
+    }
+  }
+
+
+
+  function filterBookings(type){
+    currentFilter = type;
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.style.background = 'transparent';
+      btn.style.color = 'var(--muted)';
+      btn.style.borderColor = 'var(--border)';
+    });
+    
+    const activeBtn = document.getElementById(`t-${type}`);
+    if (activeBtn) {
+      activeBtn.style.background = 'var(--primary)';
+      activeBtn.style.color = 'white';
+      activeBtn.style.borderColor = 'var(--primary)';
+    }
+    renderBookings();
+  }
+
+  function renderBookings(){
+    const container = document.getElementById('bookingsList');
+    const now = new Date(); now.setHours(0,0,0,0);
+    
+    let filtered = myBookings;
+    
+    // History shows past sessions OR cancelled/rejected ones
+    // Upcoming shows future/today sessions that are pending/confirmed
+    filtered = myBookings.filter(b => {
+      const d = parseKey(b.scheduledDate);
+      const isPast = d < now;
+      const isFailed = (b.status === 'rejected' || b.status === 'cancelled');
+      
+      if (currentFilter === 'history') {
+        return isPast || isFailed;
+      } else {
+        return !isPast && !isFailed;
+      }
+    });
+
+    if (!filtered || filtered.length === 0) {
+      container.innerHTML = `<div class="empty-state"><h3>No Sessions</h3><p>You don't have any ${currentFilter} sessions yet.</p></div>`;
+      return;
+    }
+
+    const statusMap = {
+      pending: {lbl:'⏳ Pending Approval', cls:'s-pending'},
+      confirmed: {lbl:'✅ Confirmed', cls:'s-accepted'},
+      accepted: {lbl:'✅ Confirmed', cls:'s-accepted'},
+      rejected: {lbl:'❌ Declined', cls:'s-rejected'},
+      cancelled: {lbl:'❌ Cancelled', cls:'s-rejected'}
+    };
+
+    container.innerHTML = filtered.map(b => {
+      const d = parseKey(b.scheduledDate);
+      const st = statusMap[b.status];
+      const isPast = d < now;
+      
+      let footerAct = '';
+      if((b.status === 'accepted' || b.status === 'confirmed') && !isPast){
+        footerAct = `<a class="meet-link-btn" href="${b.meetLink || '#'}" target="_blank">📹 Join Meeting</a>`;
+      } else if((b.status === 'accepted' || b.status === 'confirmed') && isPast){
+        footerAct = `<span class="pending-txt">Session completed</span>`;
+      } else if(b.status === 'pending'){
+        footerAct = `<span class="pending-txt">Waiting for mentor to confirm...</span>`;
+      } else if(b.status === 'rejected' || b.status === 'cancelled'){
+        footerAct = `<span class="pending-txt" style="color:#991b1b">Session cancelled</span>`;
+      }
+
+      return `
+        <div class="b-card ${st.cls}">
+          <div class="b-header">
+            <div class="b-mentor-info">
+              <div class="b-mentor-av">${initials(b.mentorName)}</div>
+              <div class="b-mentor-name">${b.mentorName}</div>
+            </div>
+            <div class="b-status">${st.lbl}</div>
+          </div>
+          <div class="b-schedule">
+            <div class="sch-item"><span>📅 Date:</span> ${d.getDate()} ${MONS[d.getMonth()]}, ${d.getFullYear()}</div>
+            <div class="sch-item"><span>🕒 Time:</span> ${fmtTime(b.scheduledTime)}</div>
+            <div class="sch-item"><span>⏱ Duration:</span> ${b.duration} min</div>
+          </div>
+          <div class="b-footer">
+            <div class="b-id">Booking ID: ${b.id}</div>
+            ${footerAct}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function previewReel(input) {
+    const preview = document.getElementById('reelPreview');
+    if (input.files && input.files[0]) {
+      const url = URL.createObjectURL(input.files[0]);
+      preview.src = url;
+      preview.style.display = 'block';
+    } else {
+      preview.style.display = 'none';
+      preview.src = '';
+    }
+  }
+
+  async function uploadProfilePhotoSidebar(input) {
+    if (!input.files || input.files.length === 0) return;
+    
+    const formData = new FormData();
+    formData.append('photo', input.files[0]);
+    
+    try {
+      const res = await fetch('http://localhost:8080/api/students/me/photo', {
+        method: 'PUT',
+        headers: { 'Authorization': 'Bearer ' + currentToken },
+        body: formData
+      });
+      if (res.ok) {
+        showDashboard(); // Refresh profile 
+      } else {
+        alert('Failed to upload profile picture.');
+      }
+    } catch(e) {
+      console.error(e);
+      alert('Network error.');
+    }
+  }
+
+  async function updateProfileDetails() {
+    const btn = document.getElementById('profSaveBtn');
+    const msg = document.getElementById('profSaveMsg');
+    
+    const payload = {
+      name: document.getElementById('profName').value.trim(),
+      studentPhone: document.getElementById('profPhone').value.trim(),
+      gender: document.getElementById('profGender').value,
+      classLevel: document.getElementById('profClass').value.trim(),
+      schoolCollege: document.getElementById('profSchool').value.trim(),
+      boardUniversity: document.getElementById('profBoard').value.trim(),
+      city: document.getElementById('profCity').value.trim(),
+      parentName: document.getElementById('profParentName').value.trim(),
+      parentPhone: document.getElementById('profParentPhone').value.trim()
+    };
+
+    btn.disabled = true;
+    btn.textContent = 'Saving...';
+
+    try {
+      const res = await fetch('http://localhost:8080/api/students/me', {
+        method: 'PUT',
+        headers: { 
+          'Authorization': 'Bearer ' + currentToken,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+      
+      const data = await res.json();
+      if(res.ok && data.success) {
+        msg.textContent = 'Profile updated successfully!';
+        msg.style.color = 'var(--emerald)';
+        msg.style.display = 'block';
+        showDashboard(); // update sidebar name
+        
+        // Re-lock the form
+        setTimeout(() => {
+          msg.style.display = 'none';
+          cancelEditProfile();
+        }, 2000);
+      } else {
+        msg.textContent = data.message || 'Failed to update profile.';
+        msg.style.color = 'red';
+        msg.style.display = 'block';
+      }
+    } catch(e) {
+      msg.textContent = 'Network error.';
+      msg.style.color = 'red';
+      msg.style.display = 'block';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Save Changes';
+    }
+  }
+
+  function toggleEditProfile() {
+    document.querySelectorAll('.prof-input').forEach(el => {
+      if(el.id !== 'profEmail') el.disabled = false;
+    });
+    document.getElementById('profEditBtn').style.display = 'none';
+    document.getElementById('profSaveBtn').style.display = 'inline-block';
+    document.getElementById('profCancelBtn').style.display = 'inline-block';
+  }
+
+  function cancelEditProfile() {
+    document.querySelectorAll('.prof-input').forEach(el => el.disabled = true);
+    document.getElementById('profEditBtn').style.display = 'inline-block';
+    document.getElementById('profSaveBtn').style.display = 'none';
+    document.getElementById('profCancelBtn').style.display = 'none';
+    // Re-populate original values from global 'currentStudent' or re-fetch
+    if(currentToken) showDashboard(); 
+  }
+
+  async function submitStory() {
+    const photoInput = document.getElementById('storyPhoto');
+    const name = document.getElementById('storyName').value.trim();
+    const details = document.getElementById('storyDetails').value.trim();
+    const achievement = document.getElementById('storyAchievement').value.trim();
+    const text = document.getElementById('storyText').value.trim();
+
+    if(!name || !details || !achievement || !text) {
+      alert('Please fill out all required fields.');
+      return;
+    }
+
+    const btn = document.getElementById('storySubmitBtn');
+    btn.disabled = true;
+    btn.innerText = 'Submitting...';
+
+    const formData = new FormData();
+    formData.append('studentName', name);
+    formData.append('studentDetails', details);
+    formData.append('achievementTag', achievement);
+    formData.append('story', text);
+    
+    if (photoInput.files.length > 0) {
+      formData.append('photo', photoInput.files[0]);
+    }
+    const videoInput = document.getElementById('storyVideo');
+    if (videoInput && videoInput.files.length > 0) {
+      formData.append('video', videoInput.files[0]);
+    }
+
+    const token = localStorage.getItem('vpt_student_token');
+
+    try {
+      const res = await fetch('http://localhost:8080/api/stories/submit', {
+        method: 'POST',
+        headers: {
+          'Authorization': 'Bearer ' + token
+        },
+        body: formData
+      });
+
+      if(res.ok) {
+        document.getElementById('storyMsg').style.display = 'block';
+        document.getElementById('storyMsg').innerText = '? Story submitted successfully! It will appear on the homepage once approved.';
+        document.getElementById('storyMsg').style.color = 'var(--emerald)';
+        
+        // clear fields
+        document.getElementById('storyName').value = '';
+        document.getElementById('storyDetails').value = '';
+        document.getElementById('storyAchievement').value = '';
+        document.getElementById('storyText').value = '';
+        if (photoInput) photoInput.value = '';
+      } else {
+        document.getElementById('storyMsg').style.display = 'block';
+        document.getElementById('storyMsg').innerText = '? Failed to submit story. Please try again.';
+        document.getElementById('storyMsg').style.color = 'red';
+      }
+    } catch (e) {
+      console.error(e);
+      document.getElementById('storyMsg').style.display = 'block';
+      document.getElementById('storyMsg').innerText = '? Network error.';
+      document.getElementById('storyMsg').style.color = 'red';
+    } finally {
+      btn.disabled = false;
+      btn.innerText = 'Submit Story';
+    }
+  }
+</script>
+</body>
+</html>

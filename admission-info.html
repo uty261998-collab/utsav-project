@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admission Information - UtsavPath</title>
+<meta name="description" content="Stay updated on university admissions, scholarships, entrance tests and fellowship opportunities across Uttar Pradesh. Filter by status and category.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Fraunces:opsz,wght@9..144,300..700&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --saffron:#FF9933; --saffron-deep:#E07A1A;
+    --indigo:#1F2C5C;  --indigo-mid:#2B3E7A;
+    --emerald:#138808;
+    --paper:#F9F7F4;   --white:#FFFFFF;
+    --ink:#1B1B1B;     --ink-soft:#4B4F58;
+    --hairline:rgba(31,44,92,0.13);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Hind',sans-serif;background:var(--paper);color:var(--ink);}
+  a{text-decoration:none;color:inherit;}
+
+  /* ── HEADER ── */
+  .site-header{background:var(--white);border-bottom:1px solid var(--hairline);padding:16px 0;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(31,44,92,0.06);}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px;}
+  nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+  .brand{font-family:'Fraunces',serif;font-size:22px;font-weight:700;color:var(--indigo);}
+  .brand span{color:var(--saffron);}
+  .nav-links{display:flex;gap:20px;font-size:14px;font-weight:600;color:var(--indigo);}
+  .nav-links a:hover{color:var(--saffron);}
+
+  /* ── HERO ── */
+  .hero{background:linear-gradient(135deg,var(--indigo) 0%,var(--indigo-mid) 50%,rgba(19,136,8,0.85) 100%);color:#fff;padding:64px 24px 52px;text-align:center;}
+  .hero h1{font-family:'Fraunces',serif;font-size:clamp(28px,5vw,52px);line-height:1.1;margin-bottom:14px;}
+  .hero p{font-size:17px;opacity:0.88;max-width:640px;margin:0 auto;line-height:1.75;}
+  .hero-stats{display:flex;justify-content:center;gap:40px;margin-top:32px;flex-wrap:wrap;}
+  .hero-stat{text-align:center;}
+  .hero-stat .num{font-family:'Fraunces',serif;font-size:32px;font-weight:700;color:var(--saffron);}
+  .hero-stat .lbl{font-size:13px;opacity:0.75;margin-top:2px;}
+
+  /* ── FILTER BAR ── */
+  .filter-section{padding:28px 0 8px;}
+  .filter-bar{background:var(--white);border:1px solid var(--hairline);border-radius:14px;padding:20px 24px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;box-shadow:0 4px 16px rgba(31,44,92,0.07);}
+  .status-pills{display:flex;flex-wrap:wrap;gap:8px;}
+  .pill{padding:8px 18px;border-radius:30px;font-size:13px;font-weight:700;cursor:pointer;border:2px solid transparent;transition:all .2s;font-family:'Hind',sans-serif;}
+  .pill.all{background:#f0f4ff;color:var(--indigo);border-color:#c7d0ec;}
+  .pill.all.active,.pill.all:hover{background:var(--indigo);color:#fff;}
+  .pill.open{background:#ecfdf5;color:#065f46;border-color:#a7f3d0;}
+  .pill.open.active,.pill.open:hover{background:#065f46;color:#fff;}
+  .pill.closing{background:#fff7ed;color:#92400e;border-color:#fcd34d;}
+  .pill.closing.active,.pill.closing:hover{background:#92400e;color:#fff;}
+  .pill.upcoming{background:#eff6ff;color:#1e40af;border-color:#93c5fd;}
+  .pill.upcoming.active,.pill.upcoming:hover{background:#1e40af;color:#fff;}
+  .pill.closed{background:#fef2f2;color:#991b1b;border-color:#fca5a5;}
+  .pill.closed.active,.pill.closed:hover{background:#991b1b;color:#fff;}
+  .filter-right{display:flex;gap:12px;flex:1;min-width:280px;}
+  .filter-right select,.filter-right input{flex:1;min-width:120px;padding:10px 14px;border:1px solid var(--hairline);border-radius:8px;font-family:'Hind',sans-serif;font-size:14px;color:var(--ink);background:var(--white);}
+  .filter-right select:focus,.filter-right input:focus{outline:2px solid var(--saffron);border-color:var(--saffron);}
+
+  /* ── RESULTS META ── */
+  .results-meta{display:flex;align-items:center;justify-content:space-between;padding:14px 0 20px;font-size:14px;color:var(--ink-soft);}
+  .results-meta strong{color:var(--indigo);}
+
+  /* ── CARD GRID ── */
+  .cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:24px;}
+
+  /* ── ADMISSION CARD ── */
+  .admission-card{background:var(--white);border:1px solid var(--hairline);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px;transition:box-shadow .2s,transform .2s;position:relative;overflow:hidden;}
+  .admission-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;}
+  .admission-card.open::before{background:linear-gradient(90deg,#22c55e,#4ade80);}
+  .admission-card.closing::before{background:linear-gradient(90deg,#f59e0b,#fb923c);}
+  .admission-card.upcoming::before{background:linear-gradient(90deg,#3b82f6,#60a5fa);}
+  .admission-card.closed::before{background:linear-gradient(90deg,#9ca3af,#d1d5db);}
+  .admission-card:hover{box-shadow:0 12px 32px rgba(31,44,92,0.14);transform:translateY(-3px);}
+
+  .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
+  .card-category{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-soft);background:#f0f4ff;padding:4px 10px;border-radius:20px;}
+  .status-badge{padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap;}
+  .status-open{background:#dcfce7;color:#15803d;}
+  .status-closing{background:#fef3c7;color:#92400e;}
+  .status-upcoming{background:#dbeafe;color:#1d4ed8;}
+  .status-closed{background:#f3f4f6;color:#6b7280;}
+
+  .card-title{font-family:'Fraunces',serif;font-size:18px;color:var(--indigo);line-height:1.35;}
+  .card-dates{font-size:13px;color:var(--ink-soft);display:flex;align-items:center;gap:6px;}
+  .card-dates .dot{width:4px;height:4px;border-radius:50%;background:var(--ink-soft);}
+  .card-eligibility{font-size:14px;color:var(--ink-soft);line-height:1.65;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+
+  .card-footer{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:12px;border-top:1px solid var(--hairline);}
+  .view-btn{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;background:var(--indigo);color:#fff;border-radius:8px;font-size:13px;font-weight:700;transition:background .2s;}
+  .view-btn:hover{background:var(--saffron);color:var(--indigo);}
+  .official-link{font-size:12px;color:var(--saffron-deep);font-weight:600;display:flex;align-items:center;gap:4px;}
+  .official-link:hover{text-decoration:underline;}
+
+  /* ── EMPTY / LOADING ── */
+  .state-box{text-align:center;padding:64px 20px;grid-column:1/-1;color:var(--ink-soft);}
+  .state-box .icon{font-size:52px;margin-bottom:16px;}
+  .state-box h3{font-family:'Fraunces',serif;font-size:22px;color:var(--indigo);margin-bottom:8px;}
+  .state-box p{font-size:15px;line-height:1.7;}
+
+  /* ── PAGINATION ── */
+  .pagination{display:flex;justify-content:center;gap:8px;margin-top:40px;flex-wrap:wrap;}
+  .pagination button{padding:9px 17px;border:1px solid var(--hairline);background:var(--white);border-radius:8px;cursor:pointer;font-family:'Hind',sans-serif;font-size:14px;color:var(--ink);transition:all .15s;}
+  .pagination button:hover{background:#f0f4ff;border-color:#c7d0ec;}
+  .pagination button.active{background:var(--indigo);color:#fff;border-color:var(--indigo);}
+  .pagination button:disabled{opacity:0.38;cursor:not-allowed;}
+
+  /* ── FOOTER ── */
+  .site-footer{background:var(--indigo);color:rgba(255,255,255,0.72);text-align:center;padding:28px 20px;font-size:14px;margin-top:60px;}
+  .site-footer a{color:var(--saffron);}
+
+  @media(max-width:768px){
+    .cards-grid{grid-template-columns:1fr;}
+    .filter-bar{flex-direction:column;align-items:stretch;}
+    .filter-right{flex-direction:column;}
+    .hero-stats{gap:24px;}
+  }
+</style>
+
+  </head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <nav>
+      <div class="brand">Utsav<span>Path</span></div>
+      <div class="nav-links">
+        <a href="website.html">Home</a>
+        <a href="mentors.html">Mentors</a>
+        <a href="admission-info.html" style="color:var(--saffron);">Admissions</a>
+        <a href="student-register.html">Register</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Admission Information</h1>
+    <p>Stay ahead of deadlines. Track university admissions, scholarships, entrance tests, and fellowships - all in one place, updated by our team.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num" id="statOpen">-</div><div class="lbl">Open Now</div></div>
+      <div class="hero-stat"><div class="num" id="statClosing">-</div><div class="lbl">Closing Soon</div></div>
+      <div class="hero-stat"><div class="num" id="statUpcoming">-</div><div class="lbl">Upcoming</div></div>
+      <div class="hero-stat"><div class="num" id="statTotal">-</div><div class="lbl">Total Listed</div></div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="filter-section">
+    <div class="filter-bar">
+      <div class="status-pills" id="statusPills">
+        <button class="pill all active" onclick="setStatus('')">All</button>
+        <button class="pill open"     onclick="setStatus('Open')">✅ Open</button>
+        <button class="pill closing"  onclick="setStatus('Closing Soon')">⏳ Closing Soon</button>
+        <button class="pill upcoming" onclick="setStatus('Upcoming')">🔜 Upcoming</button>
+        <button class="pill closed"   onclick="setStatus('Closed')">🔒 Closed</button>
+      </div>
+      <div class="filter-right">
+        <select id="categoryFilter" onchange="applyFilters()">
+          <option value="">All Categories</option>
+          <option>University Admission</option>
+          <option>Scholarship</option>
+          <option>Government Exam</option>
+          <option>Entrance Test</option>
+          <option>Fellowship</option>
+        </select>
+        <input id="searchInput" type="search" placeholder="🔍 Search institution…" oninput="applyFilters()">
+      </div>
+    </div>
+  </div>
+
+  <div class="results-meta">
+    <span id="resultCount">Loading…</span>
+    <span style="font-size:13px;">Sorted: Open first</span>
+  </div>
+
+  <div class="cards-grid" id="cardsGrid"></div>
+  <div class="pagination" id="pagination"></div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 UtsavPath - Empowering Students Across Uttar Pradesh &nbsp;|&nbsp; <a href="website.html">Home</a> &nbsp;|&nbsp; <a href="mentor-admin.html">Admin</a></p>
+  </div>
+</footer>
+
+<script>
+  const API = 'http://localhost:8080/api/admission-updates';
+  const PAGE_SIZE = 8;
+
+  let allData = [];
+  let filtered = [];
+  let currentPage = 1;
+  let activeStatus = '';
+
+  // ── Demo fallback data ─────────────────────────────────────────────────────
+  const DEMO = [
+    { id:1, institutionName:'Lucknow University - UG Admissions 2026–27', category:'University Admission', status:'Open', regStartDate:'2026-06-01', regEndDate:'2026-07-31', officialLink:'https://lkouniv.ac.in', eligibilitySummary:'10+2 pass from any recognised board. Minimum 50% aggregate marks. Reservation as per UP Govt norms.', readingGuide:'1. Visit the official website.\n2. Register with your mobile number.\n3. Fill in personal & academic details.\n4. Upload documents (marksheet, photo, signature).\n5. Pay application fee online.\n6. Download acknowledgement slip.', videoGuideUrl:'', lastUpdatedBy:'Admin' },
+    { id:2, institutionName:'University of Allahabad - UG Admission 2026', category:'University Admission', status:'Closing Soon', regStartDate:'2026-06-15', regEndDate:'2026-07-05', officialLink:'https://allduniv.ac.in', eligibilitySummary:'Class 12 from a recognised board. Subject-specific eligibility varies by programme.', readingGuide:'1. Go to official portal.\n2. Create account.\n3. Select programme.\n4. Upload certificates.\n5. Pay fee.\n6. Submit.', videoGuideUrl:'', lastUpdatedBy:'Admin' },
+    { id:3, institutionName:'PM Scholarship Scheme 2026 - WARB', category:'Scholarship', status:'Open', regStartDate:'2026-05-01', regEndDate:'2026-08-31', officialLink:'https://ksb.gov.in', eligibilitySummary:'Wards of ex-servicemen / police personnel. Minimum 60% in Class 12 for fresh applicants.', readingGuide:'1. Register on ksb.gov.in.\n2. Fill applicant details.\n3. Upload service certificate of parent.\n4. Upload marks certificate.\n5. Submit and note application number.', videoGuideUrl:'', lastUpdatedBy:'Admin' },
+    { id:4, institutionName:'JEE Advanced 2026 - IIT Admissions', category:'Entrance Test', status:'Upcoming', regStartDate:'2026-08-01', regEndDate:'2026-09-30', officialLink:'https://jeeadv.ac.in', eligibilitySummary:'Top 2.5 lakh JEE Main 2026 qualifiers. Maximum 2 attempts. Born on or after Oct 1, 2000.', readingGuide:'1. Qualify JEE Main.\n2. Register on jeeadv.ac.in.\n3. Upload photos and signature.\n4. Pay registration fee.\n5. Download admit card.\n6. Appear for exam.', videoGuideUrl:'', lastUpdatedBy:'Admin' },
+    { id:5, institutionName:'CUET UG 2026 - NTA', category:'Entrance Test', status:'Closed', regStartDate:'2026-03-01', regEndDate:'2026-04-30', officialLink:'https://cuet.samarth.ac.in', eligibilitySummary:'Class 12 pass or appearing. Domain subjects should match chosen UG programme.', readingGuide:'1. Visit cuet.samarth.ac.in.\n2. Register with Aadhaar or email.\n3. Choose subjects.\n4. Upload documents.\n5. Pay fees.\n6. Print application form.', videoGuideUrl:'', lastUpdatedBy:'Admin' },
+    { id:6, institutionName:'UP Scholarship 2026–27 - PFMS', category:'Scholarship', status:'Upcoming', regStartDate:'2026-07-15', regEndDate:'2026-09-30', officialLink:'https://scholarship.up.gov.in', eligibilitySummary:'Class 9–12 and degree students enrolled in UP institutions. Income criteria apply.', readingGuide:'1. Login at scholarship.up.gov.in.\n2. Select scheme.\n3. Fill personal and academic details.\n4. Upload bank passbook, income certificate, domicile.\n5. Submit before deadline.', videoGuideUrl:'', lastUpdatedBy:'Admin' },
+  ];
+
+  // ── Status sort order ──────────────────────────────────────────────────────
+  const STATUS_ORDER = { 'Open':0, 'Closing Soon':1, 'Upcoming':2, 'Closed':3 };
+  function sortByStatus(arr) {
+    return [...arr].sort((a,b) =>
+      (STATUS_ORDER[a.status] ?? 9) - (STATUS_ORDER[b.status] ?? 9));
+  }
+
+  // ── Load data ──────────────────────────────────────────────────────────────
+  async function loadData() {
+    try {
+      const res = await fetch(API);
+      if (!res.ok) throw new Error('not ok');
+      allData = await res.json();
+      if (!allData.length) throw new Error('empty');
+    } catch {
+      allData = DEMO;
+    }
+    updateStats();
+    applyFilters();
+  }
+
+  // ── Stats ──────────────────────────────────────────────────────────────────
+  function updateStats() {
+    const counts = { Open:0, 'Closing Soon':0, Upcoming:0, Closed:0 };
+    allData.forEach(d => { if (counts[d.status] !== undefined) counts[d.status]++; });
+    document.getElementById('statOpen').textContent    = counts['Open'];
+    document.getElementById('statClosing').textContent = counts['Closing Soon'];
+    document.getElementById('statUpcoming').textContent= counts['Upcoming'];
+    document.getElementById('statTotal').textContent   = allData.length;
+  }
+
+  // ── Status pill ────────────────────────────────────────────────────────────
+  function setStatus(s) {
+    activeStatus = s;
+    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    const map = {'':'all','Open':'open','Closing Soon':'closing','Upcoming':'upcoming','Closed':'closed'};
+    document.querySelector(`.pill.${map[s] || 'all'}`).classList.add('active');
+    currentPage = 1;
+    applyFilters();
+  }
+
+  // ── Filters ────────────────────────────────────────────────────────────────
+  function applyFilters() {
+    const cat    = document.getElementById('categoryFilter').value;
+    const search = document.getElementById('searchInput').value.toLowerCase();
+
+    filtered = allData.filter(d => {
+      if (activeStatus && d.status !== activeStatus) return false;
+      if (cat && d.category !== cat)                 return false;
+      if (search && !d.institutionName.toLowerCase().includes(search)) return false;
+      return true;
+    });
+
+    filtered = sortByStatus(filtered);
+    currentPage = 1;
+    renderPage();
+  }
+
+  // ── Render ─────────────────────────────────────────────────────────────────
+  function renderPage() {
+    const grid = document.getElementById('cardsGrid');
+    const total = filtered.length;
+    const start = (currentPage - 1) * PAGE_SIZE;
+    const page  = filtered.slice(start, start + PAGE_SIZE);
+
+    document.getElementById('resultCount').innerHTML =
+      `Showing <strong>${page.length}</strong> of <strong>${total}</strong> results`;
+
+    if (!total) {
+      grid.innerHTML = `
+        <div class="state-box">
+          <div class="icon">🔍</div>
+          <h3>No results found</h3>
+          <p>Try adjusting your filters or search term.</p>
+        </div>`;
+      document.getElementById('pagination').innerHTML = '';
+      return;
+    }
+
+    grid.innerHTML = page.map(d => buildCard(d)).join('');
+    renderPagination(total);
+  }
+
+  function buildCard(d) {
+    const statusClass = { 'Open':'open','Closing Soon':'closing','Upcoming':'upcoming','Closed':'closed' }[d.status] || 'open';
+    const badgeClass  = { 'Open':'status-open','Closing Soon':'status-closing','Upcoming':'status-upcoming','Closed':'status-closed' }[d.status] || 'status-open';
+    const statusEmoji = { 'Open':'✅','Closing Soon':'⏳','Upcoming':'🔜','Closed':'🔒' }[d.status] || '📋';
+
+    const dateRange = (() => {
+      if (!d.regStartDate && !d.regEndDate) return 'Dates TBA';
+      const fmt = s => s ? new Date(s+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}) : '';
+      if (d.regStartDate && d.regEndDate) return `${fmt(d.regStartDate)} – ${fmt(d.regEndDate)}`;
+      if (d.regEndDate)   return `Closes ${fmt(d.regEndDate)}`;
+      return `Opens ${fmt(d.regStartDate)}`;
+    })();
+
+    const eligSnip = d.eligibilitySummary
+      ? d.eligibilitySummary.replace(/\n/g, ' ')
+      : 'See official website for eligibility details.';
+
+    return `
+      <article class="admission-card ${statusClass}">
+        <div class="card-top">
+          <span class="card-category">${escHtml(d.category)}</span>
+          <span class="status-badge ${badgeClass}">${statusEmoji} ${escHtml(d.status)}</span>
+        </div>
+        <h3 class="card-title">${escHtml(d.institutionName)}</h3>
+        <div class="card-dates">📅 ${dateRange}</div>
+        <p class="card-eligibility">${escHtml(eligSnip)}</p>
+        <div class="card-footer">
+          <a class="view-btn" href="admission-detail.html?id=${d.id}">View Details</a>
+          <a class="official-link" href="${escHtml(d.officialLink)}" target="_blank" rel="noopener">↗ Official Site</a>
+        </div>
+      </article>`;
+  }
+
+  function renderPagination(total) {
+    const pages = Math.ceil(total / PAGE_SIZE);
+    const pg = document.getElementById('pagination');
+    if (pages <= 1) { pg.innerHTML = ''; return; }
+
+    let html = `<button onclick="goPage(${currentPage-1})" ${currentPage===1?'disabled':''}>‹ Prev</button>`;
+    for (let i=1; i<=pages; i++) {
+      html += `<button class="${i===currentPage?'active':''}" onclick="goPage(${i})">${i}</button>`;
+    }
+    html += `<button onclick="goPage(${currentPage+1})" ${currentPage===pages?'disabled':''}>Next ›</button>`;
+    pg.innerHTML = html;
+  }
+
+  function goPage(p) {
+    currentPage = p;
+    renderPage();
+    document.querySelector('.filter-section').scrollIntoView({behavior:'smooth'});
+  }
+
+  function escHtml(s) {
+    if (!s) return '';
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  loadData();
+</script>
+</body>
+</html>

@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mentor Registration - UtsavPath</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Fraunces:opsz,wght@9..144,300..700&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --indigo: #16243F;
+    --indigo-deep: #0E1830;
+    --emerald: #1C7A4D;
+    --saffron: #E0832E;
+    --saffron-deep: #C76A1B;
+    --paper: #FFFFFF;
+    --parchment: #FBF6EC;
+    --ink: #1B1B1B;
+    --ink-soft: #4B4F58;
+    --hairline: rgba(22,36,63,0.14);
+    --danger: #C0392B;
+    --danger-bg: rgba(192,57,43,0.09);
+    --success-bg: rgba(28,122,77,0.10);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Hind',sans-serif; background:var(--parchment); color:var(--ink);}
+  a{color:inherit; text-decoration:none;}
+
+  /* ── WRAP ── */
+  .wrap{max-width:980px; margin:0 auto; padding:32px;}
+  .page-head{padding:36px 0 18px;}
+  .page-head h1{font-family:'Fraunces',serif; font-size:38px; color:var(--indigo); line-height:1.08; margin-bottom:16px;}
+  .page-head p{font-size:16px; color:var(--ink-soft); line-height:1.75; max-width:760px;}
+
+  /* ── BANNER ── */
+  .banner{background:linear-gradient(120deg, rgba(22,36,63,0.95), rgba(28,122,77,0.95)); color:#fff; border-radius:12px; padding:28px; margin-bottom:32px;}
+  .banner h2{font-size:26px; margin-bottom:12px;}
+  .banner p{font-size:15px; line-height:1.7;}
+
+  /* ── FORM CARD ── */
+  .mentor-form{background:var(--paper); border:1px solid var(--hairline); border-radius:12px; padding:32px; box-shadow:0 20px 40px rgba(22,36,63,0.08);}
+  .field-group{display:grid; gap:18px;}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  .form-row.full-width{grid-template-columns:1fr;}
+  label{font-size:14px; font-weight:700; color:var(--indigo); margin-bottom:8px; display:block;}
+  input, textarea, select{width:100%; padding:14px 16px; border:1.5px solid var(--hairline); border-radius:8px; font-size:15px; color:var(--ink); background:#fff; transition:border-color .2s;}
+  input:focus, textarea:focus, select:focus{outline:none; border-color:var(--saffron);}
+  textarea{min-height:120px; resize:vertical;}
+  .file-note{font-size:13px; color:var(--ink-soft); margin-top:6px;}
+  .submit-row{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-top:24px;}
+  .btn-primary{background:var(--saffron); color:#19130a; padding:15px 30px; border-radius:6px; font-weight:700; display:inline-block; transition:background .2s ease; border:none; cursor:pointer; font-family:'Hind',sans-serif; font-size:16px;}
+  .btn-primary:hover{background:var(--saffron-deep);}
+  .btn-primary:disabled{background:#c9a87a; cursor:not-allowed;}
+  .secondary-link{font-size:14px; color:var(--indigo);}
+
+  /* ── MESSAGE BOXES ── */
+  .msg-box{padding:16px 20px; border-radius:8px; font-size:15px; margin-top:18px; border-left:4px solid; display:none;}
+  .msg-box.success{background:var(--success-bg); border-color:var(--emerald); color:#145c39;}
+  .msg-box.error{background:var(--danger-bg); border-color:var(--danger); color:var(--danger);}
+  .msg-box.info{background:rgba(22,36,63,0.06); border-color:var(--indigo); color:var(--indigo);}
+  .note-box{background:rgba(28,122,77,0.08); border-left:4px solid var(--emerald); padding:20px 22px; border-radius:8px; color:var(--ink-soft); margin-top:26px;}
+
+  /* ── OTP STEP ── */
+  #otpStep{display:none;}
+  .otp-card{background:var(--paper); border:1px solid var(--hairline); border-radius:16px; padding:44px 40px; box-shadow:0 20px 50px rgba(22,36,63,0.10); text-align:center; max-width:500px; margin:0 auto;}
+  .otp-icon{font-size:60px; margin-bottom:16px;}
+  .otp-card h2{font-family:'Fraunces',serif; font-size:28px; color:var(--indigo); margin-bottom:10px;}
+  .otp-card .otp-desc{font-size:15px; color:var(--ink-soft); line-height:1.7; margin-bottom:28px;}
+  .otp-card .phone-badge{display:inline-block; background:rgba(22,36,63,0.08); color:var(--indigo); font-weight:700; padding:6px 18px; border-radius:30px; font-size:15px; margin-bottom:28px;}
+  .otp-inputs{display:flex; gap:12px; justify-content:center; margin-bottom:24px;}
+  .otp-digit{width:54px; height:60px; border:2px solid var(--hairline); border-radius:10px; text-align:center; font-size:26px; font-weight:700; color:var(--indigo); background:#fafafa; transition:border-color .2s; font-family:'Hind',sans-serif;}
+  .otp-digit:focus{outline:none; border-color:var(--saffron); background:#fff; box-shadow:0 0 0 3px rgba(224,131,46,0.15);}
+  .otp-verify-btn{width:100%; padding:16px; background:var(--emerald); color:#fff; border:none; border-radius:8px; font-size:17px; font-weight:700; cursor:pointer; font-family:'Hind',sans-serif; transition:background .2s; margin-bottom:16px;}
+  .otp-verify-btn:hover{background:#155e39;}
+  .otp-verify-btn:disabled{background:#7ab89a; cursor:not-allowed;}
+  .resend-row{font-size:14px; color:var(--ink-soft);}
+  .resend-btn{background:none; border:none; color:var(--saffron-deep); font-weight:700; cursor:pointer; font-family:'Hind',sans-serif; font-size:14px; text-decoration:underline; padding:0;}
+  .resend-btn:disabled{color:var(--ink-soft); text-decoration:none; cursor:not-allowed;}
+  #resendTimer{font-weight:600;}
+
+  /* ── SUCCESS STATE ── */
+  #successStep{display:none; text-align:center; padding:60px 20px;}
+  .success-icon{font-size:72px; margin-bottom:20px;}
+  .success-step h2{font-family:'Fraunces',serif; font-size:32px; color:var(--emerald); margin-bottom:12px;}
+  .success-step p{font-size:16px; color:var(--ink-soft); line-height:1.7; max-width:520px; margin:0 auto 28px;}
+
+  @media (max-width:860px){.form-row{grid-template-columns:1fr;} .submit-row{justify-content:flex-start;} .otp-card{padding:32px 20px;}}
+</style>
+
+  </head>
+<body>
+  <div class="wrap">
+    <div class="page-head">
+      <h1>Mentor Registration</h1>
+      <p>Apply to join UtsavPath as a mentor and support students across Uttar Pradesh with career counselling, CUET guidance, and scholarship pathways.</p>
+    </div>
+
+    <div class="banner">
+      <h2>Share your expertise with students</h2>
+      <p>Complete the form below to register as a mentor. Upload your profile photo and video testimony or sample to help us understand your mentoring strengths.</p>
+    </div>
+
+    <!-- ══ STEP 1: REGISTRATION FORM ══ -->
+    <div id="formStep">
+      <form id="mentor-form" class="mentor-form" method="post" enctype="multipart/form-data">
+        <div class="field-group">
+          <div class="form-row">
+            <div>
+              <label for="mentor-name">Full Name</label>
+              <input id="mentor-name" name="fullName" type="text" placeholder="Your full name" required>
+            </div>
+            <div>
+              <label for="mentor-phone">Mobile Number</label>
+              <input id="mentor-phone" name="phone" type="tel" placeholder="10-digit mobile number" required pattern="[6-9][0-9]{9}" title="Enter a valid 10-digit Indian mobile number">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label for="mentor-email">Email</label>
+              <input id="mentor-email" name="email" type="email" placeholder="Email address" required>
+            </div>
+            <div>
+              <label for="mentor-city">City / District</label>
+              <input id="mentor-city" name="location" type="text" placeholder="City or district" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label for="mentor-password">Password</label>
+              <div style="position: relative;">
+                <input id="mentor-password" name="password" type="password" placeholder="Create a strong password" minlength="8" required style="padding-right: 40px;">
+                <button type="button" onclick="togglePw('mentor-password', this)" style="position:absolute; right:10px; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; font-size:18px;" tabindex="-1">👁️</button>
+              </div>
+            </div>
+            <div>
+              <label for="mentor-confirm-password">Confirm Password</label>
+              <div style="position: relative;">
+                <input id="mentor-confirm-password" name="confirmPassword" type="password" placeholder="Confirm password" minlength="8" required style="padding-right: 40px;">
+                <button type="button" onclick="togglePw('mentor-confirm-password', this)" style="position:absolute; right:10px; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; font-size:18px;" tabindex="-1">👁️</button>
+              </div>
+            </div>
+          </div>
+          <div id="pw-match-error" style="color:var(--danger); font-size:13px; display:none; font-weight:600; margin-top:-10px;">Passwords do not match.</div>
+
+          <div class="form-row">
+            <div>
+              <label for="mentor-expertise">Mentoring expertise</label>
+              <select id="mentor-expertise" name="expertise" required>
+                <option value="">Select an option</option>
+                <option>Career counselling (school)</option>
+                <option>College admission &amp; CUET guidance</option>
+                <option>Scholarship &amp; financial guidance</option>
+                <option>All of the above</option>
+              </select>
+            </div>
+
+          </div>
+
+          <div class="form-row full-width">
+            <div>
+              <label for="mentor-bio">Short bio / experience</label>
+              <textarea id="mentor-bio" name="bio" placeholder="Briefly describe your experience, qualifications, and what you can offer students" required></textarea>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label for="mentor-photo">Upload profile photo</label>
+              <input id="mentor-photo" name="photo" type="file" accept="image/*" required>
+              <div class="file-note">Upload a clear headshot or professional photo.</div>
+            </div>
+            <div>
+              <label for="mentor-video">Video testimony / sample link</label>
+              <input id="mentor-video" name="videoUrl" type="url" placeholder="YouTube or video URL">
+              <div class="file-note">Share a short video introducing yourself or your mentoring approach.</div>
+            </div>
+          </div>
+
+          <div class="form-row full-width">
+            <div>
+              <label for="mentor-video-file">Upload short video testimony</label>
+              <input id="mentor-video-file" name="video_file" type="file" accept="video/*">
+              <div class="file-note">Please upload a short MP4 or MOV video (max 50 MB).</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="submit-row">
+          <button type="submit" id="submitBtn" class="btn-primary">Submit application &amp; get OTP</button>
+          <a href="website.html" class="secondary-link">Back to home</a>
+        </div>
+
+        <div id="form-message" class="msg-box"></div>
+
+        <div class="note-box">
+          <strong>What happens next?</strong>
+          <p>After submitting, you will receive a <strong>6-digit OTP</strong> on your mobile number to verify your phone. Once verified, our UtsavPath team will review your application within 3 business days.</p>
+        </div>
+      </form>
+    </div>
+
+    <!-- ══ STEP 2: OTP VERIFICATION ══ -->
+    <div id="otpStep">
+      <div class="otp-card">
+        <div class="otp-icon">📱</div>
+        <h2>Verify Your Phone</h2>
+        <p class="otp-desc">We've sent a <strong>6-digit OTP</strong> to your registered mobile number. Enter it below to verify your account.</p>
+        <div class="phone-badge" id="displayPhone">+91 XXXXXXXXXX</div>
+
+        <div class="otp-inputs" id="otpInputs">
+          <input class="otp-digit" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]" id="d1" autocomplete="off">
+          <input class="otp-digit" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]" id="d2" autocomplete="off">
+          <input class="otp-digit" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]" id="d3" autocomplete="off">
+          <input class="otp-digit" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]" id="d4" autocomplete="off">
+          <input class="otp-digit" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]" id="d5" autocomplete="off">
+          <input class="otp-digit" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]" id="d6" autocomplete="off">
+        </div>
+
+        <button class="otp-verify-btn" id="verifyBtn" onclick="verifyOtp()">Verify &amp; Complete Registration</button>
+
+        <div id="otp-message" class="msg-box"></div>
+
+        <div class="resend-row">
+          Didn't receive the OTP?&nbsp;
+          <button class="resend-btn" id="resendBtn" onclick="resendOtp()" disabled>
+            Resend OTP (<span id="resendTimer">30</span>s)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ STEP 3: SUCCESS ══ -->
+    <div id="successStep" class="success-step">
+      <div class="success-icon">🎉</div>
+      <h2>Application Submitted!</h2>
+      <p>Your application has been received and is now <strong>under review</strong>. You will be able to log in to your dashboard once an admin approves your profile.</p>
+      <div style="display: flex; gap: 16px; justify-content: center; margin-top: 24px; flex-wrap: wrap;">
+        <a href="mentor-dashboard.html" class="btn-primary">Login to Dashboard</a>
+        <a href="website.html" class="btn-primary" style="background: rgba(22,36,63,0.08); color: var(--indigo);">Go to Home Page</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = 'http://localhost:8080/api/mentors';
+    let registeredPhone = '';
+    let resendSeconds = 30;
+    let resendInterval = null;
+
+    // ── Helpers ──────────────────────────────────────────────────────────────
+    function showMsg(boxId, message, type = 'error') {
+      const el = document.getElementById(boxId);
+      el.className = `msg-box ${type}`;
+      el.style.display = 'block';
+      el.textContent = message;
+      el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function hideMsg(boxId) {
+      const el = document.getElementById(boxId);
+      if (el) { el.style.display = 'none'; }
+    }
+
+    function isStrongPassword(pw) {
+      return /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/.test(pw);
+    }
+
+
+
+    function togglePw(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = '🙈';
+      } else {
+        input.type = 'password';
+        btn.textContent = '👁️';
+      }
+    }
+
+    const pwInput = document.getElementById('mentor-password');
+    const confirmPwInput = document.getElementById('mentor-confirm-password');
+    const pwError = document.getElementById('pw-match-error');
+
+    function checkPasswordsMatch() {
+      if (pwInput.value && confirmPwInput.value) {
+        if (pwInput.value !== confirmPwInput.value) {
+          pwError.style.display = 'block';
+        } else {
+          pwError.style.display = 'none';
+        }
+      } else {
+        pwError.style.display = 'none';
+      }
+    }
+
+    pwInput.addEventListener('input', checkPasswordsMatch);
+    confirmPwInput.addEventListener('input', checkPasswordsMatch);
+
+    // ── OTP digit input auto-advance ─────────────────────────────────────────
+    const digits = ['d1','d2','d3','d4','d5','d6'];
+    digits.forEach((id, idx) => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', () => {
+        el.value = el.value.replace(/[^0-9]/g, '');
+        if (el.value && idx < digits.length - 1) {
+          document.getElementById(digits[idx + 1]).focus();
+        }
+      });
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !el.value && idx > 0) {
+          document.getElementById(digits[idx - 1]).focus();
+        }
+      });
+      // Paste support - split across boxes
+      el.addEventListener('paste', (e) => {
+        e.preventDefault();
+        const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/[^0-9]/g, '');
+        pasted.split('').slice(0, digits.length - idx).forEach((ch, i) => {
+          const target = document.getElementById(digits[idx + i]);
+          if (target) target.value = ch;
+        });
+        const lastFilled = Math.min(idx + pasted.length, digits.length - 1);
+        document.getElementById(digits[lastFilled]).focus();
+      });
+    });
+
+    function getOtpValue() {
+      return digits.map(id => document.getElementById(id).value).join('');
+    }
+
+    // ── Step 1: Submit registration form ─────────────────────────────────────
+    const mentorForm = document.getElementById('mentor-form');
+    mentorForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideMsg('form-message');
+
+
+
+      const formData = new FormData(mentorForm);
+      const password        = formData.get('password');
+      const confirmPassword = formData.get('confirmPassword');
+      const phone           = formData.get('phone').replace(/[^0-9]/g, '');
+
+      if (!isStrongPassword(password)) {
+        showMsg('form-message', 'Password must be at least 8 characters and include uppercase, lowercase, a number, and a special character.');
+        return;
+      }
+      if (password !== confirmPassword) {
+        showMsg('form-message', 'Passwords do not match.');
+        return;
+      }
+      if (!/^[6-9][0-9]{9}$/.test(phone)) {
+        showMsg('form-message', 'Please enter a valid 10-digit Indian mobile number.');
+        return;
+      }
+
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting…';
+
+      try {
+        const res  = await fetch(`${API_URL}/register`, { method:'POST', body: formData, mode:'cors' });
+        const data = await res.json().catch(() => ({}));
+
+        if (!res.ok) {
+          showMsg('form-message', data.message || 'Registration failed. Please try again.', 'error');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit application & get OTP';
+          return;
+        }
+
+        // Registration saved SKIP OTP for testing and show success directly
+        document.getElementById('formStep').style.display = 'none';
+        document.getElementById('successStep').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      } catch (err) {
+        showMsg('form-message', 'Could not reach the server. Make sure the backend is running on port 8080.', 'error');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit application & get OTP';
+      }
+    });
+
+    // ── Step 2: Verify OTP ───────────────────────────────────────────────────
+    async function verifyOtp() {
+      hideMsg('otp-message');
+      const otp = getOtpValue();
+      if (otp.length < 6) {
+        showMsg('otp-message', 'Please enter all 6 digits of the OTP.', 'error');
+        return;
+      }
+
+      const verifyBtn = document.getElementById('verifyBtn');
+      verifyBtn.disabled = true;
+      verifyBtn.textContent = 'Verifying…';
+
+      try {
+        const res  = await fetch(`${API_URL}/verify-otp`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ phone: registeredPhone, otp }),
+          mode: 'cors'
+        });
+        const data = await res.json().catch(() => ({}));
+
+        if (!res.ok) {
+          showMsg('otp-message', data.message || 'OTP verification failed.', 'error');
+          verifyBtn.disabled = false;
+          verifyBtn.textContent = 'Verify & Complete Registration';
+          return;
+        }
+
+        // OTP verified - show success
+        clearInterval(resendInterval);
+        document.getElementById('otpStep').style.display     = 'none';
+        document.getElementById('successStep').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      } catch (err) {
+        showMsg('otp-message', 'Server error. Make sure the backend is running on port 8080.', 'error');
+        verifyBtn.disabled = false;
+        verifyBtn.textContent = 'Verify & Complete Registration';
+      }
+    }
+
+    // ── Resend OTP ───────────────────────────────────────────────────────────
+    async function resendOtp() {
+      hideMsg('otp-message');
+      const resendBtn = document.getElementById('resendBtn');
+      resendBtn.disabled = true;
+
+      try {
+        const res  = await fetch(`${API_URL}/resend-otp`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ phone: registeredPhone }),
+          mode: 'cors'
+        });
+        const data = await res.json().catch(() => ({}));
+
+        if (!res.ok) {
+          showMsg('otp-message', data.message || 'Could not resend OTP.', 'error');
+          resendBtn.disabled = false;
+          return;
+        }
+
+        showMsg('otp-message', '✅ New OTP sent to +91 ' + registeredPhone, 'success');
+        // Clear current inputs
+        digits.forEach(id => { document.getElementById(id).value = ''; });
+        document.getElementById('d1').focus();
+        startResendTimer();
+
+      } catch (err) {
+        showMsg('otp-message', 'Server error. Could not resend OTP.', 'error');
+        resendBtn.disabled = false;
+      }
+    }
+
+    // ── Resend countdown timer ────────────────────────────────────────────────
+    function startResendTimer() {
+      resendSeconds = 30;
+      const resendBtn   = document.getElementById('resendBtn');
+      const timerSpan   = document.getElementById('resendTimer');
+      resendBtn.disabled = true;
+
+      clearInterval(resendInterval);
+      resendInterval = setInterval(() => {
+        resendSeconds--;
+        if (resendSeconds <= 0) {
+          clearInterval(resendInterval);
+          resendBtn.disabled = false;
+          resendBtn.textContent = 'Resend OTP';
+        } else {
+          timerSpan.textContent = resendSeconds + 's';
+          resendBtn.innerHTML   = `Resend OTP (<span id="resendTimer">${resendSeconds}s</span>)`;
+        }
+      }, 1000);
+    }
+  </script>
+</body>
+</html>

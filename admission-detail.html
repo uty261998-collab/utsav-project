@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="pageTitle">Admission Detail - UtsavPath</title>
+<meta name="description" content="Full eligibility details, step-by-step guide, and official application link.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Fraunces:opsz,wght@9..144,300..700&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --saffron:#FF9933; --saffron-deep:#E07A1A;
+    --indigo:#1F2C5C;  --indigo-mid:#2B3E7A;
+    --emerald:#138808;
+    --paper:#F9F7F4;   --white:#FFFFFF;
+    --ink:#1B1B1B;     --ink-soft:#4B4F58;
+    --hairline:rgba(31,44,92,0.13);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Hind',sans-serif;background:var(--paper);color:var(--ink);}
+  a{text-decoration:none;color:inherit;}
+
+  /* ── HEADER ── */
+  .site-header{background:var(--white);border-bottom:1px solid var(--hairline);padding:16px 0;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(31,44,92,0.06);}
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px;}
+  nav{display:flex;align-items:center;justify-content:space-between;}
+  .brand{font-family:'Fraunces',serif;font-size:22px;font-weight:700;color:var(--indigo);}
+  .brand span{color:var(--saffron);}
+  .back-link{font-size:14px;font-weight:600;color:var(--indigo);display:flex;align-items:center;gap:6px;transition:color .15s;}
+  .back-link:hover{color:var(--saffron);}
+
+  /* ── HERO BANNER ── */
+  .detail-hero{padding:48px 24px 40px;background:linear-gradient(135deg,var(--indigo) 0%,var(--indigo-mid) 60%,rgba(19,136,8,0.7) 100%);color:#fff;}
+  .detail-hero .category-tag{display:inline-block;background:rgba(255,255,255,0.15);color:rgba(255,255,255,0.85);padding:5px 14px;border-radius:20px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:14px;}
+  .detail-hero h1{font-family:'Fraunces',serif;font-size:clamp(22px,4vw,38px);line-height:1.15;margin-bottom:16px;}
+  .meta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;}
+  .status-badge{padding:6px 16px;border-radius:20px;font-size:13px;font-weight:700;}
+  .status-open{background:#dcfce7;color:#15803d;}
+  .status-closing{background:#fef3c7;color:#92400e;}
+  .status-upcoming{background:#dbeafe;color:#1d4ed8;}
+  .status-closed{background:#f3f4f6;color:#6b7280;}
+  .meta-date{font-size:14px;opacity:0.85;display:flex;align-items:center;gap:6px;}
+
+  /* ── OFFICIAL LINK BUTTON ── */
+  .official-btn{display:inline-flex;align-items:center;gap:10px;padding:16px 32px;background:var(--saffron);color:var(--indigo);border-radius:10px;font-family:'Fraunces',serif;font-size:17px;font-weight:700;transition:background .2s,transform .15s;margin-top:24px;box-shadow:0 6px 20px rgba(255,153,51,0.35);}
+  .official-btn:hover{background:var(--saffron-deep);color:#fff;transform:translateY(-2px);}
+  .official-btn .btn-icon{font-size:20px;}
+
+  /* ── CONTENT SECTIONS ── */
+  .detail-body{padding:40px 0 60px;}
+  .section{background:var(--white);border:1px solid var(--hairline);border-radius:14px;padding:28px 32px;margin-bottom:24px;box-shadow:0 4px 16px rgba(31,44,92,0.05);}
+  .section-title{font-family:'Fraunces',serif;font-size:20px;color:var(--indigo);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+  .section-title .icon{font-size:22px;}
+
+  /* Eligibility */
+  .eligibility-text{font-size:15px;color:var(--ink-soft);line-height:1.85;white-space:pre-wrap;}
+
+  /* Reading Guide - numbered steps */
+  .guide-steps{display:flex;flex-direction:column;gap:14px;counter-reset:step;}
+  .guide-step{display:flex;gap:16px;align-items:flex-start;}
+  .step-num{min-width:36px;height:36px;border-radius:50%;background:var(--indigo);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex-shrink:0;}
+  .step-text{padding-top:6px;font-size:15px;color:var(--ink-soft);line-height:1.7;}
+
+  /* Video */
+  .video-container{background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/9;position:relative;}
+  .video-container iframe,.video-container video{width:100%;height:100%;border:none;display:block;}
+  .video-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--indigo),var(--indigo-mid));color:rgba(255,255,255,0.55);font-size:15px;text-align:center;padding:24px;}
+
+  /* Bottom CTA */
+  .bottom-cta{background:linear-gradient(135deg,var(--indigo) 0%,var(--indigo-mid) 50%,rgba(19,136,8,0.85) 100%);border-radius:14px;padding:36px;text-align:center;color:#fff;margin-bottom:24px;}
+  .bottom-cta h2{font-family:'Fraunces',serif;font-size:24px;margin-bottom:10px;}
+  .bottom-cta p{font-size:15px;opacity:0.85;margin-bottom:22px;}
+
+  /* Loading / error */
+  .loading-box{text-align:center;padding:80px 20px;color:var(--ink-soft);}
+  .loading-box .icon{font-size:48px;margin-bottom:16px;}
+  .loading-box h3{font-family:'Fraunces',serif;font-size:22px;color:var(--indigo);margin-bottom:8px;}
+
+  /* ── FOOTER ── */
+  .site-footer{background:var(--indigo);color:rgba(255,255,255,0.72);text-align:center;padding:28px 20px;font-size:14px;}
+  .site-footer a{color:var(--saffron);}
+
+  @media(max-width:600px){
+    .section{padding:20px 18px;}
+    .official-btn{width:100%;justify-content:center;}
+    .detail-hero{padding:36px 20px 32px;}
+  }
+</style>
+
+  </head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <nav>
+      <div class="brand">Utsav<span>Path</span></div>
+      <a class="back-link" href="admission-info.html">← Back to Admissions</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero banner - filled by JS -->
+<div id="detailHero">
+  <div class="loading-box">
+    <div class="icon">⏳</div>
+    <h3>Loading admission details…</h3>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <div class="detail-body" id="detailBody" style="display:none;"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 UtsavPath - Empowering Students Across Uttar Pradesh &nbsp;|&nbsp; <a href="website.html">Home</a> &nbsp;|&nbsp; <a href="admission-info.html">Admissions</a></p>
+  </div>
+</footer>
+
+<script>
+  const API = 'http://localhost:8080/api/admission-updates';
+
+  // ── Demo fallback (same as listing page) ──────────────────────────────────
+  const DEMO = {
+    1: { id:1, institutionName:'Lucknow University - UG Admissions 2026–27', category:'University Admission', status:'Open', regStartDate:'2026-06-01', regEndDate:'2026-07-31', officialLink:'https://lkouniv.ac.in', eligibilitySummary:'10+2 pass from any recognised board.\nMinimum 50% aggregate marks.\nReservation as per UP Govt norms.\nAge limit: 17–25 years for most programmes.', readingGuide:'Visit the official university website at lkouniv.ac.in.\nClick on "Admissions 2026" on the homepage.\nRegister with your mobile number and email.\nFill in personal details: name, date of birth, address.\nFill academic details: Class 12 marks, board name.\nSelect your preferred course and college.\nUpload required documents: marksheet, photo, signature.\nPay the application fee online (₹500–₹800 depending on course).\nSubmit the form and download the acknowledgement slip.\nKeep the application number safe for future reference.', videoGuideUrl:'', lastUpdatedBy:'Admin' },
+    2: { id:2, institutionName:'University of Allahabad - UG Admission 2026', category:'University Admission', status:'Closing Soon', regStartDate:'2026-06-15', regEndDate:'2026-07-05', officialLink:'https://allduniv.ac.in', eligibilitySummary:'Class 12 from a recognised board.\nSubject-specific eligibility varies by programme.\nMinimum 45% for general category.', readingGuide:'Go to allduniv.ac.in.\nNavigate to "Admission Portal 2026".\nCreate a new account.\nSelect your programme.\nUpload Class 12 certificates.\nPay the application fee.\nSubmit and note your application ID.', videoGuideUrl:'', lastUpdatedBy:'Admin' },
+    3: { id:3, institutionName:'PM Scholarship Scheme 2026 - WARB', category:'Scholarship', status:'Open', regStartDate:'2026-05-01', regEndDate:'2026-08-31', officialLink:'https://ksb.gov.in', eligibilitySummary:'Wards of ex-servicemen or police personnel.\nMinimum 60% in Class 12 for fresh applicants.\nRenewal applicants must have 75% attendance.', readingGuide:'Visit ksb.gov.in.\nClick "PM Scholarship Scheme".\nRegister as a new applicant.\nFill in father/mother service details.\nUpload service certificate.\nUpload Class 12 marksheet.\nSubmit the application before deadline.', videoGuideUrl:'', lastUpdatedBy:'Admin' },
+    4: { id:4, institutionName:'JEE Advanced 2026 - IIT Admissions', category:'Entrance Test', status:'Upcoming', regStartDate:'2026-08-01', regEndDate:'2026-09-30', officialLink:'https://jeeadv.ac.in', eligibilitySummary:'Must have qualified JEE Main 2026 (top 2.5 lakh).\nMaximum 2 attempts.\nBorn on or after October 1, 2000.', readingGuide:'Check your JEE Main rank on jeemain.nta.nic.in.\nVerify eligibility for JEE Advanced.\nRegister on jeeadv.ac.in using JEE Main roll number.\nUpload photograph and signature.\nPay registration fee.\nDownload admit card one week before exam.\nAppear for the exam at your allotted centre.', videoGuideUrl:'', lastUpdatedBy:'Admin' },
+    5: { id:5, institutionName:'CUET UG 2026 - NTA', category:'Entrance Test', status:'Closed', regStartDate:'2026-03-01', regEndDate:'2026-04-30', officialLink:'https://cuet.samarth.ac.in', eligibilitySummary:'Class 12 pass or appearing.\nDomain subjects should match chosen UG programme.', readingGuide:'Visit cuet.samarth.ac.in.\nRegister with Aadhaar or email.\nChoose domain and general test subjects.\nUpload photo, signature, and Class 12 certificate.\nPay fees (₹750 for 3 subjects).\nPrint application form.', videoGuideUrl:'', lastUpdatedBy:'Admin' },
+    6: { id:6, institutionName:'UP Scholarship 2026–27 - PFMS', category:'Scholarship', status:'Upcoming', regStartDate:'2026-07-15', regEndDate:'2026-09-30', officialLink:'https://scholarship.up.gov.in', eligibilitySummary:'Class 9–12 and degree students enrolled in UP institutions.\nFamily income below ₹2 lakh per year for pre-matric.\nBank account in student name required.', readingGuide:'Login at scholarship.up.gov.in.\nSelect applicable scholarship scheme.\nFill personal and academic details.\nUpload bank passbook copy.\nUpload income certificate (from SDM/Tehsildar).\nUpload domicile / caste certificate.\nSubmit before the deadline and note application number.', videoGuideUrl:'', lastUpdatedBy:'Admin' },
+  };
+
+  // ── Helpers ────────────────────────────────────────────────────────────────
+  function getParam(k) { return new URLSearchParams(window.location.search).get(k); }
+  function escHtml(s) {
+    return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function fmtDate(s) {
+    if (!s) return '';
+    return new Date(s+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+  }
+
+  // ── Status helpers ─────────────────────────────────────────────────────────
+  const STATUS_BADGE = {
+    'Open':       'status-open',
+    'Closing Soon':'status-closing',
+    'Upcoming':   'status-upcoming',
+    'Closed':     'status-closed'
+  };
+  const STATUS_EMOJI = { 'Open':'✅','Closing Soon':'⏳','Upcoming':'🔜','Closed':'🔒' };
+
+  // ── Build numbered guide from newline-separated text ──────────────────────
+  function buildGuide(text) {
+    if (!text || !text.trim()) return '<p style="color:#999;font-size:14px;">No guide available. Visit the official website for instructions.</p>';
+    const steps = text.split('\n').map(s => s.trim()).filter(Boolean);
+    return `<ol class="guide-steps">${steps.map(s => `
+      <li class="guide-step">
+        <div class="step-num"></div>
+        <div class="step-text">${escHtml(s)}</div>
+      </li>`).join('')}</ol>`;
+  }
+
+  // Auto-number step circles using CSS counter
+  const styleEl = document.createElement('style');
+  styleEl.textContent = `.guide-steps{counter-reset:step;} .guide-step .step-num{counter-increment:step;} .guide-step .step-num::before{content:counter(step);}`;
+  document.head.appendChild(styleEl);
+
+  // ── Build video section ────────────────────────────────────────────────────
+  function buildVideo(url) {
+    if (!url || !url.trim()) {
+      return `<div class="video-container"><div class="video-placeholder">🎬 No video guide available for this admission</div></div>`;
+    }
+    const ytMatch = url.match(/(?:v=|youtu\.be\/)([A-Za-z0-9_\-]{11})/);
+    if (ytMatch) {
+      return `<div class="video-container"><iframe src="https://www.youtube.com/embed/${ytMatch[1]}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+    }
+    if (/\.(mp4|mov|webm|ogg)(\?.*)?$/i.test(url)) {
+      return `<div class="video-container"><video controls preload="metadata" src="${escHtml(url)}" style="width:100%;height:100%;object-fit:contain;"></video></div>`;
+    }
+    return `<div class="video-container"><div class="video-placeholder"><div><p style="margin-bottom:12px;">External video available</p><a href="${escHtml(url)}" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;font-weight:700;">▶ Watch Guide Video ↗</a></div></div></div>`;
+  }
+
+  // ── Render full detail ─────────────────────────────────────────────────────
+  function render(d) {
+    const badgeClass  = STATUS_BADGE[d.status]  || 'status-open';
+    const emoji       = STATUS_EMOJI[d.status]  || '📋';
+
+    const dateRange = (() => {
+      if (!d.regStartDate && !d.regEndDate) return '📅 Registration dates to be announced';
+      if (d.regStartDate && d.regEndDate)  return `📅 ${fmtDate(d.regStartDate)} – ${fmtDate(d.regEndDate)}`;
+      if (d.regEndDate)   return `📅 Closes ${fmtDate(d.regEndDate)}`;
+      return `📅 Opens ${fmtDate(d.regStartDate)}`;
+    })();
+
+    // Update page title
+    document.title = `${d.institutionName} - UtsavPath`;
+    document.getElementById('pageTitle').textContent = `${d.institutionName} - UtsavPath`;
+
+    // Hero
+    document.getElementById('detailHero').innerHTML = `
+      <div class="detail-hero">
+        <div class="wrap">
+          <span class="category-tag">${escHtml(d.category)}</span>
+          <h1>${escHtml(d.institutionName)}</h1>
+          <div class="meta-row">
+            <span class="status-badge ${badgeClass}">${emoji} ${escHtml(d.status)}</span>
+            <span class="meta-date">${dateRange}</span>
+            ${d.lastUpdatedBy ? `<span class="meta-date" style="opacity:.65;font-size:13px;">Updated by ${escHtml(d.lastUpdatedBy)}</span>` : ''}
+          </div>
+          <a class="official-btn" href="${escHtml(d.officialLink)}" target="_blank" rel="noopener">
+            <span class="btn-icon">🌐</span>
+            Go to Official Website
+          </a>
+        </div>
+      </div>`;
+
+    // Body sections
+    const body = document.getElementById('detailBody');
+    body.innerHTML = `
+      <!-- Eligibility -->
+      <div class="section">
+        <div class="section-title"><span class="icon">📋</span> Eligibility Criteria</div>
+        <div class="eligibility-text">${escHtml(d.eligibilitySummary || 'Please visit the official website for eligibility details.')}</div>
+      </div>
+
+      <!-- Step-by-step Guide -->
+      <div class="section">
+        <div class="section-title"><span class="icon">📖</span> Step-by-Step Application Guide</div>
+        ${buildGuide(d.readingGuide)}
+      </div>
+
+      <!-- Video Guide -->
+      <div class="section">
+        <div class="section-title"><span class="icon">🎬</span> Video Guide</div>
+        ${buildVideo(d.videoGuideUrl)}
+      </div>
+
+      <!-- Bottom CTA -->
+      <div class="bottom-cta">
+        <h2>Ready to Apply?</h2>
+        <p>Visit the official website to start your application. Have your documents ready before you begin.</p>
+        <a class="official-btn" href="${escHtml(d.officialLink)}" target="_blank" rel="noopener" style="display:inline-flex;margin-top:0;">
+          <span class="btn-icon">🌐</span> Apply on Official Website
+        </a>
+      </div>
+
+      <!-- Back link -->
+      <div style="text-align:center;padding-top:8px;">
+        <a href="admission-info.html" style="font-size:14px;color:var(--indigo);font-weight:600;">← Back to all admissions</a>
+      </div>
+    `;
+
+    body.style.display = 'block';
+  }
+
+  // ── Load ───────────────────────────────────────────────────────────────────
+  async function load() {
+    const id = getParam('id');
+    if (!id) {
+      document.getElementById('detailHero').innerHTML = `
+        <div class="loading-box">
+          <div class="icon">❌</div>
+          <h3>No admission ID specified</h3>
+          <p><a href="admission-info.html" style="color:var(--saffron);">← Back to listings</a></p>
+        </div>`;
+      return;
+    }
+
+    let data = null;
+    try {
+      const res = await fetch(`${API}/${id}`);
+      if (!res.ok) throw new Error('not found');
+      data = await res.json();
+    } catch {
+      data = DEMO[parseInt(id)] || null;
+    }
+
+    if (!data) {
+      document.getElementById('detailHero').innerHTML = `
+        <div class="loading-box">
+          <div class="icon">🔍</div>
+          <h3>Admission not found</h3>
+          <p><a href="admission-info.html" style="color:var(--saffron);">← Back to listings</a></p>
+        </div>`;
+      return;
+    }
+
+    render(data);
+  }
+
+  load();
+</script>
+</body>
+</html>
