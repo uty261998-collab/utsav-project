@@ -49,6 +49,19 @@ public class SessionNoteController {
             note.setNextStepsResolved((Boolean) body.get("nextStepsResolved"));
         }
 
+        if (body.containsKey("confidenceRating") && body.get("confidenceRating") != null) {
+            note.setConfidenceRating(Integer.parseInt(body.get("confidenceRating").toString()));
+        }
+        if (body.containsKey("goalClarity") && body.get("goalClarity") != null) {
+            note.setGoalClarity(Integer.parseInt(body.get("goalClarity").toString()));
+        }
+        if (body.containsKey("trackProgress") && body.get("trackProgress") != null) {
+            note.setTrackProgress(Integer.parseInt(body.get("trackProgress").toString()));
+        }
+        if (body.containsKey("mentorFeedback")) {
+            note.setMentorFeedback((String) body.get("mentorFeedback"));
+        }
+
         note.setUpdatedAt(LocalDateTime.now());
         sessionNoteRepository.save(note);
 

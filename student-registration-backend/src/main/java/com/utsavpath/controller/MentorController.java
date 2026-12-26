@@ -104,9 +104,26 @@ public class MentorController {
         if (authentication == null || !authentication.isAuthenticated()) {
             return ResponseEntity.status(401).body(new ApiResponse(false, "Not authenticated"));
         }
-        String email = authentication.getName();
-        return mentorService.findByEmail(email)
-                .map(mentor -> ResponseEntity.ok(mentor))
-                .orElse(ResponseEntity.notFound().build());
+        
+        // If credentials hold the user ID, we can use it, otherwise fallback to subject parsing
+        Long id = null;
+        if (authentication.getCredentials() instanceof Long) {
+            id = (Long) authentication.getCredentials();
+            return mentorService.findById(id)
+                    .map(mentor -> ResponseEntity.ok(mentor))
+                    .orElse(ResponseEntity.notFound().build());
+        }
+
+        String subject = authentication.getName();
+        if (subject != null && subject.contains("@")) {
+            return mentorService.findByEmail(subject)
+                    .map(mentor -> ResponseEntity.ok(mentor))
+                    .orElse(ResponseEntity.notFound().build());
+        } else {
+            // subject is phone number
+            return mentorService.findFirstByPhone(subject)
+                    .map(mentor -> ResponseEntity.ok(mentor))
+                    .orElse(ResponseEntity.notFound().build());
+        }
     }
 }

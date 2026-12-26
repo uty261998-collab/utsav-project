@@ -9,6 +9,10 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
+import org.springframework.web.multipart.MultipartFile;
+import java.io.File;
+import java.io.IOException;
+import java.util.UUID;
 
 /**
  * REST controller for Admission Updates.
@@ -39,8 +43,10 @@ public class AdmissionUpdateController {
     public List<Map<String, Object>> list(
             @RequestParam(required = false) String status,
             @RequestParam(required = false) String category,
+            @RequestParam(required = false) String state,
+            @RequestParam(required = false) String classLevel,
             @RequestParam(required = false) String search) {
-        return service.list(status, category, search);
+        return service.list(status, category, state, classLevel, search);
     }
 
     // â”€â”€ Public: single by ID â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -69,12 +75,34 @@ public class AdmissionUpdateController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    // â”€â”€ Admin: delete â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ────────────────────────────────────────────────────────────────────────────
     @DeleteMapping("/{id}")
     public ResponseEntity<ApiResponse> delete(@PathVariable Long id) {
         ApiResponse res = service.delete(id);
         return res.isSuccess()
                 ? ResponseEntity.ok(res)
                 : ResponseEntity.notFound().build();
+    }
+
+    // ── Admin: upload document ───────────────────────────────────────────────────
+    @PostMapping("/upload-document")
+    public ResponseEntity<Map<String, String>> uploadDocument(@RequestParam("document") MultipartFile document) {
+        try {
+            if (!document.isEmpty()) {
+                String UPLOAD_DIR = System.getProperty("user.dir") + "/uploads/";
+                File dir = new File(UPLOAD_DIR);
+                if (!dir.exists()) dir.mkdirs();
+
+                String fileName = UUID.randomUUID().toString() + "_" + document.getOriginalFilename();
+                File uploadFile = new File(dir, fileName);
+                document.transferTo(uploadFile);
+                
+                String fileUrl = "http://localhost:8080/uploads/" + fileName;
+                return ResponseEntity.ok(Map.of("url", fileUrl));
+            }
+            return ResponseEntity.badRequest().body(Map.of("error", "Empty file"));
+        } catch (IOException e) {
+            return ResponseEntity.internalServerError().body(Map.of("error", "Failed to upload document"));
+        }
     }
 }

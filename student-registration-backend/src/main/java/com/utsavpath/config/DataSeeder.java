@@ -19,14 +19,15 @@ public class DataSeeder implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        if (adminRepository.count() == 0) {
-            Admin admin = new Admin();
-            admin.setName("Super Admin");
-            admin.setEmail("admin@utsavpath.com");
-            admin.setPasswordHash(passwordEncoder.encode("admin123"));
-            admin.setRole("ROLE_ADMIN");
-            adminRepository.save(admin);
-            System.out.println("Default admin created: admin@utsavpath.com / admin123");
+        Admin admin = adminRepository.findByEmail("admin@gmail.com").orElse(null);
+        if (admin == null) {
+            admin = new Admin();
         }
+        admin.setName("Utsav Yadav");
+        admin.setEmail("admin@gmail.com");
+        admin.setPasswordHash(passwordEncoder.encode("Test@12345678"));
+        admin.setRole("ROLE_SUPER_ADMIN");
+        adminRepository.save(admin);
+        System.out.println("Admin updated/created: admin@gmail.com / Test@12345678");
     }
 }

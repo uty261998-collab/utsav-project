@@ -24,9 +24,11 @@ public class AdmissionUpdateService {
     }
 
     // â”€â”€ Public: list with optional filters â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-    public List<Map<String, Object>> list(String status, String category, String search) {
+    public List<Map<String, Object>> list(String status, String category, String state, String classLevel, String search) {
         List<AdmissionUpdate> raw = repository.findFiltered(
                 (category == null || category.isBlank()) ? null : category,
+                (state == null || state.isBlank()) ? null : state,
+                (classLevel == null || classLevel.isBlank()) ? null : classLevel,
                 (search == null || search.isBlank()) ? null : search);
 
         return raw.stream()
@@ -81,6 +83,8 @@ public class AdmissionUpdateService {
         e.setRegStartDate(req.getRegStartDate());
         e.setRegEndDate(req.getRegEndDate());
         e.setOfficialLink(req.getOfficialLink().trim());
+        e.setState(req.getState());
+        e.setClassLevel(req.getClassLevel());
         e.setEligibilitySummary(req.getEligibilitySummary());
         e.setReadingGuide(req.getReadingGuide());
         e.setVideoGuideUrl(req.getVideoGuideUrl());
@@ -102,6 +106,8 @@ public class AdmissionUpdateService {
                 Map.entry("regStartDate",        e.getRegStartDate()   != null ? e.getRegStartDate().toString()   : ""),
                 Map.entry("regEndDate",          e.getRegEndDate()     != null ? e.getRegEndDate().toString()     : ""),
                 Map.entry("officialLink",        e.getOfficialLink()),
+                Map.entry("state",               e.getState()              != null ? e.getState()              : ""),
+                Map.entry("classLevel",          e.getClassLevel()         != null ? e.getClassLevel()         : ""),
                 Map.entry("eligibilitySummary",  e.getEligibilitySummary() != null ? e.getEligibilitySummary() : ""),
                 Map.entry("readingGuide",        e.getReadingGuide()       != null ? e.getReadingGuide()       : ""),
                 Map.entry("videoGuideUrl",       e.getVideoGuideUrl()      != null ? e.getVideoGuideUrl()      : ""),

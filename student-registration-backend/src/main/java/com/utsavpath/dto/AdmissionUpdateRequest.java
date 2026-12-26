@@ -23,6 +23,9 @@ public class AdmissionUpdateRequest {
     @NotBlank(message = "Official link is required")
     private String officialLink;
 
+    private String state;
+    private String classLevel;
+
     private String eligibilitySummary;
     private String readingGuide;
     private String videoGuideUrl;

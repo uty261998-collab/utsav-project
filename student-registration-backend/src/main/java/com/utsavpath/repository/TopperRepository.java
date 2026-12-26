@@ -9,4 +9,6 @@ import java.util.List;
 @Repository
 public interface TopperRepository extends JpaRepository<Topper, Long> {
     List<Topper> findAllByOrderByCreatedAtDesc();
+    List<Topper> findByApprovedTrueOrderByCreatedAtDesc();
+    List<Topper> findByApprovedFalseOrderByCreatedAtDesc();
 }

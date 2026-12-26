@@ -37,6 +37,20 @@ public class JwtUtil {
                 .compact();
     }
 
+    /** Generate JWT with phone as the subject (used for OTP-based login) */
+    public String generateTokenByPhone(Long userId, String phone, String role) {
+        return Jwts.builder()
+                .subject(phone)
+                .claim("userId", userId)
+                .claim("role", role)
+                .claim("loginBy", "phone")
+                .issuedAt(new Date())
+                .expiration(new Date(System.currentTimeMillis() + expirationMs))
+                .signWith(getSigningKey())
+                .compact();
+    }
+
+
     public String extractEmail(String token) {
         return extractClaim(token, Claims::getSubject);
     }

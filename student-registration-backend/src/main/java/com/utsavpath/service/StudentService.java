@@ -10,7 +10,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.io.IOException;
 import java.util.Optional;
 
 @Service
@@ -19,52 +18,51 @@ public class StudentService {
     private final StudentRepository studentRepository;
     private final PasswordEncoder passwordEncoder;
     private final FileStorageService fileStorageService;
+    private final com.utsavpath.repository.OtpRecordRepository otpRepository;
 
-    public StudentService(StudentRepository studentRepository, PasswordEncoder passwordEncoder, FileStorageService fileStorageService) {
+    public StudentService(StudentRepository studentRepository, 
+                          PasswordEncoder passwordEncoder, 
+                          FileStorageService fileStorageService,
+                          com.utsavpath.repository.OtpRecordRepository otpRepository) {
         this.studentRepository = studentRepository;
         this.passwordEncoder = passwordEncoder;
         this.fileStorageService = fileStorageService;
+        this.otpRepository = otpRepository;
     }
 
+
     public ApiResponse registerStudent(@Valid StudentRegistrationRequest request, MultipartFile document) {
-        if (request.getPassword() == null || !request.getPassword().equals(request.getConfirmPassword())) {
-            return new ApiResponse(false, "Passwords do not match.");
+        // Validate phone format
+        String phone = request.getStudentPhone().replaceAll("[^0-9]", "");
+        if (!phone.matches("^[6-9][0-9]{9}$")) {
+            return new ApiResponse(false, "Please enter a valid 10-digit Indian mobile number.");
         }
 
-        Optional<Student> existing = studentRepository.findByEmail(request.getEmail().trim().toLowerCase());
-        if (existing.isPresent()) {
-            return new ApiResponse(false, "Account already exists, please login.");
+        // Check for duplicate phone
+        java.util.List<Student> existing = studentRepository.findByStudentPhone(phone);
+        if (!existing.isEmpty()) {
+            return new ApiResponse(false, "An account with this mobile number already exists. Please login.");
         }
 
-        if (!isStrongPassword(request.getPassword())) {
-            return new ApiResponse(false, "Password must contain at least 8 characters, one uppercase letter, one lowercase letter, one number, and one special character.");
+        // Verify mobile was OTP verified
+        java.util.Optional<com.utsavpath.entity.OtpRecord> recordOpt = 
+                otpRepository.findFirstByMobileNumberAndStatusOrderByCreatedAtDesc(phone, "VERIFIED");
+        
+        if (recordOpt.isEmpty() || !recordOpt.get().isVerified()) {
+            return new ApiResponse(false, "Please verify your mobile number with OTP before registering.");
         }
 
         Student student = new Student();
         student.setName(request.getName().trim());
-        student.setDob(request.getDob());
-        student.setGender(request.getGender());
-        student.setClassLevel(request.getClassLevel());
-        student.setSchoolCollege(request.getSchoolCollege());
-        student.setBoardUniversity(request.getBoardUniversity());
-        student.setStudentPhone(request.getStudentPhone());
-        student.setEmail(request.getEmail().trim().toLowerCase());
-        student.setCity(request.getCity().trim());
-        student.setParentName(request.getParentName());
-        student.setParentPhone(request.getParentPhone());
-        student.setLanguage(request.getLanguage());
-        student.setService(request.getService());
-        student.setMode(request.getMode());
-        student.setGoals(request.getGoals());
-        student.setPassword(passwordEncoder.encode(request.getPassword()));
-
-        if (document != null && !document.isEmpty()) {
-            try {
-                student.setDocumentName(document.getOriginalFilename());
-                student.setDocumentData(document.getBytes());
-            } catch (IOException e) {
-                return new ApiResponse(false, "Failed to process uploaded document.");
+        student.setStudentPhone(phone);
+        student.setMobileVerified(true);
+        if (request.getEmail() != null && !request.getEmail().isBlank()) {
+            // Basic duplicate check for email
+            java.util.List<Student> emailCheck = studentRepository.findByEmail(request.getEmail().trim().toLowerCase());
+            if (!emailCheck.isEmpty()) {
+                return new ApiResponse(false, "An account with this email already exists.");
             }
+            student.setEmail(request.getEmail().trim().toLowerCase());
         }
 
         studentRepository.save(student);
@@ -72,30 +70,21 @@ public class StudentService {
     }
 
     public Optional<Student> findByEmail(String email) {
-        return studentRepository.findByEmail(email.trim().toLowerCase());
+        java.util.List<Student> list = studentRepository.findByEmail(email.trim().toLowerCase());
+        return list.isEmpty() ? Optional.empty() : Optional.of(list.get(0));
     }
 
-    private boolean isStrongPassword(String password) {
-        if (password == null || password.length() < 8) {
-            return false;
-        }
-        boolean hasUpper = password.matches(".*[A-Z].*");
-        boolean hasLower = password.matches(".*[a-z].*");
-        boolean hasDigit = password.matches(".*\\d.*");
-        boolean hasSpecial = password.matches(".*[^A-Za-z0-9].*");
-        return hasUpper && hasLower && hasDigit && hasSpecial;
-    }
 
     public ApiResponse updateProfilePhoto(String email, MultipartFile photo) {
-        Optional<Student> opt = studentRepository.findByEmail(email.trim().toLowerCase());
-        if (!opt.isPresent()) {
+        java.util.List<Student> list = studentRepository.findByEmail(email.trim().toLowerCase());
+        if (list.isEmpty()) {
             return new ApiResponse(false, "Student not found");
         }
         if (photo == null || photo.isEmpty()) {
             return new ApiResponse(false, "No photo provided");
         }
         try {
-            Student student = opt.get();
+            Student student = list.get(0);
             String fileName = fileStorageService.store(photo);
             student.setPhotoName(fileName);
             studentRepository.save(student);
@@ -106,12 +95,12 @@ public class StudentService {
     }
 
     public ApiResponse updateProfileDetails(String email, StudentProfileUpdateRequest updateRequest) {
-        Optional<Student> opt = studentRepository.findByEmail(email.trim().toLowerCase());
-        if (!opt.isPresent()) {
+        java.util.List<Student> list = studentRepository.findByEmail(email.trim().toLowerCase());
+        if (list.isEmpty()) {
             return new ApiResponse(false, "Student not found");
         }
         try {
-            Student student = opt.get();
+            Student student = list.get(0);
             if (updateRequest.getName() != null) student.setName(updateRequest.getName());
             if (updateRequest.getStudentPhone() != null) student.setStudentPhone(updateRequest.getStudentPhone());
             if (updateRequest.getClassLevel() != null) student.setClassLevel(updateRequest.getClassLevel());

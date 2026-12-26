@@ -34,7 +34,7 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(List.of("*"));
+        configuration.setAllowedOrigins(List.of("https://utsavpath.org", "https://www.utsavpath.org", "http://localhost:8000", "http://127.0.0.1:8000"));
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(List.of("*"));
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
@@ -54,13 +54,21 @@ public class SecurityConfig {
                     "/api/students/register",
                     "/api/students/verify",
                     "/api/students/resend-otp",
+                    "/api/students/health",
                     "/api/mentors/register",
                     "/api/mentors/verify",
-                    "/api/mentors/resend-otp"
+                    "/api/mentors/verify-otp",
+                    "/api/mentors/resend-otp",
+                    "/api/auth/student/set-password"
                 ).permitAll()
                 // Public GET endpoints
                 .requestMatchers(HttpMethod.GET, "/api/mentors/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/admission-updates/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/slots/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/toppers/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/stories/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/quotes/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/seminars/**").permitAll()
                 // Public static resources and tools (h2-console left open during dev)
                 .requestMatchers(
                     "/uploads/**",
@@ -68,14 +76,22 @@ public class SecurityConfig {
                     "/error",
                     "/api/students/health"
                 ).permitAll()
-                // Admin-only endpoints (temporarily permitted for testing the dashboard)
-                .requestMatchers("/api/admin/**").permitAll()
-                .requestMatchers(HttpMethod.POST, "/api/admission-updates/**").permitAll()
-                .requestMatchers(HttpMethod.PUT, "/api/admission-updates/**").permitAll()
-                .requestMatchers(HttpMethod.DELETE, "/api/admission-updates/**").permitAll()
-                .requestMatchers("/api/toppers/**").permitAll()
-                .requestMatchers("/api/stories/**").permitAll()
-                .requestMatchers("/api/quotes/**").permitAll()
+                // Public POST endpoints
+                .requestMatchers(HttpMethod.POST, "/api/stories/submit").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/toppers").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/seminar-registrations").permitAll()
+                // Allow CORS OPTIONS
+                .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                // Super Admin & Master Admin endpoints (Admin Management)
+                .requestMatchers("/api/superadmin/**").hasAnyRole("SUPER_ADMIN", "MASTER_ADMIN")
+                // General Admin endpoints (accessible by multiple roles)
+                .requestMatchers("/api/admin/**").hasAnyRole("ADMIN", "SUPER_ADMIN", "MASTER_ADMIN", "MENTOR_ADMIN", "STUDENT_ADMIN", "BOOKING_ADMIN", "SEMINAR_ADMIN")
+                .requestMatchers("/api/admission-updates/**").hasAnyRole("ADMIN", "SUPER_ADMIN", "MASTER_ADMIN", "ADMISSION_ADMIN")
+                .requestMatchers("/api/toppers/**").hasAnyRole("ADMIN", "SUPER_ADMIN", "MASTER_ADMIN", "TOPPER_ADMIN")
+                .requestMatchers("/api/stories/**").hasAnyRole("ADMIN", "SUPER_ADMIN", "MASTER_ADMIN", "STORY_ADMIN")
+                .requestMatchers("/api/quotes/**").hasAnyRole("ADMIN", "SUPER_ADMIN", "MASTER_ADMIN", "QUOTE_ADMIN")
+                .requestMatchers("/api/seminars", "/api/seminars/**").hasAnyRole("ADMIN", "SUPER_ADMIN", "MASTER_ADMIN", "SEMINAR_ADMIN")
+                .requestMatchers("/api/seminar-registrations", "/api/seminar-registrations/**").hasAnyRole("ADMIN", "SUPER_ADMIN", "MASTER_ADMIN", "SEMINAR_ADMIN")
                 // All other endpoints require authentication
                 .anyRequest().authenticated()
             )

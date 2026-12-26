@@ -1,0 +1,2380 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mentor Admin Dashboard | UtsavPath</title>
+    <meta
+      name="description"
+      content="UtsavPath Admin Panel — review and manage mentor applications, approve profiles, and oversee platform activity."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Admin Dashboard - UtsavPath" />
+    <meta
+      property="og:description"
+      content="UtsavPath Admin Panel — review and manage mentor applications, approve profiles, and oversee platform activity."
+    />
+    <meta property="og:image" content="https://utsavpath.org/logo.webp" />
+    <meta property="og:url" content="https://utsavpath.org/mentor-admin.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Admin Dashboard - UtsavPath" />
+    <meta
+      name="twitter:description"
+      content="UtsavPath Admin Panel — review and manage mentor applications, approve profiles, and oversee platform activity."
+    />
+    <meta name="twitter:image" content="https://utsavpath.org/logo.webp" />
+    <link rel="icon" type="image/png" href="logo.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@300;400;500;600;700&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@300;400;500;600;700&display=swap"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <noscript
+      ><link
+        rel="preload"
+        as="style"
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@300;400;500;600;700&display=swap" /><link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@300;400;500;600;700&display=swap"
+        media="print"
+        onload="this.media = 'all'" /><noscript
+        ><link
+          rel="preload"
+          as="style"
+          href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@300;400;500;600;700&display=swap" /><link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@300;400;500;600;700&display=swap"
+          media="print"
+          onload="this.media = 'all'" /><noscript
+          ><link
+            rel="preload"
+            as="style"
+            href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@300;400;500;600;700&display=swap" /><link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@300;400;500;600;700&display=swap"
+            media="print"
+            onload="this.media = 'all'" /><noscript
+            ><link
+              rel="preload"
+              as="style"
+              href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@300;400;500;600;700&display=swap" /><link
+              rel="stylesheet"
+              href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@300;400;500;600;700&display=swap"
+              media="print"
+              onload="this.media = 'all'" /><noscript
+              ><link
+                rel="preload"
+                as="style"
+                href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@300;400;500;600;700&display=swap" /><link
+                rel="stylesheet"
+                href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@300;400;500;600;700&display=swap"
+                media="print"
+                onload="this.media = 'all'" /><noscript
+                ><link
+                  rel="preload"
+                  as="style"
+                  href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@300;400;500;600;700&display=swap" /><link
+                  rel="stylesheet"
+                  href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@300;400;500;600;700&display=swap"
+                  media="print"
+                  onload="this.media = 'all'" /><noscript
+                  ><link
+                    rel="preload"
+                    as="style"
+                    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@300;400;500;600;700&display=swap" /><link
+                    rel="stylesheet"
+                    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@300;400;500;600;700&display=swap"
+                    media="print"
+                    onload="this.media = 'all'" /><noscript
+                    ><link
+                      rel="preload"
+                      as="style"
+                      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@300;400;500;600;700&display=swap" /><link
+                      rel="stylesheet"
+                      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@300;400;500;600;700&display=swap"
+                      media="print"
+                      onload="this.media = 'all'" /><noscript
+                      ><link
+                        rel="preload"
+                        as="style"
+                        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@300;400;500;600;700&display=swap" /><link
+                        rel="stylesheet"
+                        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@300;400;500;600;700&display=swap"
+                        media="print"
+                        onload="this.media = 'all'" /><noscript
+                        ><link
+                          rel="preload"
+                          as="style"
+                          href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@300;400;500;600;700&display=swap" /><link
+                          rel="stylesheet"
+                          href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@300;400;500;600;700&display=swap"
+                          media="print"
+                          onload="this.media = 'all'" /><noscript
+                          ><link
+                            rel="preload"
+                            as="style"
+                            href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@300;400;500;600;700&display=swap" /><link
+                            rel="stylesheet"
+                            href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@300;400;500;600;700&display=swap"
+                            media="print"
+                            onload="this.media = 'all'" /><noscript
+                            ><link
+                              rel="preload"
+                              as="style"
+                              href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@300;400;500;600;700&display=swap" /><link
+                              rel="stylesheet"
+                              href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@300;400;500;600;700&display=swap"
+                              media="print"
+                              onload="this.media = 'all'" /><noscript
+                              ><link
+                                rel="preload"
+                                as="style"
+                                href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@300;400;500;600;700&display=swap" /><link
+                                rel="stylesheet"
+                                href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@300;400;500;600;700&display=swap"
+                                media="print"
+                                onload="this.media = 'all'" /><noscript
+                                ><link
+                                  rel="stylesheet"
+                                  href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@300;400;500;600;700&display=swap" /></noscript></noscript></noscript></noscript></noscript></noscript></noscript></noscript></noscript></noscript></noscript></noscript></noscript
+    ></noscript>
+    <style>
+      :root {
+        --bg: #0d1220;
+        --surface: rgba(15, 23, 42, 0.96);
+        --border: rgba(148, 163, 184, 0.16);
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --accent: #fbbf24;
+        --saffron: #f59e0b;
+        --indigo: #6366f1;
+        --success: #22c55e;
+        --danger: #ef4444;
+        --shadow: 0 26px 60px rgba(15, 23, 42, 0.35);
+        --radius: 24px;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: Inter, sans-serif;
+        background:
+          radial-gradient(
+            circle at top left,
+            rgba(251, 191, 36, 0.14),
+            transparent 22%
+          ),
+          radial-gradient(
+            circle at bottom right,
+            rgba(99, 102, 241, 0.12),
+            transparent 18%
+          ),
+          var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+      }
+      .page {
+        width: min(1200px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 28px 0 60px;
+      }
+      .hero {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 18px;
+        margin-bottom: 28px;
+      }
+      .hero h1 {
+        font-family: Fraunces, serif;
+        font-size: clamp(1.8rem, 2.6vw, 2.8rem);
+        line-height: 1.05;
+      }
+      .hero p {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+        line-height: 1.7;
+        max-width: 640px;
+      }
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .button {
+        border: none;
+        border-radius: 999px;
+        padding: 12px 22px;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: Inter, sans-serif;
+        font-size: 14px;
+        transition:
+          transform 0.18s ease,
+          box-shadow 0.18s ease;
+      }
+      .button:hover {
+        transform: translateY(-1px);
+      }
+      .button.primary {
+        background: linear-gradient(135deg, #f59e0b, #f97316);
+        color: #101828;
+      }
+      .button.secondary {
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--text);
+      }
+      .button.link {
+        background: 0 0;
+        color: #93c5fd;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+      }
+      .tab-bar {
+        display: flex;
+        gap: 4px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 16px;
+        padding: 6px;
+        margin-bottom: 28px;
+        width: fit-content;
+      }
+      .tab-btn {
+        padding: 10px 22px;
+        border-radius: 12px;
+        border: none;
+        cursor: pointer;
+        font-family: Inter, sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--muted);
+        background: 0 0;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .tab-btn .tab-count {
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--muted);
+        padding: 2px 8px;
+        border-radius: 20px;
+        font-size: 12px;
+      }
+      .tab-btn.active {
+        background: rgba(255, 255, 255, 0.12);
+        color: var(--text);
+      }
+      .tab-btn.active .tab-count {
+        background: var(--accent);
+        color: #101828;
+      }
+      .panel {
+        border: 1px solid rgba(148, 163, 184, 0.1);
+        background: var(--surface);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 28px;
+      }
+      .panel-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 22px;
+      }
+      .panel-header h2 {
+        font-size: 1.1rem;
+        font-family: Fraunces, serif;
+      }
+      .panel-meta {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .toolbar {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 22px;
+        flex-wrap: wrap;
+      }
+      .toolbar input,
+      .toolbar select {
+        flex: 1;
+        min-width: 160px;
+        appearance: none;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text);
+        padding: 12px 16px;
+        outline: 0;
+        font-family: Inter, sans-serif;
+        font-size: 14px;
+      }
+      .toolbar input::placeholder {
+        color: var(--muted);
+      }
+      .toolbar input:focus,
+      .toolbar select:focus {
+        border-color: var(--accent);
+      }
+      select option {
+        background-color: #1f2937 !important;
+        color: #fff !important;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 18px;
+      }
+      .card {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.04),
+          rgba(255, 255, 255, 0.01)
+        );
+        border: 1px solid rgba(148, 163, 184, 0.12);
+        border-radius: 22px;
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .card-head {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      .avatar {
+        width: 64px;
+        height: 64px;
+        min-width: 64px;
+        border-radius: 18px;
+        display: grid;
+        place-items: center;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #101828;
+        background: linear-gradient(135deg, #f59e0b, #f97316);
+      }
+      .card-title h3 {
+        font-size: 1.05rem;
+        margin-bottom: 4px;
+      }
+      .card-title .role {
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+      .tag-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+      .tag strong {
+        color: var(--text);
+        margin-right: 6px;
+      }
+      .bio {
+        color: #d1d5db;
+        line-height: 1.8;
+        font-size: 0.92rem;
+      }
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .info-pill {
+        padding: 10px 14px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.04);
+        color: #cbd5e1;
+        font-size: 0.88rem;
+      }
+      .info-pill a {
+        color: #93c5fd;
+        text-decoration: none;
+      }
+      .card-footer {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .status-pill {
+        padding: 8px 14px;
+        border-radius: 999px;
+        font-size: 0.82rem;
+      }
+      .status-pending {
+        color: #fbbf24;
+        background: rgba(251, 191, 36, 0.14);
+      }
+      .card-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .card-actions button {
+        min-width: 110px;
+        border: none;
+        border-radius: 12px;
+        padding: 10px 14px;
+        cursor: pointer;
+        font-weight: 600;
+        font-family: Inter, sans-serif;
+        font-size: 13px;
+        transition: transform 0.16s ease;
+      }
+      .card-actions button:hover {
+        transform: translateY(-1px);
+      }
+      .approve {
+        background: linear-gradient(135deg, #22c55e, #34d399);
+        color: #08201a;
+      }
+      .reject {
+        background: linear-gradient(135deg, #ef4444, #fb7185);
+        color: #fff;
+      }
+      .empty-state {
+        text-align: center;
+        padding: 50px 22px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px dashed rgba(148, 163, 184, 0.18);
+        color: var(--muted);
+      }
+      .empty-state h3 {
+        margin: 0 0 10px;
+        font-size: 1.2rem;
+        color: var(--text);
+      }
+      .booking-card {
+        background: linear-gradient(
+          160deg,
+          rgba(255, 255, 255, 0.04),
+          rgba(255, 255, 255, 0.02)
+        );
+        border: 1px solid rgba(148, 163, 184, 0.14);
+        border-radius: 20px;
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .bk-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .bk-student {
+        font-size: 1rem;
+        font-weight: 700;
+      }
+      .bk-mentor {
+        font-size: 0.85rem;
+        color: var(--muted);
+        margin-top: 3px;
+      }
+      .bk-status {
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .bk-pending {
+        background: rgba(251, 191, 36, 0.15);
+        color: #fbbf24;
+      }
+      .bk-accepted {
+        background: rgba(34, 197, 94, 0.15);
+        color: #4ade80;
+      }
+      .bk-rejected {
+        background: rgba(239, 68, 68, 0.15);
+        color: #f87171;
+      }
+      .bk-details {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 10px;
+      }
+      .bk-pill {
+        background: rgba(255, 255, 255, 0.04);
+        border-radius: 12px;
+        padding: 10px 14px;
+        font-size: 13px;
+      }
+      .bk-pill .lbl {
+        color: var(--muted);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 3px;
+      }
+      .bk-message {
+        background: rgba(255, 255, 255, 0.03);
+        border-left: 3px solid var(--accent);
+        padding: 10px 14px;
+        border-radius: 0 8px 8px 0;
+        font-size: 13px;
+        color: #d1d5db;
+        line-height: 1.6;
+      }
+      .meet-section {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .meet-input-row {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .meet-input {
+        flex: 1;
+        padding: 12px 16px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--text);
+        font-family: Inter, sans-serif;
+        font-size: 14px;
+        outline: 0;
+      }
+      .meet-input:focus {
+        border-color: var(--accent);
+      }
+      .send-btn {
+        padding: 12px 18px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        font-weight: 700;
+        font-family: Inter, sans-serif;
+        font-size: 13px;
+        white-space: nowrap;
+      }
+      .accept-send {
+        background: linear-gradient(135deg, #22c55e, #34d399);
+        color: #08201a;
+      }
+      .reject-bk {
+        background: rgba(239, 68, 68, 0.2);
+        color: #f87171;
+        border: 1px solid rgba(239, 68, 68, 0.3);
+      }
+      .notify-row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .em-link,
+      .wa-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 16px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: transform 0.15s ease;
+      }
+      .em-link:hover,
+      .wa-link:hover {
+        transform: translateY(-2px);
+      }
+      .wa-link {
+        background: #25d366;
+        color: #fff;
+      }
+      .em-link {
+        background: rgba(99, 102, 241, 0.2);
+        color: #a5b4fc;
+        border: 1px solid rgba(99, 102, 241, 0.3);
+      }
+      .accepted-badge {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: #4ade80;
+      }
+      .accepted-badge .meet-link-val {
+        color: #93c5fd;
+        font-size: 12px;
+        text-decoration: underline;
+      }
+      .avail-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+      .avail-form {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 24px;
+      }
+      .avail-form h3 {
+        font-family: Fraunces, serif;
+        font-size: 1.1rem;
+        margin-bottom: 18px;
+      }
+      .avail-form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      .avail-form-grid .full {
+        grid-column: 1/-1;
+      }
+      .field label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 6px;
+      }
+      .field input,
+      .field select {
+        width: 100%;
+        padding: 11px 14px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--text);
+        font-family: Inter, sans-serif;
+        font-size: 14px;
+        outline: 0;
+      }
+      .field input:focus,
+      .field select:focus {
+        border-color: var(--accent);
+      }
+      .add-slot-btn {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #f59e0b, #f97316);
+        color: #101828;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: Inter, sans-serif;
+        font-size: 14px;
+        transition: transform 0.18s ease;
+      }
+      .add-slot-btn:hover {
+        transform: translateY(-1px);
+      }
+      .mentor-selector {
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .mentor-selector label {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .mentor-selector select {
+        padding: 10px 14px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--text);
+        font-family: Inter, sans-serif;
+        font-size: 14px;
+        outline: 0;
+      }
+      .slots-list {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 24px;
+      }
+      .slots-list h3 {
+        font-family: Fraunces, serif;
+        font-size: 1.1rem;
+        margin-bottom: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .slot-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+        font-size: 14px;
+      }
+      .slot-item:last-child {
+        border-bottom: none;
+      }
+      .slot-day {
+        font-weight: 700;
+        color: var(--accent);
+        min-width: 100px;
+      }
+      .slot-time {
+        color: var(--muted);
+      }
+      .slot-dur {
+        color: #a5b4fc;
+        font-size: 12px;
+      }
+      .del-slot {
+        background: rgba(239, 68, 68, 0.15);
+        color: #f87171;
+        border: 1px solid rgba(239, 68, 68, 0.2);
+        border-radius: 8px;
+        padding: 5px 12px;
+        cursor: pointer;
+        font-size: 12px;
+        font-family: Inter, sans-serif;
+      }
+      .toast {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        min-width: 260px;
+        padding: 14px 20px;
+        border-radius: 16px;
+        background: rgba(15, 23, 42, 0.97);
+        color: #fff;
+        box-shadow: 0 24px 48px rgba(15, 23, 42, 0.45);
+        opacity: 0;
+        transform: translateY(12px);
+        transition:
+          opacity 0.25s ease,
+          transform 0.25s ease;
+        z-index: 999;
+        border: 1px solid var(--border);
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .drawer-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.72);
+        z-index: 500;
+        align-items: flex-start;
+        justify-content: flex-end;
+      }
+      .drawer-overlay.open {
+        display: flex;
+      }
+      .drawer {
+        width: min(680px, 100vw);
+        height: 100vh;
+        background: #0f172a;
+        border-left: 1px solid rgba(148, 163, 184, 0.15);
+        display: flex;
+        flex-direction: column;
+        animation: slideIn 0.25s ease;
+        overflow: hidden;
+      }
+      @keyframes slideIn {
+        from {
+          transform: translateX(100%);
+        }
+        to {
+          transform: translateX(0);
+        }
+      }
+      .drawer-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 24px;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+        flex-shrink: 0;
+        background: rgba(15, 23, 42, 0.97);
+      }
+      .drawer-topbar h2 {
+        font-family: Fraunces, serif;
+        font-size: 1.1rem;
+        color: #f8fafc;
+      }
+      .drawer-close {
+        background: rgba(255, 255, 255, 0.07);
+        border: none;
+        color: #94a3b8;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 18px;
+        display: grid;
+        place-items: center;
+        transition: background 0.15s;
+      }
+      .drawer-close:hover {
+        background: rgba(255, 255, 255, 0.15);
+        color: #fff;
+      }
+      .drawer-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 0 24px 40px;
+      }
+      .drawer-section {
+        margin-top: 28px;
+      }
+      .drawer-section-title {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #64748b;
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .drawer-section-title::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: rgba(148, 163, 184, 0.1);
+      }
+      .drawer-hero {
+        display: flex;
+        gap: 20px;
+        align-items: flex-start;
+        padding: 24px 0 0;
+      }
+      .drawer-avatar {
+        width: 80px;
+        height: 80px;
+        min-width: 80px;
+        border-radius: 20px;
+        object-fit: cover;
+      }
+      .drawer-avatar-placeholder {
+        width: 80px;
+        height: 80px;
+        min-width: 80px;
+        border-radius: 20px;
+        display: grid;
+        place-items: center;
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: #101828;
+        background: linear-gradient(135deg, #f59e0b, #f97316);
+      }
+      .drawer-name {
+        font-family: Fraunces, serif;
+        font-size: 1.4rem;
+        color: #f8fafc;
+        margin-bottom: 5px;
+      }
+      .drawer-sub {
+        color: #94a3b8;
+        font-size: 0.92rem;
+        margin-bottom: 10px;
+      }
+      .drawer-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .badge-verified {
+        background: rgba(34, 197, 94, 0.15);
+        color: #4ade80;
+      }
+      .badge-unverified {
+        background: rgba(239, 68, 68, 0.15);
+        color: #f87171;
+      }
+      .badge-pending {
+        background: rgba(251, 191, 36, 0.15);
+        color: #fbbf24;
+      }
+      .detail-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .detail-pill {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(148, 163, 184, 0.1);
+        border-radius: 14px;
+        padding: 14px 16px;
+      }
+      .detail-pill .lbl {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        color: #64748b;
+        margin-bottom: 5px;
+      }
+      .detail-pill .val {
+        font-size: 14px;
+        color: #e2e8f0;
+        word-break: break-all;
+      }
+      .bio-box {
+        background: rgba(255, 255, 255, 0.03);
+        border-left: 3px solid #f59e0b;
+        border-radius: 0 12px 12px 0;
+        padding: 16px 18px;
+        font-size: 14px;
+        color: #d1d5db;
+        line-height: 1.85;
+        white-space: pre-wrap;
+      }
+      .video-preview-box {
+        background: #000;
+        border-radius: 14px;
+        overflow: hidden;
+        aspect-ratio: 16/9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .video-preview-box iframe,
+      .video-preview-box video {
+        width: 100%;
+        height: 100%;
+        border: none;
+        display: block;
+      }
+      .video-link-fallback {
+        color: #93c5fd;
+        font-size: 14px;
+        text-align: center;
+        text-decoration: none;
+      }
+      .video-link-fallback:hover {
+        text-decoration: underline;
+      }
+      .photo-preview {
+        max-width: 100%;
+        border-radius: 14px;
+        border: 1px solid rgba(148, 163, 184, 0.12);
+        max-height: 280px;
+        object-fit: cover;
+        display: block;
+      }
+      .drawer-actions {
+        position: sticky;
+        bottom: 0;
+        background: #0f172a;
+        border-top: 1px solid rgba(148, 163, 184, 0.12);
+        padding: 18px 24px;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .drawer-note-input {
+        width: 100%;
+        padding: 12px 16px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(148, 163, 184, 0.15);
+        border-radius: 12px;
+        color: #f8fafc;
+        font-family: Inter, sans-serif;
+        font-size: 14px;
+        outline: 0;
+        resize: none;
+        min-height: 80px;
+        margin-bottom: 12px;
+      }
+      .drawer-note-input:focus {
+        border-color: #f59e0b;
+      }
+      .drawer-note-input::placeholder {
+        color: #64748b;
+      }
+      .btn-approve {
+        flex: 1;
+        min-width: 120px;
+        padding: 14px 20px;
+        background: linear-gradient(135deg, #22c55e, #34d399);
+        color: #08201a;
+        border: none;
+        border-radius: 14px;
+        font-weight: 700;
+        font-family: Inter, sans-serif;
+        font-size: 15px;
+        cursor: pointer;
+        transition: transform 0.15s;
+      }
+      .btn-approve:hover {
+        transform: translateY(-2px);
+      }
+      .btn-reject-modal {
+        flex: 1;
+        min-width: 120px;
+        padding: 14px 20px;
+        background: rgba(239, 68, 68, 0.18);
+        color: #f87171;
+        border: 1px solid rgba(239, 68, 68, 0.3);
+        border-radius: 14px;
+        font-weight: 700;
+        font-family: Inter, sans-serif;
+        font-size: 15px;
+        cursor: pointer;
+        transition: transform 0.15s;
+      }
+      .btn-reject-modal:hover {
+        transform: translateY(-2px);
+      }
+      .btn-view-profile {
+        display: block;
+        width: 100%;
+        margin-top: 10px;
+        padding: 10px 14px;
+        background: rgba(99, 102, 241, 0.12);
+        color: #a5b4fc;
+        border: 1px solid rgba(99, 102, 241, 0.2);
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 600;
+        font-family: Inter, sans-serif;
+        cursor: pointer;
+        text-align: center;
+        transition: background 0.15s;
+      }
+      .btn-view-profile:hover {
+        background: rgba(99, 102, 241, 0.22);
+      }
+      @media (max-width: 768px) {
+        .page {
+          padding: 16px 0 40px;
+        }
+        .hero h1 {
+          font-size: 2rem;
+        }
+        .toolbar {
+          flex-direction: column;
+        }
+        .toolbar input, .toolbar select {
+          width: 100%;
+        }
+        .grid {
+          grid-template-columns: 1fr !important;
+        }
+        .avail-grid {
+          grid-template-columns: 1fr !important;
+        }
+        .avail-form-grid {
+          grid-template-columns: 1fr !important;
+        }
+        .bk-details {
+          grid-template-columns: 1fr !important;
+        }
+        .booking-card div[style*="display: grid"] {
+          grid-template-columns: 1fr !important;
+        }
+        .bk-pill {
+          word-break: break-word;
+          overflow-wrap: break-word;
+        }
+        .bk-pill a {
+          word-break: break-all;
+        }
+        .card-footer {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .card-actions {
+          justify-content: stretch;
+          width: 100%;
+        }
+        .card-actions button {
+          flex: 1;
+        }
+        .meet-input-row {
+          flex-direction: column !important;
+          align-items: stretch !important;
+        }
+        .meet-input-row input {
+          width: 100% !important;
+          flex: none !important;
+        }
+        .meet-action-btns {
+          flex-direction: column !important;
+        }
+        .send-btn {
+          white-space: normal !important;
+        }
+        .slot-item {
+          flex-direction: column !important;
+          align-items: flex-start !important;
+          gap: 12px !important;
+        }
+        .slot-item > div[style*="flex:1"] {
+          width: 100% !important;
+        }
+        .slot-item button {
+          width: 100% !important;
+        }
+        .drawer-hero {
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+        }
+        .drawer-actions {
+          flex-direction: column;
+          padding: 12px 16px;
+        }
+        .btn-approve, .btn-reject-modal {
+          width: 100%;
+        }
+        .tab-bar {
+          flex-wrap: wrap;
+        }
+        .tab-btn {
+          flex: 1;
+          justify-content: center;
+        }
+        .info-grid {
+          grid-template-columns: 1fr !important;
+        }
+        .detail-grid {
+          grid-template-columns: 1fr !important;
+        }
+        .photo-preview {
+          max-height: 200px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <div>
+          <h1>Admin Dashboard</h1>
+          <p>
+            Set mentor availability slots, review student bookings, and send
+            Google Meet links to confirmed students.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <a class="button link" href="website.html">← Back to website</a>
+          <button class="button secondary" onclick="refreshAll()">
+            ↻ Refresh
+          </button>
+          <button class="button secondary" onclick="logoutAdmin()" style="color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.2);">
+            Log Out
+          </button>
+        </div>
+      </section>
+      <div class="tab-bar">
+        <button
+          class="tab-btn active"
+          id="tab-bookings"
+          onclick="showTab('bookings')"
+        >
+          📋 Student Bookings <span class="tab-count" id="bookingCount">0</span>
+        </button>
+        <button class="tab-btn" id="tab-mentors" onclick="showTab('mentors')">
+          👥 Mentor Applications
+          <span class="tab-count" id="mentorCount">0</span>
+        </button>
+        <button class="tab-btn" id="tab-students" onclick="showTab('students')">
+          👥 Manage Students <span class="tab-count" id="studentCount">0</span>
+        </button>
+        <button class="tab-btn" id="tab-admin-management" onclick="showTab('admin-management')" style="display: none">
+          🛡️ Admin Management
+        </button>
+
+        <button class="tab-btn" id="tab-stories" onclick="showTab('stories')">
+          🌟 Success Stories <span class="tab-count" id="storyCount">0</span>
+        </button>
+        <button
+          class="tab-btn"
+          id="tab-admission-updates"
+          onclick="showTab('admission-updates')"
+        >
+          🎓 Admission Updates
+          <span class="tab-count" id="admUpdateCount">0</span>
+        </button>
+        <button class="tab-btn" id="tab-toppers" onclick="showTab('toppers')">
+          🏆 Manage Toppers
+        </button>
+
+        <button class="tab-btn" id="tab-seminars" onclick="showTab('seminars')">
+          📢 Seminars
+        </button>
+        <button class="tab-btn" id="tab-quotes" onclick="showTab('quotes')">
+          💬 Daily Quotes
+        </button>
+      </div>
+      <div id="tab-bookings-content">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Student Booking Requests</h2>
+              <div class="panel-meta">
+                Review session requests, accept/reject, and send Google Meet
+                links to confirmed students.
+              </div>
+            </div>
+            <button class="button secondary" onclick="renderBookings()">
+              ↻ Refresh
+            </button>
+          </div>
+          <div class="toolbar">
+            <input
+              id="bkSearch"
+              type="search"
+              placeholder="Search by student name, mentor or date…"
+              oninput="renderBookings()"
+            />
+            <select id="bkFilter" onchange="renderBookings()">
+              <option value="">All statuses</option>
+              <option value="pending">Pending</option>
+              <option value="accepted">Accepted</option>
+              <option value="completed">Completed</option>
+              <option value="rejected">Rejected</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div class="grid" id="bookingsGrid"></div>
+          <div id="bookingsEmpty" class="empty-state" style="display: none">
+            <h3>No booking requests yet</h3>
+            <p>
+              When students book sessions via mentor profiles, their requests
+              will appear here.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div id="tab-admin-management-content" style="display: none">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Admin & Role Management</h2>
+              <div class="panel-meta">
+                Super Admins only. Create and manage admin accounts across departments.
+              </div>
+            </div>
+            <button class="button secondary" onclick="loadAdmins()">
+              ↻ Refresh
+            </button>
+          </div>
+          <div class="toolbar">
+            <button class="button" style="background: var(--saffron); border: none; color: white;" onclick="openCreateAdminModal()">+ Create New Admin</button>
+          </div>
+          <div class="grid" id="adminsGrid"></div>
+        </div>
+      </div>
+      <div id="tab-mentors-content" style="display: none">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Pending Mentor Applications</h2>
+              <div class="panel-meta" style="margin-top:4px;">
+                Review and approve mentor applications before they go live.
+              </div>
+            </div>
+          </div>
+          <div class="toolbar">
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Search by name, expertise or location"
+              oninput="renderMentors()"
+            />
+          </div>
+          <div id="mentorGrid" class="grid">
+            <div
+              class="temp-loader"
+              style="
+                grid-column: 1/-1;
+                text-align: center;
+                padding: 40px;
+                color: var(--indigo, #1f2c5c);
+                width: 100%;
+              "
+            >
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                style="animation: spin 1s linear infinite; margin-bottom: 16px"
+              >
+                <line x1="12" y1="2" x2="12" y2="6"></line>
+                <line x1="12" y1="18" x2="12" y2="22"></line>
+                <line x1="4.93" y1="4.93" x2="7.76" y2="7.76"></line>
+                <line x1="16.24" y1="16.24" x2="19.07" y2="19.07"></line>
+                <line x1="2" y1="12" x2="6" y2="12"></line>
+                <line x1="18" y1="12" x2="22" y2="12"></line>
+                <line x1="4.93" y1="19.07" x2="7.76" y2="16.24"></line>
+                <line x1="16.24" y1="7.76" x2="19.07" y2="4.93"></line>
+              </svg>
+              <div style="font-weight: 600; font-size: 15px">Loading...</div>
+              <style>
+                @keyframes spin {
+                  100% {
+                    transform: rotate(360deg);
+                  }
+                }
+              </style>
+            </div>
+          </div>
+          <div id="emptyState" class="empty-state" style="display: none">
+            <h3>No pending mentor applications</h3>
+            <p>There are no mentors waiting for review right now.</p>
+          </div>
+        </div>
+        <div class="panel" style="margin-top: 32px">
+          <div class="panel-header">
+            <div>
+              <h2>Active & Approved Mentors</h2>
+              <div class="panel-meta" style="margin-top:4px;">
+                List of all active mentors.
+              </div>
+            </div>
+          </div>
+          <div class="toolbar">
+            <input
+              id="activeSearchInput"
+              type="search"
+              placeholder="Search active mentors by name, role or expertise..."
+              oninput="renderActiveMentors()"
+            />
+          </div>
+          <div id="activeMentorGrid" class="grid">
+            <div
+              class="temp-loader"
+              style="
+                grid-column: 1/-1;
+                text-align: center;
+                padding: 40px;
+                color: var(--indigo, #1f2c5c);
+                width: 100%;
+              "
+            >
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                style="animation: spin 1s linear infinite; margin-bottom: 16px"
+              >
+                <line x1="12" y1="2" x2="12" y2="6"></line>
+                <line x1="12" y1="18" x2="12" y2="22"></line>
+                <line x1="4.93" y1="4.93" x2="7.76" y2="7.76"></line>
+                <line x1="16.24" y1="16.24" x2="19.07" y2="19.07"></line>
+                <line x1="2" y1="12" x2="6" y2="12"></line>
+                <line x1="18" y1="12" x2="22" y2="12"></line>
+                <line x1="4.93" y1="19.07" x2="7.76" y2="16.24"></line>
+                <line x1="16.24" y1="7.76" x2="19.07" y2="4.93"></line>
+              </svg>
+              <div style="font-weight: 600; font-size: 15px">Loading...</div>
+              <style>
+                @keyframes spin {
+                  100% {
+                    transform: rotate(360deg);
+                  }
+                }
+              </style>
+            </div>
+          </div>
+          <div id="activeEmptyState" class="empty-state" style="display: none">
+            <h3>No active mentors found</h3>
+            <p>
+              There are no approved mentors on the platform matching your
+              search.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div id="tab-students-content" style="display: none">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Manage Students</h2>
+              <div class="panel-meta" style="margin-top:4px;">
+                List of all registered students on the platform.
+              </div>
+            </div>
+          </div>
+          <div class="toolbar">
+            <input
+              id="studentSearchInput"
+              type="search"
+              placeholder="Search students by name, email, phone or college..."
+              oninput="renderStudentsAdmin()"
+            />
+          </div>
+          <div id="studentGrid" class="grid"></div>
+          <div id="studentEmptyState" class="empty-state" style="display: none">
+            <h3>No students found</h3>
+            <p>No registered students match your search query.</p>
+          </div>
+        </div>
+      </div>
+      <div id="tab-stories-content" style="display: none">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Review Success Stories</h2>
+              <div class="panel-meta">
+                Approve stories submitted by students to display them on the
+                homepage.
+              </div>
+            </div>
+            <button class="button secondary" onclick="renderStories()">
+              ↻ Refresh
+            </button>
+          </div>
+          <div class="grid" id="storiesGrid"></div>
+          <div id="storiesEmpty" class="empty-state" style="display: none">
+            <h3>No pending stories</h3>
+            <p>There are no success stories awaiting approval.</p>
+          </div>
+        </div>
+      </div>
+      <div id="tab-admission-updates-content" style="display: none">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>🎓 Admission Updates</h2>
+              <div class="panel-meta">
+                Create and manage public admission info entries shown on
+                <a
+                  href="admission-info.html"
+                  target="_blank"
+                  style="color: #93c5fd"
+                  >admission-info.html</a
+                >.
+              </div>
+            </div>
+            <button class="button secondary" onclick="loadAdmUpdates()">
+              ↻ Refresh
+            </button>
+          </div>
+          <div class="avail-grid">
+            <div
+              class="avail-form"
+              style="display: flex; flex-direction: column; gap: 14px"
+            >
+              <h3 id="admFormTitle">➕ New Admission Update</h3>
+              <input type="hidden" id="admUpdateEditId" />
+              <div class="field">
+                <label>Institution Name & Programme</label>
+                <input
+                  id="admUpdateTitle"
+                  placeholder="e.g. Lucknow University - UG Admissions 2026–27"
+                />
+              </div>
+              <div class="avail-form-grid">
+                <div class="field">
+                  <label>Category</label>
+                  <select id="admUpdateCategory">
+                    <option>University Admission</option>
+                    <option>Scholarship</option>
+                    <option>Government Exam</option>
+                    <option>Entrance Test</option>
+                    <option>Fellowship</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Status Override</label>
+                  <select id="admUpdateStatus">
+                    <option value="auto">auto (date-computed)</option>
+                    <option value="Open">Open</option>
+                    <option value="Closing Soon">Closing Soon</option>
+                    <option value="Upcoming">Upcoming</option>
+                    <option value="Closed">Closed</option>
+                  </select>
+                </div>
+              </div>
+              <div class="avail-form-grid">
+                <div class="field">
+                  <label>State (Location)</label>
+                  <select id="admUpdateState">
+                    <option value="">All India / Any</option>
+                    <option value="Andhra Pradesh">Andhra Pradesh</option>
+                    <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                    <option value="Assam">Assam</option>
+                    <option value="Bihar">Bihar</option>
+                    <option value="Chhattisgarh">Chhattisgarh</option>
+                    <option value="Delhi">Delhi</option>
+                    <option value="Goa">Goa</option>
+                    <option value="Gujarat">Gujarat</option>
+                    <option value="Haryana">Haryana</option>
+                    <option value="Himachal Pradesh">Himachal Pradesh</option>
+                    <option value="Jharkhand">Jharkhand</option>
+                    <option value="Karnataka">Karnataka</option>
+                    <option value="Kerala">Kerala</option>
+                    <option value="Madhya Pradesh">Madhya Pradesh</option>
+                    <option value="Maharashtra">Maharashtra</option>
+                    <option value="Manipur">Manipur</option>
+                    <option value="Meghalaya">Meghalaya</option>
+                    <option value="Mizoram">Mizoram</option>
+                    <option value="Nagaland">Nagaland</option>
+                    <option value="Odisha">Odisha</option>
+                    <option value="Punjab">Punjab</option>
+                    <option value="Rajasthan">Rajasthan</option>
+                    <option value="Sikkim">Sikkim</option>
+                    <option value="Tamil Nadu">Tamil Nadu</option>
+                    <option value="Telangana">Telangana</option>
+                    <option value="Tripura">Tripura</option>
+                    <option value="Uttar Pradesh">Uttar Pradesh</option>
+                    <option value="Uttarakhand">Uttarakhand</option>
+                    <option value="West Bengal">West Bengal</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Class Level</label>
+                  <select id="admUpdateClassLevel">
+                    <option value="">Any Level</option>
+                    <option value="Class 10">Class 10</option>
+                    <option value="Class 12">Class 12</option>
+                    <option value="Undergraduate (UG)">
+                      Undergraduate (UG)
+                    </option>
+                    <option value="Postgraduate (PG)">Postgraduate (PG)</option>
+                    <option value="Diploma / Certificate">
+                      Diploma / Certificate
+                    </option>
+                    <option value="PhD">PhD</option>
+                  </select>
+                </div>
+              </div>
+              <div class="avail-form-grid">
+                <div class="field">
+                  <label>Reg. Start Date</label>
+                  <input type="date" id="admUpdateStartDate" />
+                </div>
+                <div class="field">
+                  <label>Reg. End Date</label>
+                  <input type="date" id="admUpdateEndDate" />
+                </div>
+              </div>
+              <div class="field">
+                <label>Official Website / Apply Link</label>
+                <input
+                  type="url"
+                  id="admUpdateLink"
+                  placeholder="https://example.com/admissions"
+                />
+              </div>
+              <div class="field">
+                <label>Eligibility Summary</label>
+                <textarea
+                  id="admUpdateEligibility"
+                  style="
+                    width: 100%;
+                    padding: 11px 14px;
+                    border: 1px solid var(--border);
+                    border-radius: 12px;
+                    background: rgba(255, 255, 255, 0.05);
+                    color: var(--text);
+                    font-family: Inter, sans-serif;
+                    font-size: 14px;
+                    outline: 0;
+                    resize: vertical;
+                    min-height: 90px;
+                  "
+                  placeholder="Short eligibility criteria shown on listing card…"
+                ></textarea>
+              </div>
+              <div class="field">
+                <label
+                  >Step-by-Step Reading Guide / Document Upload
+                  <span style="color: var(--muted); font-weight: 400"
+                    >(one step per line OR upload file)</span
+                  ></label
+                >
+                <textarea
+                  id="admUpdateGuide"
+                  style="
+                    width: 100%;
+                    padding: 11px 14px;
+                    border: 1px solid var(--border);
+                    border-radius: 12px;
+                    background: rgba(255, 255, 255, 0.05);
+                    color: var(--text);
+                    font-family: Inter, sans-serif;
+                    font-size: 14px;
+                    outline: 0;
+                    resize: vertical;
+                    min-height: 140px;
+                  "
+                  placeholder="Visit the official website.&#10;Register with your mobile number.&#10;Upload required documents.&#10;Pay the application fee.&#10;Download acknowledgement slip."
+                ></textarea>
+                <input
+                  type="file"
+                  id="admUpdateGuideFile"
+                  accept=".pdf,.doc,.docx,.txt"
+                  style="margin-top: 8px"
+                />
+              </div>
+              <div class="field">
+                <label
+                  >Video Guide URL
+                  <span style="color: var(--muted); font-weight: 400"
+                    >(YouTube or direct MP4)</span
+                  ></label
+                >
+                <input
+                  type="url"
+                  id="admUpdateVideo"
+                  placeholder="https://youtube.com/watch?v=..."
+                />
+              </div>
+              <div class="field">
+                <label>Last Updated By</label>
+                <input id="admUpdateEditor" placeholder="Admin name or label" />
+              </div>
+              <div style="display: flex; gap: 10px">
+                <button
+                  class="add-slot-btn"
+                  onclick="saveAdmUpdate()"
+                  style="flex: 1"
+                >
+                  💾 Save
+                </button>
+                <button
+                  onclick="resetAdmForm()"
+                  style="
+                    flex: 0 0 auto;
+                    padding: 12px 18px;
+                    border: 1px solid var(--border);
+                    border-radius: 12px;
+                    background: 0 0;
+                    color: var(--muted);
+                    cursor: pointer;
+                    font-family: Inter, sans-serif;
+                    font-size: 14px;
+                  "
+                >
+                  ✕ Reset
+                </button>
+              </div>
+            </div>
+            <div class="slots-list">
+              <h3
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                "
+              >
+                Published Updates
+                <a
+                  href="admission-info.html"
+                  target="_blank"
+                  style="font-size: 12px; color: #93c5fd; font-weight: 600"
+                  >View public page ↗</a
+                >
+              </h3>
+              <div id="admUpdateList">
+                <div
+                  class="temp-loader"
+                  style="
+                    grid-column: 1/-1;
+                    text-align: center;
+                    padding: 40px;
+                    color: var(--indigo, #1f2c5c);
+                    width: 100%;
+                  "
+                >
+                  <svg
+                    width="32"
+                    height="32"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    style="
+                      animation: spin 1s linear infinite;
+                      margin-bottom: 16px;
+                    "
+                  >
+                    <line x1="12" y1="2" x2="12" y2="6"></line>
+                    <line x1="12" y1="18" x2="12" y2="22"></line>
+                    <line x1="4.93" y1="4.93" x2="7.76" y2="7.76"></line>
+                    <line x1="16.24" y1="16.24" x2="19.07" y2="19.07"></line>
+                    <line x1="2" y1="12" x2="6" y2="12"></line>
+                    <line x1="18" y1="12" x2="22" y2="12"></line>
+                    <line x1="4.93" y1="19.07" x2="7.76" y2="16.24"></line>
+                    <line x1="16.24" y1="7.76" x2="19.07" y2="4.93"></line>
+                  </svg>
+                  <div style="font-weight: 600; font-size: 15px">
+                    Loading...
+                  </div>
+                  <style>
+                    @keyframes spin {
+                      100% {
+                        transform: rotate(360deg);
+                      }
+                    }
+                  </style>
+                </div>
+                <p style="color: var(--muted); font-size: 14px">Loading…</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="tab-toppers-content" style="display: none">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Manage Toppers</h2>
+              <div class="panel-meta">
+                Add students who received the UtsavPath Recognition Award to
+                feature them.
+              </div>
+            </div>
+          </div>
+          <div class="avail-grid">
+            <div class="avail-form">
+              <h3>➕ Add New Topper</h3>
+              <form id="topperForm" onsubmit="submitTopper(event)">
+                <div class="avail-form-grid">
+                  <div class="field">
+                    <label>Student Name</label>
+                    <input id="topperName" required />
+                  </div>
+                  <div class="field">
+                    <label>Award Category</label>
+                    <select id="topperCategory" required>
+                      <option value="Uttar Pradesh State Topper">
+                        State Topper
+                      </option>
+                      <option value="District Topper">District Topper</option>
+                      <option value="College/School Topper">
+                        College/School Topper
+                      </option>
+                      <option value="Subject Excellence">
+                        Subject Excellence
+                      </option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>State</label>
+                    <input id="topperState" placeholder="e.g. Uttar Pradesh" />
+                  </div>
+                  <div class="field">
+                    <label>District</label>
+                    <input id="topperDistrict" placeholder="e.g. Lucknow" />
+                  </div>
+                  <div class="field">
+                    <label>College / School Name</label>
+                    <input id="topperCollege" placeholder="e.g. XYZ College" />
+                  </div>
+                  <div class="field">
+                    <label>Institution Name (College/University)</label>
+                    <input
+                      id="topperLocation"
+                      placeholder="e.g. XYZ College"
+                      required
+                    />
+                  </div>
+                  <div class="field">
+                    <label>Score / Rank / CGPA</label>
+                    <input
+                      id="topperPercentage"
+                      placeholder="e.g. 98.5%"
+                      required
+                    />
+                  </div>
+                  <div class="field">
+                    <label>Department / Stream</label>
+                    <input
+                      id="topperDepartment"
+                      placeholder="e.g. Science, Computer Science"
+                    />
+                  </div>
+                  <div class="field">
+                    <label>Achievement Details</label>
+                    <input
+                      id="topperAchievementDetails"
+                      placeholder="e.g. Highest score in Semester 6"
+                    />
+                  </div>
+                  <div class="field">
+                    <label>Class / Course</label>
+                    <input
+                      id="topperClassOrCourse"
+                      placeholder="e.g. Class 12th, CBSE"
+                    />
+                  </div>
+                  <div class="field">
+                    <label>Batch / Year</label>
+                    <input id="topperBatchOrYear" placeholder="e.g. 2026" />
+                  </div>
+                  <div class="field">
+                    <label>LinkedIn / Social Link</label>
+                    <input
+                      type="url"
+                      id="topperLinkedInUrl"
+                      placeholder="https://linkedin.com/in/username"
+                    />
+                  </div>
+                  <div class="field full">
+                    <label>Testimonial (Text)</label>
+                    <textarea
+                      id="topperTestimonial"
+                      placeholder="Enter testimonial here..."
+                      style="
+                        width: 100%;
+                        padding: 11px 14px;
+                        border: 1px solid var(--border);
+                        border-radius: 12px;
+                        background: rgba(255, 255, 255, 0.05);
+                        color: var(--text);
+                        font-family: Inter, sans-serif;
+                        font-size: 14px;
+                        outline: 0;
+                        resize: vertical;
+                        min-height: 90px;
+                      "
+                    ></textarea>
+                  </div>
+                  <div class="field full">
+                    <label>Testimonial Video (Optional)</label>
+                    <input
+                      type="file"
+                      id="topperVideo"
+                      accept="video/mp4,video/webm"
+                    />
+                  </div>
+                  <div class="field full">
+                    <label>Student Photo</label>
+                    <input
+                      type="file"
+                      id="topperPhoto"
+                      accept="image/*"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="full" style="margin-top: 10px">
+                  <button type="submit" class="add-slot-btn">
+                    Publish Topper
+                  </button>
+                </div>
+              </form>
+            </div>
+            <div class="slots-list">
+              <h3>Pending Approvals</h3>
+              <div id="pendingToppersList">
+                <p style="color: var(--muted); font-size: 14px">Loading...</p>
+              </div>
+              <h3 style="margin-top: 24px;">Approved Toppers</h3>
+              <div id="toppersList">
+                <p style="color: var(--muted); font-size: 14px">Loading...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div id="tab-seminars-content" style="display: none">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Manage Seminars & Workshops</h2>
+              <div class="panel-meta">Post announcements that will appear on the homepage popup</div>
+            </div>
+          </div>
+          <div class="avail-form">
+            <h3>Post New Seminar</h3>
+            <form id="seminarForm" onsubmit="postSeminar(event)">
+              <div class="avail-form-grid">
+                <div class="field full">
+                  <label>Title</label>
+                  <input type="text" id="semTitle" required placeholder="e.g. Mastering CUET 2026">
+                </div>
+                <div class="field full">
+                  <label>Description</label>
+                  <input type="text" id="semDesc" required placeholder="Join our expert panel...">
+                </div>
+                <div class="field">
+                  <label>Date (e.g. Oct 15, 2026)</label>
+                  <input type="text" id="semDate" required>
+                </div>
+                <div class="field">
+                  <label>Time (e.g. 4:00 PM IST)</label>
+                  <input type="text" id="semTime" required>
+                </div>
+                <div class="field full">
+                  <label>Registration Link</label>
+                  <input type="url" id="semLink" placeholder="https://...">
+                </div>
+              </div>
+              <button type="submit" class="add-slot-btn" id="postSemBtn">Post Announcement</button>
+            </form>
+          </div>
+          <div class="avail-form" style="margin-top: 24px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
+              <h3>Seminar History</h3>
+              <button type="button" class="button secondary" onclick="loadSeminars()" style="padding: 6px 12px; font-size: 12px;">↻ Refresh</button>
+            </div>
+            <div id="seminarsListContainer">
+              <p style="color:var(--muted);font-size:14px;text-align:center;padding:20px;">Loading seminars...</p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="panel" style="margin-top: 24px;">
+          <div class="panel-header">
+            <div>
+              <h2>Seminar Registrations</h2>
+              <div class="panel-meta">Review and approve applications for seminars</div>
+            </div>
+            <button class="button secondary" onclick="loadSeminarRegistrations()">↻ Refresh</button>
+          </div>
+          <div class="toolbar" style="margin-bottom: 15px; display: flex; gap: 10px;">
+            <select id="regSeminarFilter" onchange="loadSeminarRegistrations()">
+              <option value="">All Seminars</option>
+            </select>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Student Name</th>
+                  <th>Seminar Name</th>
+                  <th>Applied On</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="seminarRegistrationsTable">
+                <tr><td colspan="5" style="text-align:center;color:#64748b;">Loading registrations...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-quotes-content" style="display: none">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Manage Daily Quotes</h2>
+              <div class="panel-meta">
+                Add inspirational quotes for students to display dynamically on
+                the homepage.
+              </div>
+            </div>
+          </div>
+          <div class="avail-grid">
+            <div class="avail-form">
+              <h3>➕ Add New Quote</h3>
+              <form id="quoteForm" onsubmit="submitQuote(event)">
+                <div class="avail-form-grid">
+                  <div class="field">
+                    <label>Author</label>
+                    <input
+                      id="quoteAuthor"
+                      placeholder="e.g. Nelson Mandela"
+                      required
+                    />
+                  </div>
+                  <div class="field" style="grid-column: 1/-1">
+                    <label>Quote Text</label>
+                    <textarea
+                      id="quoteText"
+                      rows="3"
+                      placeholder="Enter the inspirational quote..."
+                      style="
+                        width: 100%;
+                        padding: 10px;
+                        border: 1px solid rgba(148, 163, 184, 0.3);
+                        border-radius: 6px;
+                        font-family: inherit;
+                        resize: vertical;
+                      "
+                      required
+                    ></textarea>
+                  </div>
+                </div>
+                <div class="full" style="margin-top: 10px">
+                  <button type="submit" class="add-slot-btn">
+                    Publish Quote
+                  </button>
+                </div>
+              </form>
+            </div>
+            <div class="slots-list">
+              <h3>Current Quotes</h3>
+              <div id="quotesAdminList">
+                <p style="color: var(--muted); font-size: 14px">Loading...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <div id="toast" class="toast"></div>
+    <div
+      class="drawer-overlay"
+      id="profileDrawer"
+      onclick="closeDrawerOnOverlay(event)"
+    >
+      <div class="drawer" id="drawerPanel">
+        <div class="drawer-topbar">
+          <h2>🔍 Full Mentor Review</h2>
+          <button class="drawer-close" onclick="closeDrawer()">✕</button>
+        </div>
+        <div class="drawer-body" id="drawerBody"></div>
+        <div class="drawer-actions" id="drawerActions"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" id="createAdminModal" onclick="if(event.target === this) this.style.display='none'">
+      <div class="drawer" style="width: 400px; padding: 20px; background: var(--surface); margin: 10vh auto; border-radius: 12px; height: auto;">
+        <h2 style="font-family: Fraunces; margin-bottom: 20px; color: var(--saffron);">Create Admin</h2>
+        <form id="createAdminForm" onsubmit="submitCreateAdmin(event)">
+          <div style="margin-bottom: 15px;">
+            <label style="display: block; font-size: 13px; color: var(--muted); margin-bottom: 5px;">Name</label>
+            <input type="text" id="caName" required style="width: 100%; padding: 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white; border-radius: 6px;">
+          </div>
+          <div style="margin-bottom: 15px;">
+            <label style="display: block; font-size: 13px; color: var(--muted); margin-bottom: 5px;">Email</label>
+            <input type="email" id="caEmail" required style="width: 100%; padding: 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white; border-radius: 6px;">
+          </div>
+          <div style="margin-bottom: 15px;">
+            <label style="display: block; font-size: 13px; color: var(--muted); margin-bottom: 5px;">Password</label>
+            <input type="password" id="caPassword" required style="width: 100%; padding: 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white; border-radius: 6px;">
+          </div>
+          <div style="margin-bottom: 20px;">
+            <label style="display: block; font-size: 13px; color: var(--muted); margin-bottom: 5px;">Role</label>
+            <select id="caRole" required style="width: 100%; padding: 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white; border-radius: 6px;">
+              <option value="ROLE_MASTER_ADMIN">Platform Admin (Master Admin - Level 2)</option>
+              <option value="ROLE_STUDENT_ADMIN">Student Admin</option>
+              <option value="ROLE_MENTOR_ADMIN">Mentor Admin</option>
+              <option value="ROLE_BOOKING_ADMIN">Booking Admin</option>
+              <option value="ROLE_STORY_ADMIN">Story Admin</option>
+              <option value="ROLE_ADMISSION_ADMIN">Admission Admin</option>
+              <option value="ROLE_TOPPER_ADMIN">Topper Admin</option>
+              <option value="ROLE_QUOTE_ADMIN">Quote Admin</option>
+              <option value="ROLE_SEMINAR_ADMIN">Seminar Admin</option>
+              <option value="ROLE_SUPER_ADMIN">Super Admin (Level 1)</option>
+            </select>
+          </div>
+          <button type="submit" style="width: 100%; padding: 12px; background: var(--saffron); border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">Create Account</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Seminar Registration Details Modal -->
+    <div id="seminarRegDetailsModal" style="display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.8); backdrop-filter: blur(8px); z-index: 10000; align-items: center; justify-content: center;">
+      <div style="background: var(--surface); padding: 30px; border-radius: 12px; width: 90%; max-width: 500px; border: 1px solid rgba(255,255,255,0.1); position: relative; color: white;">
+        <button onclick="closeSeminarRegDetailsModal()" style="position: absolute; right: 15px; top: 15px; background: none; border: none; font-size: 20px; cursor: pointer; color: #94a3b8;">&times;</button>
+        <h2 style="margin-top: 0; font-size: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px; margin-bottom: 20px;">Application Details</h2>
+        
+        <div id="seminarRegDetailsContent" style="display: flex; flex-direction: column; gap: 15px;">
+            <!-- Details will be injected here -->
+        </div>
+
+        <div style="margin-top: 25px; display: flex; gap: 10px; justify-content: flex-end;">
+            <button id="btnApproveSeminarReg" style="background: #22c55e; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold;">Approve</button>
+            <button id="btnRejectSeminarReg" style="background: #ef4444; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold;">Reject</button>
+        </div>
+      </div>
+    </div>
+    <script src="js/admin/admin-core.js?v=9"></script>
+    <script src="js/admin/admin-mentors.js?v=5"></script>
+    <script src="js/admin/admin-admissions.js?v=5"></script>
+    <script src="js/admin/admin-content.js?v=5"></script>
+  
+    <script>
+      
+      async function loadSeminars() {
+        const container = document.getElementById("seminarsListContainer");
+        try {
+          const res = await fetch(API_BASE + "/api/seminars", {
+            headers: { "Authorization": "Bearer " + localStorage.getItem("adminToken") }
+          });
+          if (res.ok) {
+            const seminars = await res.json();
+            if (seminars.length === 0) {
+              container.innerHTML = '<p style="color:var(--muted);font-size:14px;text-align:center;padding:20px;">No seminars found.</p>';
+              return;
+            }
+            container.innerHTML = seminars.map(s => {
+              const statusBadge = s.active 
+                ? '<span style="background: rgba(34, 197, 94, 0.15); color: #4ade80; padding: 4px 8px; border-radius: 12px; font-size: 11px; font-weight: 700;">🟢 ACTIVE</span>'
+                : '<span style="background: rgba(239, 68, 68, 0.15); color: #f87171; padding: 4px 8px; border-radius: 12px; font-size: 11px; font-weight: 700;">🔴 CLOSED</span>';
+              
+              const toggleText = s.active ? 'Close Seminar' : 'Set as Active';
+              const toggleColor = s.active ? '#f87171' : '#4ade80';
+              
+              return `
+                <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                  <div>
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
+                      <h4 style="margin: 0; font-size: 15px; color: #fff;">${s.title}</h4>
+                      ${statusBadge}
+                    </div>
+                    <div style="color: var(--muted); font-size: 13px;">🗓️ ${s.eventDate} | ⏰ ${s.eventTime}</div>
+                  </div>
+                  <div style="display: flex; gap: 8px;">
+                    <button onclick="toggleSeminar(${s.id})" style="background: rgba(255,255,255,0.05); color: ${toggleColor}; border: 1px solid rgba(255,255,255,0.1); padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer;">${toggleText}</button>
+                    <button onclick="deleteSeminar(${s.id})" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer;">🗑️ Delete</button>
+                  </div>
+                </div>
+              `;
+            }).join('');
+          } else {
+            container.innerHTML = '<p style="color:#f87171;font-size:14px;text-align:center;padding:20px;">Failed to load seminars.</p>';
+          }
+        } catch(err) {
+          container.innerHTML = '<p style="color:#f87171;font-size:14px;text-align:center;padding:20px;">Error connecting to server.</p>';
+        }
+      }
+
+      async function toggleSeminar(id) {
+        try {
+          const res = await fetch(API_BASE + "/api/seminars/" + id + "/toggle", {
+            method: "PUT",
+            headers: { "Authorization": "Bearer " + localStorage.getItem("adminToken") }
+          });
+          if (res.ok) {
+            toast("✅ Seminar status updated!");
+            loadSeminars();
+          } else {
+            toast("❌ Failed to update status.");
+          }
+        } catch(err) {
+          toast("❌ Network error.");
+        }
+      }
+
+      async function deleteSeminar(id) {
+        if (!confirm("Are you sure you want to permanently delete this seminar?")) return;
+        try {
+          const res = await fetch(API_BASE + "/api/seminars/" + id, {
+            method: "DELETE",
+            headers: { "Authorization": "Bearer " + localStorage.getItem("adminToken") }
+          });
+          if (res.ok) {
+            toast("🗑️ Seminar deleted.");
+            loadSeminars();
+          } else {
+            toast("❌ Failed to delete seminar.");
+          }
+        } catch(err) {
+          toast("❌ Network error.");
+        }
+      }
+
+      async function postSeminar(e) {
+        e.preventDefault();
+        const btn = document.getElementById("postSemBtn");
+        btn.textContent = "Posting...";
+        const payload = {
+          title: document.getElementById("semTitle").value,
+          description: document.getElementById("semDesc").value,
+          eventDate: document.getElementById("semDate").value,
+          eventTime: document.getElementById("semTime").value,
+          registrationLink: document.getElementById("semLink").value
+        };
+        try {
+          const res = await fetch(API_BASE + "/api/seminars", {
+            method: "POST",
+            headers: { 
+              "Content-Type": "application/json",
+              "Authorization": "Bearer " + localStorage.getItem("adminToken")
+            },
+            body: JSON.stringify(payload)
+          });
+          if (res.ok) {
+            toast("✅ Seminar posted successfully!");
+            document.getElementById("seminarForm").reset();
+            loadSeminars();
+          } else {
+            toast("❌ Failed to post seminar.");
+          }
+        } catch(err) {
+          toast("❌ Error connecting to server.");
+        }
+        btn.textContent = "Post Announcement";
+      }
+      
+      let currentRegId = null;
+
+      async function loadSeminarRegistrations() {
+        const tbody = document.getElementById("seminarRegistrationsTable");
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#64748b;">Loading registrations...</td></tr>';
+        try {
+          // Fetch active seminars first to map IDs to Names and populate filter
+          const seminarsRes = await fetch(API_BASE + "/api/seminars/active");
+          let seminars = [];
+          if (seminarsRes.ok && seminarsRes.status !== 204) {
+              seminars = await seminarsRes.json();
+          }
+          
+          // Populate filter dropdown if empty
+          const filterSelect = document.getElementById("regSeminarFilter");
+          if (filterSelect && filterSelect.options.length <= 1 && seminars.length > 0) {
+              seminars.forEach(s => {
+                  const opt = document.createElement('option');
+                  opt.value = s.id;
+                  opt.textContent = s.title;
+                  filterSelect.appendChild(opt);
+              });
+          }
+
+          const res = await fetch(API_BASE + "/api/seminar-registrations", {
+            headers: { "Authorization": "Bearer " + localStorage.getItem("adminToken") }
+          });
+          if (res.ok) {
+            let data = await res.json();
+            
+            // Apply filter
+            if (filterSelect && filterSelect.value) {
+                data = data.filter(r => r.seminarId == filterSelect.value);
+            }
+
+            if (data.length === 0) {
+              tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#64748b;">No registrations found.</td></tr>';
+              return;
+            }
+            tbody.innerHTML = data.map(reg => {
+              let statusBadge = '';
+              if(reg.status === 'APPROVED') statusBadge = '<span style="background: rgba(34, 197, 94, 0.15); color: #4ade80; padding: 4px 8px; border-radius: 12px; font-size: 11px; font-weight: 700;">APPROVED</span>';
+              else if(reg.status === 'REJECTED') statusBadge = '<span style="background: rgba(239, 68, 68, 0.15); color: #f87171; padding: 4px 8px; border-radius: 12px; font-size: 11px; font-weight: 700;">REJECTED</span>';
+              else statusBadge = '<span style="background: rgba(234, 179, 8, 0.15); color: #facc15; padding: 4px 8px; border-radius: 12px; font-size: 11px; font-weight: 700;">PENDING</span>';
+
+              // encode reg data for modal
+              const safeReg = JSON.stringify(reg).replace(/"/g, '&quot;');
+              
+              const seminarName = seminars.find(s => s.id === reg.seminarId)?.title || ('Seminar #' + reg.seminarId);
+
+              return `
+                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                  <td style="padding: 12px; font-size: 14px;">${reg.studentName}</td>
+                  <td style="padding: 12px; font-size: 14px;">${seminarName}</td>
+                  <td style="padding: 12px; font-size: 13px; color: #94a3b8;">${new Date(reg.appliedAt).toLocaleDateString()}</td>
+                  <td style="padding: 12px;">${statusBadge}</td>
+                  <td style="padding: 12px;">
+                    <button class="button" onclick="openSeminarRegDetailsModal(${safeReg})" style="padding: 6px 12px; font-size: 12px;">View Details</button>
+                  </td>
+                </tr>
+              `;
+            }).join('');
+          } else {
+            tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#f87171;">Failed to load registrations.</td></tr>';
+          }
+        } catch(err) {
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#f87171;">Error connecting to server.</td></tr>';
+        }
+      }
+
+      function openSeminarRegDetailsModal(reg) {
+        currentRegId = reg.id;
+        let contentHtml = `
+            <div style="font-size: 14px;"><strong>Applicant Name:</strong> ${reg.studentName}</div>
+            <div style="font-size: 14px;"><strong>Email:</strong> ${reg.email}</div>
+            <div style="font-size: 14px;"><strong>Phone:</strong> ${reg.phone}</div>
+            <div style="font-size: 14px;"><strong>WhatsApp:</strong> <a href="https://wa.me/${reg.whatsappNumber.replace(/[^0-9]/g, '')}" target="_blank" style="color:#60a5fa; text-decoration: underline;">${reg.whatsappNumber}</a></div>
+            <div style="font-size: 14px;"><strong>Class:</strong> ${reg.className}</div>
+            <div style="font-size: 14px;"><strong>College/School:</strong> ${reg.college}</div>
+            <div style="font-size: 14px;"><strong>Seminar ID:</strong> #${reg.seminarId}</div>
+            <div style="font-size: 14px;"><strong>Status:</strong> ${reg.status}</div>
+        `;
+        document.getElementById('seminarRegDetailsContent').innerHTML = contentHtml;
+        document.getElementById('seminarRegDetailsModal').style.display = 'flex';
+      }
+
+      function closeSeminarRegDetailsModal() {
+        document.getElementById('seminarRegDetailsModal').style.display = 'none';
+        currentRegId = null;
+      }
+
+      async function updateSeminarRegStatus(status) {
+        if(!currentRegId) return;
+        try {
+            const res = await fetch(API_BASE + "/api/seminar-registrations/" + currentRegId + "/status", {
+                method: "PUT",
+                headers: { 
+                    "Authorization": "Bearer " + localStorage.getItem("adminToken"),
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ status: status })
+            });
+            if (res.ok) {
+                toast("✅ Registration marked as " + status);
+                closeSeminarRegDetailsModal();
+                loadSeminarRegistrations();
+            } else {
+                toast("❌ Failed to update status.");
+            }
+        } catch (err) {
+            toast("❌ Network error.");
+        }
+      }
+
+      document.getElementById('btnApproveSeminarReg')?.addEventListener('click', () => updateSeminarRegStatus('APPROVED'));
+      document.getElementById('btnRejectSeminarReg')?.addEventListener('click', () => updateSeminarRegStatus('REJECTED'));
+
+      // Make sure to load registrations when we load seminars (or when tab is clicked)
+      const oldLoadSeminars = loadSeminars;
+      loadSeminars = async function() {
+        await oldLoadSeminars();
+        await loadSeminarRegistrations();
+      };
+      
+    </script>
+
+  </body>
+</html>

@@ -14,13 +14,6 @@ public class MentorRegistrationRequest {
     @Email(message = "Invalid email format")
     private String email;
 
-    @NotBlank(message = "Password is required")
-    @Size(min = 8, message = "Password must be at least 8 characters")
-    private String password;
-
-    @NotBlank(message = "Confirm password is required")
-    private String confirmPassword;
-
     @NotBlank(message = "Expertise is required")
     private String expertise;
 

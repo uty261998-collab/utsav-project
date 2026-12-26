@@ -71,7 +71,7 @@ public class StudentController {
                 : ResponseEntity.badRequest().body(response);
     }
 
-    @PutMapping("/me/photo")
+    @PostMapping("/me/photo")
     public ResponseEntity<ApiResponse> updateProfilePhoto(
             @RequestParam("photo") MultipartFile photo) {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();

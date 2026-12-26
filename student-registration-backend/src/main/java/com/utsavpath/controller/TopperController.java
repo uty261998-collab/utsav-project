@@ -24,7 +24,12 @@ public class TopperController {
 
     @GetMapping
     public List<Topper> getAllToppers() {
-        return topperRepository.findAllByOrderByCreatedAtDesc();
+        return topperRepository.findByApprovedTrueOrderByCreatedAtDesc();
+    }
+
+    @GetMapping("/pending")
+    public List<Topper> getPendingToppers() {
+        return topperRepository.findByApprovedFalseOrderByCreatedAtDesc();
     }
 
     @PostMapping
@@ -33,7 +38,18 @@ public class TopperController {
             @RequestParam("category") String category,
             @RequestParam("location") String location,
             @RequestParam("percentage") String percentage,
-            @RequestParam("photo") MultipartFile photo) {
+            @RequestParam(value = "classOrCourse", required = false) String classOrCourse,
+            @RequestParam(value = "batchOrYear", required = false) String batchOrYear,
+            @RequestParam(value = "testimonial", required = false) String testimonial,
+            @RequestParam(value = "state", required = false) String state,
+            @RequestParam(value = "district", required = false) String district,
+            @RequestParam(value = "college", required = false) String college,
+            @RequestParam(value = "department", required = false) String department,
+            @RequestParam(value = "achievementDetails", required = false) String achievementDetails,
+            @RequestParam(value = "linkedInUrl", required = false) String linkedInUrl,
+            @RequestParam(value = "approved", required = false, defaultValue = "false") boolean approved,
+            @RequestParam(value = "video", required = false) MultipartFile video,
+            @RequestParam(value = "photo", required = false) MultipartFile photo) {
 
         try {
             Topper topper = new Topper();
@@ -41,21 +57,38 @@ public class TopperController {
             topper.setCategory(category);
             topper.setLocation(location);
             topper.setPercentage(percentage);
+            topper.setClassOrCourse(classOrCourse);
+            topper.setBatchOrYear(batchOrYear);
+            topper.setTestimonial(testimonial);
+            topper.setState(state);
+            topper.setDistrict(district);
+            topper.setCollege(college);
+            topper.setDepartment(department);
+            topper.setAchievementDetails(achievementDetails);
+            topper.setLinkedInUrl(linkedInUrl);
+            topper.setApproved(approved);
 
-            if (!photo.isEmpty()) {
-                File dir = new File(UPLOAD_DIR);
-                if (!dir.exists()) dir.mkdirs();
+            File dir = new File(UPLOAD_DIR);
+            if (!dir.exists()) dir.mkdirs();
 
+            if (photo != null && !photo.isEmpty()) {
                 String fileName = UUID.randomUUID().toString() + "_" + photo.getOriginalFilename();
                 File uploadFile = new File(dir, fileName);
                 photo.transferTo(uploadFile);
                 topper.setPhotoName(fileName);
             }
 
+            if (video != null && !video.isEmpty()) {
+                String videoName = UUID.randomUUID().toString() + "_" + video.getOriginalFilename();
+                File uploadFile = new File(dir, videoName);
+                video.transferTo(uploadFile);
+                topper.setVideoName(videoName);
+            }
+
             topperRepository.save(topper);
             return ResponseEntity.ok(topper);
         } catch (IOException e) {
-            return ResponseEntity.internalServerError().body("Failed to upload photo");
+            return ResponseEntity.internalServerError().body("Failed to upload media files");
         }
     }
 
@@ -66,5 +99,14 @@ public class TopperController {
             return ResponseEntity.ok("Topper deleted");
         }
         return ResponseEntity.notFound().build();
+    }
+    
+    @PutMapping("/{id}/approve")
+    public ResponseEntity<?> approveTopper(@PathVariable Long id) {
+        return topperRepository.findById(id).map(topper -> {
+            topper.setApproved(true);
+            topperRepository.save(topper);
+            return ResponseEntity.ok(topper);
+        }).orElse(ResponseEntity.notFound().build());
     }
 }

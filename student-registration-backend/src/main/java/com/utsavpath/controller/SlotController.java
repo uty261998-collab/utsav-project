@@ -13,6 +13,8 @@ import org.springframework.security.core.GrantedAuthority;
 
 import java.util.List;
 import java.util.Optional;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 @RestController
 @RequestMapping("/api/slots")
@@ -28,13 +30,44 @@ public class SlotController {
     // Get all slots for a mentor
     @GetMapping("/mentor/{mentorId}")
     public List<Slot> getByMentor(@PathVariable Long mentorId) {
-        return slotRepository.findAllByMentorIdOrderByDateAscTimeAsc(mentorId);
+        List<Slot> allSlots = slotRepository.findAllByMentorIdOrderByDateAscTimeAsc(mentorId);
+        return filterAndCleanPastSlots(allSlots);
     }
 
     // Get slots for a mentor on a specific date (for book-session page)
     @GetMapping("/mentor/{mentorId}/date/{date}")
     public List<Slot> getByMentorAndDate(@PathVariable Long mentorId, @PathVariable String date) {
-        return slotRepository.findAllByMentorIdAndDateOrderByTimeAsc(mentorId, date);
+        List<Slot> allSlots = slotRepository.findAllByMentorIdAndDateOrderByTimeAsc(mentorId, date);
+        return filterAndCleanPastSlots(allSlots);
+    }
+    
+    private List<Slot> filterAndCleanPastSlots(List<Slot> slots) {
+        LocalDateTime now = LocalDateTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+        
+        List<Slot> validSlots = new java.util.ArrayList<>();
+        List<String> idsToDelete = new java.util.ArrayList<>();
+        
+        for (Slot slot : slots) {
+            try {
+                LocalDateTime slotTime = LocalDateTime.parse(slot.getDate() + " " + slot.getTime(), formatter);
+                if (slotTime.isBefore(now)) {
+                    if (!slot.isBooked()) {
+                        idsToDelete.add(slot.getId());
+                    }
+                } else {
+                    validSlots.add(slot);
+                }
+            } catch (Exception e) {
+                validSlots.add(slot);
+            }
+        }
+        
+        if (!idsToDelete.isEmpty()) {
+            slotRepository.deleteAllById(idsToDelete);
+        }
+        
+        return validSlots;
     }
 
     // Save a batch of slots (mentor adds availability)

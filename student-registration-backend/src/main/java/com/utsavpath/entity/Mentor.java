@@ -24,8 +24,6 @@ public class Mentor {
     @Column(unique = true)
     private String email;
 
-    @NotBlank
-    @Size(min = 8)
     private String password;
 
     @NotBlank

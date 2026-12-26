@@ -1,716 +1,3510 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Student Dashboard | UtsavPath</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Fraunces:opsz,wght@9..144,300..700&family=Hind:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --primary: #1F2C5C;
-    --primary-light: #2D428B;
-    --secondary: rgba(31, 44, 92, 0.05);
-    --accent: #FF9933;
-    --accent-light: rgba(255, 153, 51, 0.15);
-    --emerald:#138808;
-    --paper:#FFFFFF;
-    --white:#FFFFFF;
-    --border:rgba(31, 44, 92, 0.15);
-    --text:#1F2937;
-    --muted:#4B5563;
-    --shadow: 0 4px 6px -1px rgba(31, 44, 92, 0.05), 0 2px 4px -2px rgba(31, 44, 92, 0.025);
-    --radius:12px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  body{font-family:'Hind',sans-serif;background:#F8FAFC;color:var(--text);min-height:100vh;}
-  a{color:inherit;text-decoration:none;}
-
-  /* ── HEADER ── */
-  .topbar{background:var(--primary);padding:0 36px;display:flex;align-items:center;justify-content:space-between;height:70px;}
-  .topbar-brand{color:#fff;font-family:'Fraunces',serif;font-size:22px;font-weight:700;display:flex;align-items:center;gap:12px;}
-  .topbar-right{display:flex;align-items:center;gap:24px;}
-  .topbar-link{color:rgba(255,255,255,0.8);font-size:14px;font-weight:600;transition:color .2s;text-decoration:none;}
-  .topbar-link:hover{color:#fff;}
-  .topbar-avatar{width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;display:none;align-items:center;justify-content:center;font-weight:700;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,0.2);}
-
-  /* ── LOGIN VIEW ── */
-  #loginWrap{display:none;align-items:center;justify-content:center;min-height:calc(100vh - 70px);padding:20px;}
-  .login-card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:48px 40px;width:100%;max-width:440px;text-align:center;}
-  .login-icon{font-size:54px;margin-bottom:20px;}
-  .login-card h1{font-family:'Hind',sans-serif;font-weight:800;font-size:28px;color:var(--primary);margin-bottom:12px;letter-spacing:-0.03em;}
-  .login-card p{font-size:15px;color:var(--muted);margin-bottom:32px;line-height:1.6;}
-  .input-field{width:100%;padding:16px 20px;border:2px solid var(--border);border-radius:999px;font-family:'Hind',sans-serif;font-size:16px;outline:none;margin-bottom:20px;transition:all .2s;text-align:center;letter-spacing:1px;background:#f9fafb;}
-  .input-field:focus{border-color:var(--primary);background:#fff;box-shadow:0 0 0 4px var(--secondary);}
-  .primary-btn{width:100%;padding:16px;background:linear-gradient(135deg,var(--primary-light),var(--primary));color:#fff;border:none;border-radius:999px;font-family:'Hind',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:all .2s;box-shadow:0 4px 12px rgba(109,40,217,0.25);}
-  .primary-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(109,40,217,0.35);}
-  .back-btn{background:none;border:none;color:var(--muted);font-size:13px;font-weight:500;cursor:pointer;text-decoration:underline;margin-top:20px;font-family:'Hind',sans-serif;}
-
-  #otpStep{display:none;}
-  .otp-sent-msg{font-size:13px;color:var(--emerald);background:#f0fdf4;padding:10px;border-radius:8px;margin-bottom:16px;font-weight:500;}
-
-  /* ── DASHBOARD VIEW ── */
-  #dashWrap{display:none;max-width:1140px;margin:32px auto;padding:0 20px 80px;grid-template-columns:280px 1fr;gap:32px;}
-  
-  /* SIDEBAR */
-  .profile-sidebar{display:flex;flex-direction:column;gap:20px;}
-  .student-card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:36px 24px;text-align:center;border:1px solid rgba(0,0,0,0.03);}
-  .sc-avatar{width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,var(--primary-light),var(--primary));color:#fff;font-weight:700;font-size:42px;display:flex;align-items:center;justify-content:center;border:4px solid #fff;box-shadow:0 8px 16px rgba(109,40,217,0.2);overflow:hidden;}
-  .sc-avatar-wrap{position:relative;width:120px;height:120px;margin:0 auto 16px;cursor:pointer;border-radius:50%;}
-  .sc-avatar-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.5);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;opacity:0;transition:opacity 0.2s;font-size:24px;}
-  .sc-avatar-wrap:hover .sc-avatar-overlay{opacity:1;}
-  .sc-name{font-family:'Hind',sans-serif;font-weight:700;font-size:20px;color:var(--text);margin-bottom:4px;}
-  .sc-phone{font-size:15px;color:var(--muted);font-weight:500;margin-bottom:20px;}
-  .sc-badge{display:inline-block;padding:8px 16px;background:var(--secondary);color:var(--primary);border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.03em;}
-  
-  .prof-input:disabled { background: transparent !important; border-color: transparent !important; padding-left: 0; color: var(--text); opacity: 1; -webkit-text-fill-color: var(--text); cursor: default; appearance: none; }
-
-  .side-nav{display:flex;flex-direction:column;gap:2px;background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px;}
-  .side-link{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:10px;font-size:13.5px;font-weight:600;color:var(--muted);transition:all .2s;cursor:pointer;border:none;background:none;text-align:left;}
-  .side-link:hover{background:var(--secondary);color:var(--primary);}
-  .side-link.active{background:var(--primary);color:#fff;}
-  .side-link-icon{font-size:16px;}
-
-  /* MAIN CONTENT */
-  .dash-main{display:flex;flex-direction:column;gap:24px;}
-  .nav-section{display:none;}
-  .nav-section.active{display:block;}
-
-  .card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px;}
-  .card-title{font-family:'Fraunces',serif;font-size:20px;color:var(--primary);margin-bottom:6px;}
-  .card-sub{font-size:13px;color:var(--muted);margin-bottom:24px;line-height:1.6;}
-  
-  .stats-grid{display:flex; justify-content:space-around; align-items:center; padding:30px; background:var(--white); border-radius:var(--radius); box-shadow:var(--shadow); margin-bottom:24px;}
-  .stat-col{text-align:center;}
-  .stat-col h4{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:6px;}
-  .stat-col .stat-val{font-weight:800;font-size:32px;color:var(--primary);}
-  .stat-col .stat-val.green{color:var(--emerald);}
-  .stat-col .stat-val.orange{color:var(--accent);}
-
-  .empty-state{background:var(--white);border-radius:var(--radius);padding:60px 20px;text-align:center;box-shadow:var(--shadow);border:1px solid rgba(0,0,0,0.03);}
-  .empty-state h3{font-size:18px;color:var(--text);margin-bottom:8px;font-weight:700;}
-  .empty-state p{color:var(--muted);font-size:15px;margin-bottom:24px;}
-  .empty-state a{display:inline-block;padding:14px 28px;background:var(--primary);color:#fff;border-radius:999px;font-weight:700;font-size:15px;box-shadow:0 4px 12px rgba(109,40,217,0.25);}
-
-  .bookings-grid{display:grid;gap:20px;}
-  .b-card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px;display:flex;flex-direction:column;gap:20px;border-left:4px solid transparent;border:1px solid rgba(0,0,0,0.03);}
-  .b-card.s-pending{border-left-color:var(--accent);}
-  .b-card.s-accepted{border-left-color:var(--emerald);}
-  .b-card.s-rejected{border-left-color:#ef4444;}
-
-  .b-header{display:flex;justify-content:space-between;align-items:flex-start;}
-  .b-mentor-info{display:flex;align-items:center;gap:16px;}
-  .b-mentor-av{width:54px;height:54px;border-radius:50%;background:var(--secondary);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--primary);font-size:18px;}
-  .b-mentor-name{font-family:'Hind',sans-serif;font-weight:700;font-size:18px;color:var(--text);}
-  .s-rejected .b-status{background:#FEE2E2;color:#991B1B;}
-
-  .b-schedule{display:flex;align-items:center;gap:20px;background:#F9FAFB;padding:16px 20px;border-radius:14px;}
-  .sch-item{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--text);}
-  .sch-item span{color:var(--muted);font-weight:500;}
-
-  .b-footer{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px dashed var(--border);}
-  .b-id{font-size:13px;color:var(--muted);font-weight:500;}
-  .meet-link-btn{display:inline-flex;align-items:center;gap:10px;padding:12px 24px;background:var(--emerald);color:#fff;border-radius:999px;font-weight:700;font-size:14px;transition:all .2s;box-shadow:0 4px 12px rgba(16,185,129,0.25);}
-  .meet-link-btn:hover{background:#059669;box-shadow:0 6px 16px rgba(16,185,129,0.35);transform:translateY(-1px);}
-  .pending-txt{font-size:13px;color:var(--muted);font-style:italic;}
-
-  @media(max-width:768px){
-    #dashWrap{grid-template-columns:1fr;}
-    .b-header{flex-direction:column;gap:12px;}
-    .b-schedule{flex-direction:column;align-items:flex-start;gap:8px;}
-    .b-footer{flex-direction:column;align-items:flex-start;gap:12px;}
-  }
-</style>
-
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Student Dashboard - Track Sessions & Progress | UtsavPath</title>
+    <meta
+      name="description"
+      content="Access your UtsavPath Student Dashboard. View your booked sessions, track counselling history, update your profile, and connect with expert mentors."
+    />
+    <link rel="canonical" href="https://utsavpath.org/student-dashboard.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Student Dashboard - UtsavPath" />
+    <meta
+      property="og:description"
+      content="Access your UtsavPath student dashboard. View booked sessions, track your counselling history, update your profile, and share your success story."
+    />
+    <meta property="og:image" content="https://utsavpath.org/logo.webp" />
+    <meta
+      property="og:url"
+      content="https://utsavpath.org/student-dashboard.html"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Student Dashboard - UtsavPath" />
+    <meta
+      name="twitter:description"
+      content="Access your UtsavPath student dashboard. View booked sessions, track your counselling history, update your profile, and share your success story."
+    />
+    <meta name="twitter:image" content="https://utsavpath.org/logo.webp" />
+    <link rel="icon" type="image/png" href="logo.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Fraunces:opsz,wght@9..144,300..700&family=Hind:wght@400;500;600;700;800&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Fraunces:opsz,wght@9..144,300..700&family=Hind:wght@400;500;600;700;800&display=swap"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <noscript
+      ><link
+        rel="preload"
+        as="style"
+        href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Fraunces:opsz,wght@9..144,300..700&family=Hind:wght@400;500;600;700;800&display=swap" /><link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Fraunces:opsz,wght@9..144,300..700&family=Hind:wght@400;500;600;700;800&display=swap"
+        media="print"
+        onload="this.media = 'all'" /><noscript
+        ><link
+          rel="preload"
+          as="style"
+          href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Fraunces:opsz,wght@9..144,300..700&family=Hind:wght@400;500;600;700;800&display=swap" /><link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Fraunces:opsz,wght@9..144,300..700&family=Hind:wght@400;500;600;700;800&display=swap"
+          media="print"
+          onload="this.media = 'all'" /><noscript
+          ><link
+            rel="preload"
+            as="style"
+            href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Fraunces:opsz,wght@9..144,300..700&family=Hind:wght@400;500;600;700;800&display=swap" /><link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Fraunces:opsz,wght@9..144,300..700&family=Hind:wght@400;500;600;700;800&display=swap"
+            media="print"
+            onload="this.media = 'all'" /><noscript
+            ><link
+              rel="preload"
+              as="style"
+              href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Fraunces:opsz,wght@9..144,300..700&family=Hind:wght@400;500;600;700;800&display=swap" /><link
+              rel="stylesheet"
+              href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Fraunces:opsz,wght@9..144,300..700&family=Hind:wght@400;500;600;700;800&display=swap"
+              media="print"
+              onload="this.media = 'all'" /><noscript
+              ><link
+                rel="preload"
+                as="style"
+                href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Fraunces:opsz,wght@9..144,300..700&family=Hind:wght@400;500;600;700;800&display=swap" /><link
+                rel="stylesheet"
+                href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Fraunces:opsz,wght@9..144,300..700&family=Hind:wght@400;500;600;700;800&display=swap"
+                media="print"
+                onload="this.media = 'all'" /><noscript
+                ><link
+                  rel="preload"
+                  as="style"
+                  href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Fraunces:opsz,wght@9..144,300..700&family=Hind:wght@400;500;600;700;800&display=swap" /><link
+                  rel="stylesheet"
+                  href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Fraunces:opsz,wght@9..144,300..700&family=Hind:wght@400;500;600;700;800&display=swap"
+                  media="print"
+                  onload="this.media = 'all'" /><noscript
+                  ><link
+                    rel="preload"
+                    as="style"
+                    href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Fraunces:opsz,wght@9..144,300..700&family=Hind:wght@400;500;600;700;800&display=swap" /><link
+                    rel="stylesheet"
+                    href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Fraunces:opsz,wght@9..144,300..700&family=Hind:wght@400;500;600;700;800&display=swap"
+                    media="print"
+                    onload="this.media = 'all'" /><noscript
+                    ><link
+                      rel="preload"
+                      as="style"
+                      href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Fraunces:opsz,wght@9..144,300..700&family=Hind:wght@400;500;600;700;800&display=swap" /><link
+                      rel="stylesheet"
+                      href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Fraunces:opsz,wght@9..144,300..700&family=Hind:wght@400;500;600;700;800&display=swap"
+                      media="print"
+                      onload="this.media = 'all'" /><noscript
+                      ><link
+                        rel="preload"
+                        as="style"
+                        href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Fraunces:opsz,wght@9..144,300..700&family=Hind:wght@400;500;600;700;800&display=swap" /><link
+                        rel="stylesheet"
+                        href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Fraunces:opsz,wght@9..144,300..700&family=Hind:wght@400;500;600;700;800&display=swap"
+                        media="print"
+                        onload="this.media = 'all'" /><noscript
+                        ><link
+                          rel="preload"
+                          as="style"
+                          href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Fraunces:opsz,wght@9..144,300..700&family=Hind:wght@400;500;600;700;800&display=swap" /><link
+                          rel="stylesheet"
+                          href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Fraunces:opsz,wght@9..144,300..700&family=Hind:wght@400;500;600;700;800&display=swap"
+                          media="print"
+                          onload="this.media = 'all'" /><noscript
+                          ><link
+                            rel="preload"
+                            as="style"
+                            href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Fraunces:opsz,wght@9..144,300..700&family=Hind:wght@400;500;600;700;800&display=swap" /><link
+                            rel="stylesheet"
+                            href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Fraunces:opsz,wght@9..144,300..700&family=Hind:wght@400;500;600;700;800&display=swap"
+                            media="print"
+                            onload="this.media = 'all'" /><noscript
+                            ><link
+                              rel="preload"
+                              as="style"
+                              href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Fraunces:opsz,wght@9..144,300..700&family=Hind:wght@400;500;600;700;800&display=swap" /><link
+                              rel="stylesheet"
+                              href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Fraunces:opsz,wght@9..144,300..700&family=Hind:wght@400;500;600;700;800&display=swap"
+                              media="print"
+                              onload="this.media = 'all'" /><noscript
+                              ><link
+                                rel="preload"
+                                as="style"
+                                href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Fraunces:opsz,wght@9..144,300..700&family=Hind:wght@400;500;600;700;800&display=swap" /><link
+                                rel="stylesheet"
+                                href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Fraunces:opsz,wght@9..144,300..700&family=Hind:wght@400;500;600;700;800&display=swap"
+                                media="print"
+                                onload="this.media = 'all'" /><noscript
+                                ><link
+                                  rel="stylesheet"
+                                  href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Fraunces:opsz,wght@9..144,300..700&family=Hind:wght@400;500;600;700;800&display=swap" /></noscript></noscript></noscript></noscript></noscript></noscript></noscript></noscript></noscript></noscript></noscript></noscript></noscript
+    ></noscript>
+    <style>
+      :root {
+        --primary: #1f2c5c;
+        --primary-light: #2d428b;
+        --secondary: rgba(31, 44, 92, 0.05);
+        --accent: #ff9933;
+        --accent-light: rgba(255, 153, 51, 0.15);
+        --emerald: #138808;
+        --paper: #ffffff;
+        --white: #ffffff;
+        --border: rgba(31, 44, 92, 0.15);
+        --text: #1f2937;
+        --muted: #4b5563;
+        --shadow:
+          0 4px 6px -1px rgba(31, 44, 92, 0.05),
+          0 2px 4px -2px rgba(31, 44, 92, 0.025);
+        --radius: 12px;
+        --saffron: #f59e0b;
+        --indigo: #4f46e5;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: Hind, sans-serif;
+        background: #f8fafc;
+        color: var(--text);
+        min-height: 100vh;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .topbar {
+        background: var(--primary);
+        padding: 0 36px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 70px;
+      }
+      .topbar-brand {
+        color: #fff;
+        font-family: Fraunces, serif;
+        font-size: 22px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .topbar-right {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+      .topbar-link {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 14px;
+        font-weight: 600;
+        transition: color 0.2s;
+        text-decoration: none;
+      }
+      .topbar-link:hover {
+        color: #fff;
+      }
+      .topbar-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: #fff;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 15px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      }
+      #loginWrap {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        min-height: calc(100vh - 70px);
+        padding: 20px;
+      }
+      .login-card {
+        background: var(--white);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 48px 40px;
+        width: 100%;
+        max-width: 440px;
+        text-align: center;
+      }
+      .login-icon {
+        font-size: 54px;
+        margin-bottom: 20px;
+      }
+      .login-card h1 {
+        font-family: Hind, sans-serif;
+        font-weight: 800;
+        font-size: 28px;
+        color: var(--primary);
+        margin-bottom: 12px;
+        letter-spacing: -0.03em;
+      }
+      .login-card p {
+        font-size: 15px;
+        color: var(--muted);
+        margin-bottom: 32px;
+        line-height: 1.6;
+      }
+      .input-field {
+        width: 100%;
+        padding: 16px 20px;
+        border: 2px solid var(--border);
+        border-radius: 999px;
+        font-family: Hind, sans-serif;
+        font-size: 16px;
+        outline: 0;
+        margin-bottom: 20px;
+        transition: all 0.2s;
+        text-align: center;
+        letter-spacing: 1px;
+        background: #f9fafb;
+        color: #1b1b1b;
+      }
+      .input-field:focus {
+        border-color: var(--primary);
+        background: #fff;
+        box-shadow: 0 0 0 4px var(--secondary);
+      }
+      select.input-field option {
+        background-color: #fff !important;
+        color: #1b1b1b !important;
+      }
+      .primary-btn {
+        width: 100%;
+        padding: 16px;
+        background: linear-gradient(
+          135deg,
+          var(--primary-light),
+          var(--primary)
+        );
+        color: #fff;
+        border: none;
+        border-radius: 999px;
+        font-family: Hind, sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+        box-shadow: 0 4px 12px rgba(109, 40, 217, 0.25);
+      }
+      .primary-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(109, 40, 217, 0.35);
+      }
+      .back-btn {
+        background: 0 0;
+        border: none;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        text-decoration: underline;
+        margin-top: 20px;
+        font-family: Hind, sans-serif;
+      }
+      #otpStep {
+        display: none;
+      }
+      .otp-sent-msg {
+        font-size: 13px;
+        color: var(--emerald);
+        background: #f0fdf4;
+        padding: 10px;
+        border-radius: 8px;
+        margin-bottom: 16px;
+        font-weight: 500;
+      }
+      #dashWrap {
+        display: none;
+        max-width: 1140px;
+        margin: 32px auto;
+        padding: 0 20px 80px;
+        grid-template-columns: 280px 1fr;
+        gap: 32px;
+      }
+      .profile-sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .student-card {
+        background: var(--white);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 36px 24px;
+        text-align: center;
+        border: 1px solid rgba(0, 0, 0, 0.03);
+      }
+      .sc-avatar {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: linear-gradient(
+          135deg,
+          var(--primary-light),
+          var(--primary)
+        );
+        color: #fff;
+        font-weight: 700;
+        font-size: 42px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 4px solid #fff;
+        box-shadow: 0 8px 16px rgba(109, 40, 217, 0.2);
+        overflow: hidden;
+      }
+      .sc-avatar-wrap {
+        position: relative;
+        width: 120px;
+        height: 120px;
+        margin: 0 auto 16px;
+        cursor: pointer;
+        border-radius: 50%;
+      }
+      .sc-avatar-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        opacity: 0;
+        transition: opacity 0.2s;
+        font-size: 24px;
+      }
+      .sc-avatar-wrap:hover .sc-avatar-overlay {
+        opacity: 1;
+      }
+      .sc-name {
+        font-family: Hind, sans-serif;
+        font-weight: 700;
+        font-size: 20px;
+        color: var(--text);
+        margin-bottom: 4px;
+      }
+      .sc-phone {
+        font-size: 15px;
+        color: var(--muted);
+        font-weight: 500;
+        margin-bottom: 20px;
+      }
+      .sc-badge {
+        display: inline-block;
+        padding: 8px 16px;
+        background: var(--secondary);
+        color: var(--primary);
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+      }
+      .prof-input:disabled {
+        background: 0 0 !important;
+        border-color: transparent !important;
+        padding-left: 0;
+        color: var(--text);
+        opacity: 1;
+        -webkit-text-fill-color: var(--text);
+        cursor: default;
+        appearance: none;
+      }
+      .side-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        background: var(--white);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 12px;
+      }
+      .side-link {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 14px;
+        border-radius: 10px;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--muted);
+        transition: all 0.2s;
+        cursor: pointer;
+        border: none;
+        background: 0 0;
+        text-align: left;
+      }
+      .side-link:hover {
+        background: var(--secondary);
+        color: var(--primary);
+      }
+      .side-link.active {
+        background: var(--primary);
+        color: #fff;
+      }
+      .side-link-icon {
+        font-size: 16px;
+      }
+      .dash-main {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+      .nav-section {
+        display: none;
+      }
+      .nav-section.active {
+        display: block;
+      }
+      .card {
+        background: var(--white);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 28px;
+      }
+      .card-title {
+        font-family: Fraunces, serif;
+        font-size: 20px;
+        color: var(--primary);
+        margin-bottom: 6px;
+      }
+      .card-sub {
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 24px;
+        line-height: 1.6;
+      }
+      .stats-grid {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        padding: 30px;
+        background: var(--white);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        margin-bottom: 24px;
+      }
+      .stat-col {
+        text-align: center;
+      }
+      .stat-col h4 {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      .stat-col .stat-val {
+        font-weight: 800;
+        font-size: 32px;
+        color: var(--primary);
+      }
+      .stat-col .stat-val.green {
+        color: var(--emerald);
+      }
+      .stat-col .stat-val.orange {
+        color: var(--accent);
+      }
+      .stat-col .stat-val.indigo {
+        color: var(--indigo);
+      }
+      .empty-state {
+        background: var(--white);
+        border-radius: var(--radius);
+        padding: 60px 20px;
+        text-align: center;
+        box-shadow: var(--shadow);
+        border: 1px solid rgba(0, 0, 0, 0.03);
+      }
+      .empty-state h3 {
+        font-size: 18px;
+        color: var(--text);
+        margin-bottom: 8px;
+        font-weight: 700;
+      }
+      .empty-state p {
+        color: var(--muted);
+        font-size: 15px;
+        margin-bottom: 24px;
+      }
+      .empty-state a {
+        display: inline-block;
+        padding: 14px 28px;
+        background: var(--primary);
+        color: #fff;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 15px;
+        box-shadow: 0 4px 12px rgba(109, 40, 217, 0.25);
+      }
+      .bookings-grid {
+        display: grid;
+        gap: 20px;
+      }
+      .b-card {
+        background: var(--white);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        border-left: 4px solid transparent;
+        border: 1px solid rgba(0, 0, 0, 0.03);
+      }
+      .b-card.s-pending {
+        border-left-color: var(--accent);
+      }
+      .b-card.s-accepted {
+        border-left-color: var(--emerald);
+      }
+      .b-card.s-rejected {
+        border-left-color: #ef4444;
+      }
+      .b-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+      .b-mentor-info {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .b-mentor-av {
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        background: var(--secondary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        color: var(--primary);
+        font-size: 18px;
+        overflow: hidden;
+      }
+      .b-mentor-name {
+        font-family: Hind, sans-serif;
+        font-weight: 700;
+        font-size: 18px;
+        color: var(--text);
+      }
+      .s-rejected .b-status {
+        background: #fee2e2;
+        color: #991b1b;
+      }
+      .b-schedule {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        background: #f9fafb;
+        padding: 16px 20px;
+        border-radius: 14px;
+      }
+      .sch-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .sch-item span {
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .b-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 12px;
+        border-top: 1px dashed var(--border);
+      }
+      .b-id {
+        font-size: 13px;
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .meet-link-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 24px;
+        background: var(--emerald);
+        color: #fff;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 14px;
+        transition: all 0.2s;
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+      }
+      .meet-link-btn:hover {
+        background: #059669;
+        box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
+        transform: translateY(-1px);
+      }
+      .pending-txt {
+        font-size: 13px;
+        color: var(--muted);
+        font-style: italic;
+      }
+      @media (max-width: 768px) {
+        #loginWrap {
+          flex-direction: column;
+          padding: 10px;
+        }
+        .login-left {
+          display: none;
+        }
+        #dashWrap {
+          grid-template-columns: 1fr;
+        }
+        table {
+          display: block;
+          overflow-x: auto;
+          white-space: nowrap;
+          -webkit-overflow-scrolling: touch;
+        }
+        .b-header {
+          flex-direction: column;
+          gap: 12px;
+        }
+        .b-schedule {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 8px;
+        }
+        .b-footer {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 12px;
+        }
+        .stats-grid {
+          flex-wrap: wrap;
+          gap: 20px;
+        }
+        .stat-col {
+          min-width: 40%;
+        }
+        div[style*="grid-template-columns: 1fr 1fr 1fr"],
+        div[style*="grid-template-columns: 1fr 1fr"],
+        div[style*="grid-template-columns:1fr 1fr 1fr"],
+        div[style*="grid-template-columns:1fr 1fr"] {
+          grid-template-columns: 1fr !important;
+        }
+      }
+      .prof-input {
+        text-align: left;
+        border-radius: 8px;
+        background: #fff;
+        border: 1px solid var(--border);
+        padding: 12px 16px;
+        margin-bottom: 0;
+      }
+      .prof-input:focus {
+        background: #fff;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+      }
+      .prof-input:disabled {
+        background: 0 0 !important;
+        border: 1px solid transparent !important;
+        color: var(--text) !important;
+        padding: 0 !important;
+        font-weight: 500;
+        cursor: default;
+        box-shadow: none;
+        -webkit-text-fill-color: var(--text);
+      }
+      .prof-input:disabled#profEmail {
+        color: var(--muted) !important;
+        -webkit-text-fill-color: var(--muted);
+      }
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(14, 24, 48, 0.7);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 100;
+        opacity: 0;
+        transition: opacity 0.2s;
+        backdrop-filter: blur(4px);
+      }
+      .modal-overlay.active {
+        display: flex;
+        opacity: 1;
+      }
+      .modal-box {
+        background: #fff;
+        border-radius: var(--radius);
+        padding: 32px;
+        width: 100%;
+        max-width: 500px;
+        position: relative;
+        transform: scale(0.95);
+        transition: transform 0.2s;
+      }
+      .modal-overlay.active .modal-box {
+        transform: scale(1);
+      }
+      .star-rating {
+        transition: color 0.15s;
+      }
+      .star-rating:hover {
+        transform: scale(1.1);
+      }
+    </style>
+    <style>
+      @media (max-width: 768px) {
+        .mobile-menu-toggle {
+          display: flex !important;
+          background: none;
+          border: none;
+          cursor: pointer;
+          flex-direction: column;
+          gap: 5px;
+          padding: 5px;
+          z-index: 100;
+          margin-right: 10px;
+          -webkit-tap-highlight-color: transparent;
+        }
+        .mobile-menu-toggle span {
+          display: block;
+          width: 24px;
+          height: 2px;
+          background: white;
+          transition: all 0.3s ease;
+        }
+        .profile-sidebar {
+          position: fixed !important;
+          top: 70px;
+          left: -100%;
+          width: 280px;
+          height: calc(100vh - 70px);
+          background: #f8fafc;
+          z-index: 90;
+          padding: 20px;
+          overflow-y: auto;
+          transition: left 0.3s ease;
+          box-shadow: 4px 0 15px rgba(0, 0, 0, 0.1);
+          margin: 0;
+        }
+        .profile-sidebar.open {
+          left: 0 !important;
+        }
+        .mobile-menu-toggle.active span:first-child {
+          transform: translateY(7px) rotate(45deg);
+        }
+        .mobile-menu-toggle.active span:nth-child(2) {
+          opacity: 0;
+        }
+        .mobile-menu-toggle.active span:nth-child(3) {
+          transform: translateY(-7px) rotate(-45deg);
+        }
+      }
+      .mobile-menu-toggle {
+        display: none;
+      }
+      @media (max-width: 768px) {
+        #sec-bookings .card > div:first-child {
+          flex-direction: column !important;
+          gap: 16px;
+          align-items: stretch !important;
+          text-align: center;
+        }
+        #sec-bookings .card > div:first-child a.primary-btn {
+          width: 100% !important;
+        }
+        #sec-bookings .card > div:nth-child(2) {
+          flex-direction: column !important;
+          gap: 10px !important;
+        }
+        #sec-bookings .tab-btn {
+          width: 100% !important;
+          margin: 0 !important;
+        }
+      }
+    </style>
   </head>
-<body>
-
-<div class="topbar">
-  <div class="topbar-brand">
-    <a href="website.html" style="color:white; text-decoration:none;">UtsavPath Student</a>
-  </div>
-  <div class="topbar-right">
-    <a href="website.html" class="topbar-link">Home</a>
-  </div>
-</div>
-
-<!-- ── LOGIN WRAP ── -->
-<div id="loginWrap">
-  <div class="login-left">
-    <div class="login-graphic-content">
-      <h1>Your Future Starts Here.</h1>
-      <p>Connect with expert mentors, get personalized guidance, and achieve your academic and career goals with UtsavPath.</p>
-    </div>
-  </div>
-  <div class="login-right">
-    <div class="login-card">
-      <div class="login-icon">👨‍🎓</div>
-      
-      <div id="phoneStep">
-        <h1>Student Login</h1>
-        <p>Enter your registered email and password to access your dashboard.</p>
-        <input type="email" id="loginEmail" class="input-field" placeholder="Email Address">
-        <div style="position: relative; width: 100%; margin-bottom: 20px;">
-          <input type="password" id="loginPassword" class="input-field" placeholder="Password" style="margin-bottom: 0; padding-right: 45px; box-sizing: border-box; width: 100%;">
-          <span style="position: absolute; right: 16px; top: 50%; transform: translateY(-50%); cursor: pointer; font-size: 18px; user-select: none;" onclick="const pwd = document.getElementById('loginPassword'); if(pwd.type === 'password') { pwd.type = 'text'; this.textContent = '👁️‍🗨️'; } else { pwd.type = 'password'; this.textContent = '👁️'; }" title="Toggle Password Visibility">👁️</span>
-        </div>
-        
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; font-size: 14px; padding: 0 4px;">
-          <a href="student-register.html" style="color: var(--primary); font-weight: 600; text-decoration: none;">Create Account</a>
-          <a href="#" style="color: var(--muted); font-weight: 500; text-decoration: none;">Forgot Password?</a>
-        </div>
-
-        <button class="primary-btn" onclick="loginStudent()">Login</button>
-        <div id="loginMsg" style="margin-top:12px; font-size:14px; font-weight:600; color:var(--danger); display:none;"></div>
+  <body>
+    <div class="topbar">
+      <div class="topbar-brand">
+        <button
+          class="mobile-menu-toggle"
+          id="mobileMenuToggle"
+          aria-label="Toggle Menu"
+        >
+          <span></span><span></span><span></span></button
+        ><a href="website.html" style="color: #fff; text-decoration: none"
+          >UtsavPath Student</a
+        >
+      </div>
+      <div class="topbar-right">
+        <a href="website.html" class="topbar-link">Home</a>
       </div>
     </div>
-  </div>
-</div>
-
-<!-- ── DASHBOARD WRAP ── -->
-<div id="dashWrap">
-  
-  <!-- LEFT: Sidebar Navigation -->
-  <aside class="profile-sidebar">
-    <div class="student-card">
-      <div class="sc-avatar-wrap" onclick="document.getElementById('sidebarPhotoInput').click()">
-        <div class="sc-avatar" id="scAvatar">ST</div>
-        <div class="sc-avatar-overlay">📷</div>
-        <input type="file" id="sidebarPhotoInput" accept="image/*" style="display:none;" onchange="uploadProfilePhotoSidebar(this)">
-      </div>
-      <div class="sc-name" id="scName">Loading...</div>
-      <div class="sc-phone" id="scPhone">+91 XXXXX XXXXX</div>
-      <div class="sc-badge">🎓 UtsavPath Scholar</div>
-    </div>
-
-    <nav class="side-nav">
-      <button class="side-link active" onclick="switchNav('dashboard', this)"><span class="side-link-icon">🏠</span> Dashboard</button>
-      <button class="side-link" onclick="switchNav('bookings', this)"><span class="side-link-icon">📹</span> My Sessions</button>
-      <a class="side-link" href="mentors.html" style="text-decoration:none;"><span class="side-link-icon">📅</span> Book session</a>
-      <a class="side-link" href="mentors.html" style="text-decoration:none;"><span class="side-link-icon">👨‍🏫</span> Mentors</a>
-      <button class="side-link" onclick="switchNav('notes', this)"><span class="side-link-icon">📚</span> Notes</button>
-      <button class="side-link" onclick="switchNav('curriculum', this)"><span class="side-link-icon">🎓</span> Curriculum</button>
-      <button class="side-link" onclick="switchNav('profile', this)"><span class="side-link-icon">👤</span> My Profile</button>
-      <button class="side-link" onclick="switchNav('refer', this)"><span class="side-link-icon">🎁</span> Refer & Earn</button>
-      <button class="side-link" onclick="switchNav('level', this)"><span class="side-link-icon">📈</span> My Level</button>
-      <button class="side-link" onclick="switchNav('faqs', this)"><span class="side-link-icon">❓</span> FAQs</button>
-      <button class="side-link" onclick="logout()" style="color:#ef4444;"><span class="side-link-icon">🚪</span> Logout</button>
-    </nav>
-  </aside>
-
-  <!-- RIGHT: Main Content -->
-  <main class="dash-main">
-    
-    <!-- ══ DASHBOARD OVERVIEW ══ -->
-    <div id="sec-dashboard" class="nav-section active">
-      <div class="stats-grid">
-        <div class="stat-col"><h4>Total Sessions</h4><div class="stat-val" id="statTotal">0</div></div>
-        <div class="stat-col"><h4>Pending</h4><div class="stat-val orange" id="statPending">0</div></div>
-        <div class="stat-col"><h4>Confirmed</h4><div class="stat-val green" id="statUpcoming">0</div></div>
-      </div>
-      
-      <div class="card">
-        <div class="card-title">Welcome back!</div>
-        <div class="card-sub">Select an option from the sidebar to manage your student journey.</div>
-      </div>
-
-      <!-- SHARE SUCCESS STORY SECTION (Visible on Dashboard) -->
-      <div class="card" style="margin-top:40px;">
-        <div class="card-title">Share Your Success Story</div>
-        <div class="card-sub">Did our mentoring or scholarship help you? Share your journey to inspire other students!</div>
-        <div style="display:grid; gap:16px; margin-top: 20px;">
-          <div>
-            <label style="display:block; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:6px;">Profile Picture (Optional)</label>
-            <input type="file" id="storyPhoto" accept="image/*" class="input-field" style="text-align:left; padding:12px; margin-bottom:0; background:white;">
-          </div>
-          <div>
-            <label style="display:block; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:6px;">Video Story (Optional - Insta Reel Format)</label>
-            <input type="file" id="storyVideo" accept="video/*" class="input-field" style="text-align:left; padding:12px; margin-bottom:0; background:white;" onchange="previewReel(this)">
-            <video id="reelPreview" controls style="display:none; width: 100%; max-width: 240px; aspect-ratio: 9/16; object-fit: cover; border-radius: 12px; box-shadow: var(--shadow); margin-top: 10px; background: #000;"></video>
-          </div>
-          <div>
-            <label style="display:block; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:6px;">Your Name</label>
-            <input type="text" id="storyName" class="input-field" placeholder="e.g. Rahul Kumar" style="text-align:left; padding:12px; margin-bottom:0;">
-          </div>
-          <div>
-            <label style="display:block; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:6px;">Student Details (Class/Location)</label>
-            <input type="text" id="storyDetails" class="input-field" placeholder="e.g. Class 12 • Varanasi" style="text-align:left; padding:12px; margin-bottom:0;">
-          </div>
-          <div>
-            <label style="display:block; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:6px;">Achievement Highlight</label>
-            <input type="text" id="storyAchievement" class="input-field" placeholder="e.g. Secured Top CUET Choice" style="text-align:left; padding:12px; margin-bottom:0;">
-          </div>
-          <div>
-            <label style="display:block; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:6px;">Your Story</label>
-            <textarea id="storyText" class="input-field" rows="4" placeholder="How did UtsavPath help you?" style="text-align:left; padding:12px; resize:vertical; border-radius:12px; margin-bottom:0;"></textarea>
-          </div>
-          <button class="primary-btn" id="storySubmitBtn" onclick="submitStory()" style="max-width:200px;">Submit Story</button>
-        </div>
-        <div id="storyMsg" style="margin-top:12px; font-size:14px; font-weight:600; color:var(--emerald); display:none;">✅ Story submitted successfully! It will appear on the homepage once approved.</div>
-      </div>
-    </div>
-
-    <!-- ══ MY BOOKINGS ══ -->
-    <div id="sec-bookings" class="nav-section">
-      <div class="card" style="margin-bottom:24px; padding:20px 28px;">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <div>
-            <div class="card-title" style="margin-bottom:0;">My Sessions</div>
-            <div class="card-sub" style="margin-bottom:0;">Track your mentoring requests and join your confirmed Google Meet sessions.</div>
-          </div>
-          <a href="mentors.html" class="primary-btn" style="width:auto; padding:10px 20px; text-decoration:none;">Find a Mentor</a>
-        </div>
-        <div style="margin-top: 20px; display: flex; gap: 10px; border-top: 1px solid var(--border); padding-top: 16px;">
-          <button class="tab-btn active" id="t-upcoming" onclick="filterBookings('upcoming')" style="padding: 8px 16px; border: 1px solid var(--primary); border-radius: 999px; background: var(--primary); color: white; cursor: pointer; font-weight: 600;">Upcoming Sessions</button>
-          <button class="tab-btn" id="t-history" onclick="filterBookings('history')" style="padding: 8px 16px; border: 1px solid var(--border); border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; font-weight: 600;">Session History</button>
+    <div id="loginWrap">
+      <div class="login-left">
+        <div class="login-graphic-content">
+          <h1>Your Future Starts Here.</h1>
+          <p>
+            Connect with expert mentors, get personalized guidance, and achieve
+            your academic and career goals with UtsavPath.
+          </p>
         </div>
       </div>
-      <div id="bookingsList" class="bookings-grid"></div>
-    </div>
+      <div class="login-right">
+        <div class="login-card">
+          <div class="login-icon">👨‍🎓</div>
+          <h1 style="font-size:26px;margin-bottom:6px;">Student Login</h1>
+          <p style="color:var(--muted);font-size:14px;margin-bottom:20px;">Access your UtsavPath dashboard</p>
 
-    <!-- ══ PLACEHOLDERS FOR NEW SECTIONS ══ -->
-    <div id="sec-notes" class="nav-section"><div class="card"><div class="card-title">Notes</div><div class="card-sub">Access your learning materials and downloadable notes here.</div></div></div>
-    <div id="sec-curriculum" class="nav-section"><div class="card"><div class="card-title">Curriculum</div><div class="card-sub">View your course structure and academic curriculum.</div></div></div>
-    <div id="sec-profile" class="nav-section">
-      <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-          <div>
-            <div class="card-title">My Profile</div>
-            <div class="card-sub">Manage your personal details and academic info.</div>
-          </div>
-          <button class="primary-btn" id="profEditBtn" onclick="toggleEditProfile()" style="max-width: 120px; padding: 8px 16px; font-size: 14px;">Edit Profile</button>
-        </div>
-        
-        <div style="margin-top: 24px;">
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-            <div class="form-group"><label class="form-label">Full Name</label><input type="text" id="profName" class="input-field prof-input" disabled></div>
-            <div class="form-group"><label class="form-label">Email</label><input type="text" id="profEmail" class="input-field prof-input" disabled style="background:#f3f4f6;"></div>
-            <div class="form-group"><label class="form-label">Phone Number</label><input type="text" id="profPhone" class="input-field prof-input" disabled></div>
-            <div class="form-group"><label class="form-label">Gender</label>
-              <select id="profGender" class="input-field prof-input" disabled>
-                <option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option>
-              </select>
+          
+          <div id="loginTabOtp">
+            <!-- Step 1: Enter Phone -->
+            <div id="otpStep1">
+              <div style="position:relative;margin-bottom:8px;">
+                <span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:600;font-size:15px;pointer-events:none;">+91</span>
+                <input
+                  type="tel"
+                  id="loginPhone"
+                  class="input-field"
+                  placeholder="10-digit mobile number"
+                  maxlength="10"
+                  inputmode="numeric"
+                  style="padding-left:48px;"
+                  onkeydown="if(event.key==='Enter') sendOtp()"
+                />
+              </div>
+              <p style="font-size:12px;color:var(--muted);margin-bottom:20px;">OTP will be sent to your registered mobile number.</p>
+              <button class="primary-btn" id="sendOtpBtn" onclick="sendOtp()">Send OTP →</button>
             </div>
-            <div class="form-group"><label class="form-label">Class Level</label><input type="text" id="profClass" class="input-field prof-input" disabled></div>
-            <div class="form-group"><label class="form-label">School / College</label><input type="text" id="profSchool" class="input-field prof-input" disabled></div>
-            <div class="form-group"><label class="form-label">Board / University</label><input type="text" id="profBoard" class="input-field prof-input" disabled></div>
-            <div class="form-group"><label class="form-label">City</label><input type="text" id="profCity" class="input-field prof-input" disabled></div>
-            <div class="form-group"><label class="form-label">Parent Name</label><input type="text" id="profParentName" class="input-field prof-input" disabled></div>
-            <div class="form-group"><label class="form-label">Parent Phone</label><input type="text" id="profParentPhone" class="input-field prof-input" disabled></div>
+
+            <!-- Step 2: Enter OTP -->
+            <div id="otpStep2" style="display:none;">
+              <div style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:13px;color:#15803d;">
+                ✅ OTP sent! Check your SMS. Valid for 5 minutes.
+              </div>
+              <div class="otp-inputs" style="display: flex; gap: 8px; justify-content: space-between; margin-bottom: 20px;">
+                <input class="otp-digit" maxlength="1" inputmode="numeric" id="d1" onkeyup="moveNext(this, 'd2')" style="width: 45px; height: 50px; text-align: center; font-size: 20px; font-weight: 700; border-radius: 8px; border: 1.5px solid var(--border);">
+                <input class="otp-digit" maxlength="1" inputmode="numeric" id="d2" onkeyup="moveNext(this, 'd3')" style="width: 45px; height: 50px; text-align: center; font-size: 20px; font-weight: 700; border-radius: 8px; border: 1.5px solid var(--border);">
+                <input class="otp-digit" maxlength="1" inputmode="numeric" id="d3" onkeyup="moveNext(this, 'd4')" style="width: 45px; height: 50px; text-align: center; font-size: 20px; font-weight: 700; border-radius: 8px; border: 1.5px solid var(--border);">
+                <input class="otp-digit" maxlength="1" inputmode="numeric" id="d4" onkeyup="moveNext(this, 'd5')" style="width: 45px; height: 50px; text-align: center; font-size: 20px; font-weight: 700; border-radius: 8px; border: 1.5px solid var(--border);">
+                <input class="otp-digit" maxlength="1" inputmode="numeric" id="d5" onkeyup="moveNext(this, 'd6')" style="width: 45px; height: 50px; text-align: center; font-size: 20px; font-weight: 700; border-radius: 8px; border: 1.5px solid var(--border);">
+                <input class="otp-digit" maxlength="1" inputmode="numeric" id="d6" onkeyup="if(event.key==='Enter'){verifyOtp();}else{moveNext(this, null);}" style="width: 45px; height: 50px; text-align: center; font-size: 20px; font-weight: 700; border-radius: 8px; border: 1.5px solid var(--border);">
+              </div>
+              <button class="primary-btn" id="verifyOtpBtn" onclick="verifyOtp()" style="margin-top:16px;">Verify & Login →</button>
+              <button id="resendOtpBtn" disabled onclick="resendOtp()" style="width:100%;margin-top:10px;padding:10px;background:none;border:1.5px solid var(--border);border-radius:8px;cursor:not-allowed;font-size:13px;font-weight:600;color:var(--muted);">Resend OTP in <span id="resendTimer">30</span>s</button>
+            </div>
+
+            <div style="text-align:center;margin-top:16px;font-size:14px;">
+              <a href="student-register.html" style="color:var(--primary);font-weight:600;text-decoration:none;">Don't have an account? Register</a>
+            </div>
           </div>
-          <div style="margin-top: 24px;">
-            <button class="primary-btn" id="profSaveBtn" onclick="updateProfileDetails()" style="max-width: 200px; display: none;">Save Changes</button>
-            <button class="tab-btn" id="profCancelBtn" onclick="cancelEditProfile()" style="padding: 12px 24px; border: 1px solid var(--border); border-radius: var(--radius); background: transparent; color: var(--text); cursor: pointer; font-weight: 600; display: none; margin-left: 12px;">Cancel</button>
-            <div id="profSaveMsg" style="font-size:14px;font-weight:600;margin-top:12px;display:none;"></div>
-          </div>
+
+          <!-- Shared message area -->
+          <div
+            id="loginMsg"
+            style="margin-top:12px;font-size:14px;font-weight:600;color:#dc3545;display:none;padding:10px 14px;background:rgba(220,53,69,.08);border-radius:8px;"
+          ></div>
         </div>
       </div>
+
     </div>
-    <div id="sec-refer" class="nav-section"><div class="card"><div class="card-title">Refer & Earn</div><div class="card-sub">Invite your friends and earn rewards.</div></div></div>
-    <div id="sec-level" class="nav-section"><div class="card"><div class="card-title">My Level</div><div class="card-sub">Track your progress and current academic level.</div></div></div>
-    <div id="sec-faqs" class="nav-section"><div class="card"><div class="card-title">FAQs</div><div class="card-sub">Find answers to commonly asked questions.</div></div></div>
+    <div id="dashWrap" style="display: none">
+      <aside class="profile-sidebar">
+        <div class="student-card">
+          <div
+            class="sc-avatar-wrap"
+            onclick="document.getElementById('sidebarPhotoInput').click()"
+          >
+            <div class="sc-avatar" id="scAvatar">ST</div>
+            <div class="sc-avatar-overlay">📷</div>
+            <input
+              type="file"
+              id="sidebarPhotoInput"
+              accept="image/*"
+              style="display: none"
+              onchange="uploadProfilePhotoSidebar(this)"
+            />
+          </div>
+          <div class="sc-name" id="scName">Loading...</div>
+          <div class="sc-phone" id="scPhone">+91 XXXXX XXXXX</div>
+          <div class="sc-badge">🎓 UtsavPath Scholar</div>
+        </div>
+        <nav class="side-nav">
+          <button
+            class="side-link active"
+            onclick="switchNav('dashboard', this)"
+          >
+            <span class="side-link-icon">🏠</span> Dashboard
+          </button>
+          <a class="side-link" href="mentors.html" style="text-decoration: none"
+            ><span class="side-link-icon">📅</span> Book session</a
+          >
+          <a class="side-link" href="mentors.html" style="text-decoration: none"
+            ><span class="side-link-icon">👨‍🏫</span> Mentors</a
+          >
+          <button class="side-link" onclick="switchNav('notes', this)">
+            <span class="side-link-icon">📚</span> Notes
+          </button>
+          <button class="side-link" onclick="switchNav('profile', this)">
+            <span class="side-link-icon">👤</span> My Profile
+          </button>
+          <button class="side-link" onclick="switchNav('refer', this)">
+            <span class="side-link-icon">🎁</span> Refer & Earn
+          </button>
+          <button class="side-link" onclick="switchNav('topper', this)">
+            <span class="side-link-icon">🏆</span> Apply for Topper
+          </button>
+          <button class="side-link" onclick="switchNav('story', this)">
+            <span class="side-link-icon">📝</span> Share Success Story
+          </button>
+          <button class="side-link" onclick="logout()" style="color: #ef4444">
+            <span class="side-link-icon">🚪</span> Logout
+          </button>
+        </nav>
+      </aside>
+      <main class="dash-main">
+        <div id="sec-dashboard" class="nav-section active">
+          <div class="stats-grid">
+            <div class="stat-col">
+              <h4>Total Sessions</h4>
+              <div class="stat-val" id="statTotal">0</div>
+            </div>
+            <div class="stat-col">
+              <h4>Pending</h4>
+              <div class="stat-val orange" id="statPending">0</div>
+            </div>
+            <div class="stat-col">
+              <h4>Confirmed</h4>
+              <div class="stat-val green" id="statUpcoming">0</div>
+            </div>
+            <div class="stat-col">
+              <h4>Completed</h4>
+              <div class="stat-val indigo" id="statCompleted">0</div>
+            </div>
+          </div>
+          <div class="card" style="margin-bottom: 24px">
+            <div class="card-title">Welcome back!</div>
+            <div class="card-sub">
+              Select an option from the sidebar to manage your student journey.
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom: 24px; padding: 20px 28px">
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+              "
+            >
+              <div>
+                <div class="card-title" style="margin-bottom: 0">
+                  My Sessions
+                </div>
+                <div class="card-sub" style="margin-bottom: 0">
+                  Track your mentoring requests and join your confirmed Google
+                  Meet sessions.
+                </div>
+              </div>
+              <a
+                href="mentors.html"
+                class="primary-btn"
+                style="width: auto; padding: 10px 20px; text-decoration: none"
+                >Find a Mentor</a
+              >
+            </div>
+            <div
+              style="
+                margin-top: 20px;
+                display: flex;
+                gap: 10px;
+                border-top: 1px solid var(--border);
+                padding-top: 16px;
+              "
+            >
+              <button
+                class="tab-btn active"
+                id="t-upcoming"
+                onclick="filterBookings('upcoming')"
+                style="
+                  padding: 8px 16px;
+                  border: 1px solid var(--primary);
+                  border-radius: 999px;
+                  background: var(--primary);
+                  color: #fff;
+                  cursor: pointer;
+                  font-weight: 600;
+                "
+              >
+                Upcoming Sessions
+              </button>
+              <button
+                class="tab-btn"
+                id="t-history"
+                onclick="filterBookings('history')"
+                style="
+                  padding: 8px 16px;
+                  border: 1px solid var(--border);
+                  border-radius: 999px;
+                  background: 0 0;
+                  color: var(--muted);
+                  cursor: pointer;
+                  font-weight: 600;
+                "
+              >
+                Session History
+              </button>
+            </div>
+          </div>
+          <div id="bookingsList" class="bookings-grid"></div>
+        </div>
+        <div id="sec-notes" class="nav-section">
+          <div class="card" style="margin-bottom: 24px">
+            <div class="card-title">Session Notes & Feedback History</div>
+            <div class="card-sub">
+              Review feedback, guidance notes, and ratings provided by your
+              mentors from past sessions.
+            </div>
+          </div>
+          <div id="sessionNotesHistoryList" class="bookings-grid"></div>
+        </div>
+        <div id="sec-profile" class="nav-section">
+          <div class="card" style="padding: 32px; position: relative">
+            <div
+              style="
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 6px;
+                background: linear-gradient(90deg, var(--primary), #3b82f6);
+                border-radius: var(--radius) var(--radius) 0 0;
+              "
+            ></div>
+            <div style="margin-top: 12px">
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  margin-bottom: 24px;
+                  padding-bottom: 12px;
+                  border-bottom: 1px solid var(--border);
+                "
+              >
+                <h2
+                  style="
+                    font-size: 20px;
+                    font-weight: 700;
+                    color: var(--text);
+                    margin: 0;
+                  "
+                >
+                  My Profile
+                </h2>
+                <button
+                  class="primary-btn"
+                  id="profEditBtn"
+                  onclick="toggleEditProfile()"
+                  style="
+                    width: auto;
+                    padding: 8px 16px;
+                    font-size: 14px;
+                    font-weight: 600;
+                    border-radius: 8px;
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 6px;
+                    cursor: pointer;
+                    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.15);
+                  "
+                >
+                  ✏️ Edit Profile
+                </button>
+              </div>
+              <div
+                style="
+                  margin-bottom: 24px;
+                  padding-bottom: 12px;
+                  border-bottom: 1px solid var(--border);
+                "
+              >
+                <h3
+                  style="
+                    font-size: 18px;
+                    color: var(--text);
+                    margin: 0;
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                  "
+                >
+                  <span
+                    style="
+                      background: rgba(37, 99, 235, 0.1);
+                      padding: 6px;
+                      border-radius: 6px;
+                      color: var(--primary);
+                    "
+                    >📝</span
+                  >
+                  Personal Information
+                </h3>
+              </div>
+              <div
+                style="
+                  display: grid;
+                  grid-template-columns: 1fr 1fr;
+                  gap: 24px;
+                  margin-bottom: 32px;
+                "
+              >
+                <div class="form-group">
+                  <label
+                    class="form-label"
+                    style="font-weight: 600; color: var(--text)"
+                    >Full Name</label
+                  ><input
+                    id="profName"
+                    class="input-field prof-input"
+                    disabled="disabled"
+                  />
+                </div>
+                <div class="form-group">
+                  <label
+                    class="form-label"
+                    style="font-weight: 600; color: var(--text)"
+                    >Email</label
+                  ><input
+                    id="profEmail"
+                    class="input-field prof-input"
+                    disabled="disabled"
+                    style="
+                      background: #f1f5f9;
+                      cursor: not-allowed;
+                      color: #64748b;
+                    "
+                  />
+                </div>
+                <div class="form-group">
+                  <label
+                    class="form-label"
+                    style="font-weight: 600; color: var(--text)"
+                    >Phone Number</label
+                  ><input
+                    id="profPhone"
+                    class="input-field prof-input"
+                    disabled="disabled"
+                  />
+                </div>
+                <div class="form-group">
+                  <label
+                    class="form-label"
+                    style="font-weight: 600; color: var(--text)"
+                    >Gender</label
+                  >
+                  <select
+                    id="profGender"
+                    class="input-field prof-input"
+                    disabled="disabled"
+                  >
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+              <div
+                style="
+                  margin-bottom: 24px;
+                  padding-bottom: 12px;
+                  border-bottom: 1px solid var(--border);
+                "
+              >
+                <h3
+                  style="
+                    font-size: 18px;
+                    color: var(--text);
+                    margin: 0;
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                  "
+                >
+                  <span
+                    style="
+                      background: rgba(37, 99, 235, 0.1);
+                      padding: 6px;
+                      border-radius: 6px;
+                      color: var(--primary);
+                    "
+                    >🎓</span
+                  >
+                  Academic Details
+                </h3>
+              </div>
+              <div
+                style="
+                  display: grid;
+                  grid-template-columns: 1fr 1fr;
+                  gap: 24px;
+                  margin-bottom: 32px;
+                "
+              >
+                <div class="form-group">
+                  <label
+                    class="form-label"
+                    style="font-weight: 600; color: var(--text)"
+                    >Class Level</label
+                  ><input
+                    id="profClass"
+                    class="input-field prof-input"
+                    disabled="disabled"
+                  />
+                </div>
+                <div class="form-group">
+                  <label
+                    class="form-label"
+                    style="font-weight: 600; color: var(--text)"
+                    >School / College</label
+                  ><input
+                    id="profSchool"
+                    class="input-field prof-input"
+                    disabled="disabled"
+                  />
+                </div>
+                <div class="form-group">
+                  <label
+                    class="form-label"
+                    style="font-weight: 600; color: var(--text)"
+                    >Board / University</label
+                  ><input
+                    id="profBoard"
+                    class="input-field prof-input"
+                    disabled="disabled"
+                  />
+                </div>
+                <div class="form-group">
+                  <label
+                    class="form-label"
+                    style="font-weight: 600; color: var(--text)"
+                    >City</label
+                  ><input
+                    id="profCity"
+                    class="input-field prof-input"
+                    disabled="disabled"
+                  />
+                </div>
+              </div>
+              <div
+                style="
+                  margin-bottom: 24px;
+                  padding-bottom: 12px;
+                  border-bottom: 1px solid var(--border);
+                "
+              >
+                <h3
+                  style="
+                    font-size: 18px;
+                    color: var(--text);
+                    margin: 0;
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                  "
+                >
+                  <span
+                    style="
+                      background: rgba(37, 99, 235, 0.1);
+                      padding: 6px;
+                      border-radius: 6px;
+                      color: var(--primary);
+                    "
+                    >👨‍👩‍👧</span
+                  >
+                  Parent / Guardian
+                </h3>
+              </div>
+              <div
+                style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px"
+              >
+                <div class="form-group">
+                  <label
+                    class="form-label"
+                    style="font-weight: 600; color: var(--text)"
+                    >Parent Name</label
+                  ><input
+                    id="profParentName"
+                    class="input-field prof-input"
+                    disabled="disabled"
+                  />
+                </div>
+                <div class="form-group">
+                  <label
+                    class="form-label"
+                    style="font-weight: 600; color: var(--text)"
+                    >Parent Phone</label
+                  ><input
+                    id="profParentPhone"
+                    class="input-field prof-input"
+                    disabled="disabled"
+                  />
+                </div>
+              </div>
+              <div
+                style="
+                  margin-top: 32px;
+                  display: flex;
+                  gap: 16px;
+                  align-items: center;
+                "
+              >
+                <button
+                  class="primary-btn"
+                  id="profSaveBtn"
+                  onclick="updateProfileDetails()"
+                  style="
+                    padding: 12px 28px;
+                    font-size: 16px;
+                    font-weight: 600;
+                    border-radius: 8px;
+                    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+                    transition: all 0.2s;
+                    display: none;
+                  "
+                >
+                  💾 Save Changes
+                </button>
+                <button
+                  class="tab-btn"
+                  id="profCancelBtn"
+                  onclick="cancelEditProfile()"
+                  style="
+                    padding: 12px 28px;
+                    font-size: 16px;
+                    border: 2px solid #e2e8f0;
+                    border-radius: 8px;
+                    background: #fff;
+                    color: #64748b;
+                    cursor: pointer;
+                    font-weight: 600;
+                    transition: all 0.2s;
+                    display: none;
+                  "
+                >
+                  Cancel
+                </button>
+                <div
+                  id="profSaveMsg"
+                  style="
+                    font-size: 14px;
+                    font-weight: 600;
+                    padding: 8px 16px;
+                    border-radius: 6px;
+                    display: none;
+                  "
+                ></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="sec-refer" class="nav-section">
+          <div
+            class="card"
+            style="padding: 32px; position: relative; margin-bottom: 24px"
+          >
+            <div
+              style="
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 6px;
+                background: linear-gradient(90deg, #25d366, #128c7e);
+                border-radius: var(--radius) var(--radius) 0 0;
+              "
+            ></div>
+            <div
+              class="card-title"
+              style="
+                font-size: 24px;
+                margin-bottom: 8px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+              "
+            >
+              <span>🎁</span> Refer UtsavPath
+            </div>
+            <div
+              class="card-sub"
+              style="
+                font-size: 15px;
+                color: var(--muted);
+                margin-bottom: 24px;
+                line-height: 1.6;
+              "
+            >
+              Help your classmates and friends get expert career guidance, CUET
+              preparation resources, and up-to-date college admission notices.
+              Invite them to register with UtsavPath today.
+            </div>
+            <div
+              style="
+                background: #f8fafc;
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                padding: 20px;
+                margin-bottom: 24px;
+                position: relative;
+              "
+            >
+              <div
+                style="
+                  font-size: 12px;
+                  font-weight: 700;
+                  color: var(--primary);
+                  text-transform: uppercase;
+                  margin-bottom: 10px;
+                  letter-spacing: 0.05em;
+                "
+              >
+                Message Preview
+              </div>
+              <p
+                id="referralMsgText"
+                style="
+                  font-size: 15px;
+                  color: var(--text);
+                  line-height: 1.6;
+                  margin: 0;
+                  font-style: italic;
+                  white-space: pre-wrap;
+                "
+              ></p>
+            </div>
+            <div
+              style="
+                display: flex;
+                gap: 16px;
+                flex-wrap: wrap;
+                align-items: center;
+              "
+            >
+              <button
+                onclick="shareReferralWhatsApp()"
+                style="
+                  background: #25d366;
+                  color: #fff;
+                  border: none;
+                  padding: 14px 28px;
+                  border-radius: 8px;
+                  font-size: 16px;
+                  font-weight: 700;
+                  cursor: pointer;
+                  display: inline-flex;
+                  align-items: center;
+                  gap: 10px;
+                  transition: transform 0.2s;
+                  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+                "
+                onmouseover="this.style.transform = 'translateY(-2px)'"
+                onmouseout="this.style.transform = 'translateY(0)'"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  fill="currentColor"
+                  viewBox="0 0 16 16"
+                >
+                  <path
+                    d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.977h.004c4.368 0 7.927-3.56 7.93-7.93a7.897 7.897 0 0 0-2.33-5.619zM9.067 12.448c-.166.049-.52.263-.753.362-.233.1-.79.29-1.285-.102a10.845 10.845 0 0 1-3.238-3.13c-.356-.552-.307-1.157-.06-1.397.067-.067.188-.127.287-.197.102-.07.2-.178.264-.263.064-.085.078-.182.039-.29-.039-.109-.344-.833-.473-1.144-.124-.303-.254-.254-.373-.254-.117-.005-.251-.005-.383-.005a.8.8 0 0 0-.58.264c-.234.256-.89.864-.89 2.11 0 1.248.908 2.454 1.034 2.624.127.17 1.782 2.723 4.316 3.816.603.26 1.074.415 1.44.532.607.19 1.159.164 1.597.1.488-.071 1.5-.612 1.711-1.204.212-.592.212-1.1.149-1.205-.064-.108-.233-.163-.496-.296z"
+                  />
+                </svg>
+                Share on WhatsApp
+              </button>
+              <button
+                onclick="copyReferralText()"
+                style="
+                  background: #fff;
+                  color: var(--muted);
+                  border: 2px solid var(--border);
+                  padding: 12px 24px;
+                  border-radius: 8px;
+                  font-size: 15px;
+                  font-weight: 600;
+                  cursor: pointer;
+                  display: inline-flex;
+                  align-items: center;
+                  gap: 8px;
+                  transition: all 0.2s;
+                "
+                onmouseover="this.style.background = '#F8FAFC'"
+                onmouseout="this.style.background = 'white'"
+              >
+                📋 Copy Message
+              </button>
+              <span
+                id="referralCopyMsg"
+                style="
+                  font-size: 14px;
+                  font-weight: 600;
+                  color: var(--emerald);
+                  display: none;
+                "
+                >✅ Message copied!</span
+              >
+            </div>
+          </div>
+          <div class="card" style="padding: 24px 28px">
+            <div
+              style="
+                font-size: 16px;
+                font-weight: 700;
+                color: var(--primary);
+                margin-bottom: 16px;
+              "
+            >
+              How It Works
+            </div>
+            <div
+              style="
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 20px;
+              "
+            >
+              <div style="display: flex; gap: 12px; align-items: flex-start">
+                <div
+                  style="
+                    background: var(--secondary);
+                    color: var(--primary);
+                    font-size: 16px;
+                    font-weight: 700;
+                    width: 32px;
+                    height: 32px;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-shrink: 0;
+                  "
+                >
+                  1
+                </div>
+                <div>
+                  <div
+                    style="
+                      font-size: 14px;
+                      font-weight: 700;
+                      margin-bottom: 4px;
+                    "
+                  >
+                    Share the Link
+                  </div>
+                  <div
+                    style="
+                      font-size: 13px;
+                      color: var(--muted);
+                      line-height: 1.4;
+                    "
+                  >
+                    Send the invite message to your friends or class groups on
+                    WhatsApp.
+                  </div>
+                </div>
+              </div>
+              <div style="display: flex; gap: 12px; align-items: flex-start">
+                <div
+                  style="
+                    background: var(--secondary);
+                    color: var(--primary);
+                    font-size: 16px;
+                    font-weight: 700;
+                    width: 32px;
+                    height: 32px;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-shrink: 0;
+                  "
+                >
+                  2
+                </div>
+                <div>
+                  <div
+                    style="
+                      font-size: 14px;
+                      font-weight: 700;
+                      margin-bottom: 4px;
+                    "
+                  >
+                    They Register
+                  </div>
+                  <div
+                    style="
+                      font-size: 13px;
+                      color: var(--muted);
+                      line-height: 1.4;
+                    "
+                  >
+                    Your friends sign up using your link for free admission and
+                    career mentoring.
+                  </div>
+                </div>
+              </div>
+              <div style="display: flex; gap: 12px; align-items: flex-start">
+                <div
+                  style="
+                    background: var(--secondary);
+                    color: var(--primary);
+                    font-size: 16px;
+                    font-weight: 700;
+                    width: 32px;
+                    height: 32px;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-shrink: 0;
+                  "
+                >
+                  3
+                </div>
+                <div>
+                  <div
+                    style="
+                      font-size: 14px;
+                      font-weight: 700;
+                      margin-bottom: 4px;
+                    "
+                  >
+                    Get Guidance
+                  </div>
+                  <div
+                    style="
+                      font-size: 13px;
+                      color: var(--muted);
+                      line-height: 1.4;
+                    "
+                  >
+                    They get paired with verified mentors to start planning
+                    their future!
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="sec-topper" class="nav-section">
+          <div class="card" style="margin-bottom: 24px">
+            <div class="card-title">Apply for Topper Story</div>
+            <div class="card-sub">
+              Are you a topper? Submit your details here to be featured in the
+              Hall of Fame.
+            </div>
+
+            <form
+              id="topperForm"
+              style="display: grid; gap: 16px; margin-top: 20px"
+              onsubmit="submitTopperApplication(event)"
+            >
+              <div>
+                <label
+                  style="
+                    display: block;
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: var(--muted);
+                    margin-bottom: 6px;
+                  "
+                  >Your Name *</label
+                >
+                <input
+                  id="tpName"
+                  class="input-field"
+                  required
+                  placeholder="e.g. Rahul Kumar"
+                  style="padding: 12px; margin-bottom: 0"
+                />
+              </div>
+              <div
+                style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px"
+              >
+                <div>
+                  <label
+                    style="
+                      display: block;
+                      font-size: 12px;
+                      font-weight: 600;
+                      color: var(--muted);
+                      margin-bottom: 6px;
+                    "
+                    >Category *</label
+                  >
+                  <select
+                    id="tpCategory"
+                    class="input-field"
+                    required
+                    style="padding: 12px; margin-bottom: 0"
+                  >
+                    <option value="">Select Category</option>
+                    <option value="Uttar Pradesh State Topper">
+                      State Topper
+                    </option>
+                    <option value="District Topper">District Topper</option>
+                    <option value="College/School Topper">
+                      College/School Topper
+                    </option>
+                    <option value="Subject Excellence">
+                      Subject Excellence
+                    </option>
+                  </select>
+                </div>
+                <div>
+                  <label
+                    style="
+                      display: block;
+                      font-size: 12px;
+                      font-weight: 600;
+                      color: var(--muted);
+                      margin-bottom: 6px;
+                    "
+                    >Score/Percentage *</label
+                  >
+                  <input
+                    id="tpPercentage"
+                    class="input-field"
+                    required
+                    placeholder="e.g. 98%"
+                    style="padding: 12px; margin-bottom: 0"
+                  />
+                </div>
+              </div>
+
+              <div
+                style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px"
+              >
+                <div>
+                  <label
+                    style="
+                      display: block;
+                      font-size: 12px;
+                      font-weight: 600;
+                      color: var(--muted);
+                      margin-bottom: 6px;
+                    "
+                    >State</label
+                  >
+                  <input
+                    id="tpState"
+                    class="input-field"
+                    placeholder="e.g. Uttar Pradesh"
+                    style="padding: 12px; margin-bottom: 0"
+                  />
+                </div>
+                <div>
+                  <label
+                    style="
+                      display: block;
+                      font-size: 12px;
+                      font-weight: 600;
+                      color: var(--muted);
+                      margin-bottom: 6px;
+                    "
+                    >District</label
+                  >
+                  <input
+                    id="tpDistrict"
+                    class="input-field"
+                    placeholder="e.g. Varanasi"
+                    style="padding: 12px; margin-bottom: 0"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label
+                  style="
+                    display: block;
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: var(--muted);
+                    margin-bottom: 6px;
+                  "
+                  >School/College *</label
+                >
+                <input
+                  id="tpCollege"
+                  class="input-field"
+                  required
+                  placeholder="e.g. DPS Varanasi"
+                  style="padding: 12px; margin-bottom: 0"
+                />
+              </div>
+
+              <div
+                style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px"
+              >
+                <div>
+                  <label
+                    style="
+                      display: block;
+                      font-size: 12px;
+                      font-weight: 600;
+                      color: var(--muted);
+                      margin-bottom: 6px;
+                    "
+                    >Course/Class</label
+                  >
+                  <input
+                    id="tpClass"
+                    class="input-field"
+                    placeholder="e.g. Class 12 Science"
+                    style="padding: 12px; margin-bottom: 0"
+                  />
+                </div>
+                <div>
+                  <label
+                    style="
+                      display: block;
+                      font-size: 12px;
+                      font-weight: 600;
+                      color: var(--muted);
+                      margin-bottom: 6px;
+                    "
+                    >Department</label
+                  >
+                  <input
+                    id="tpDepartment"
+                    class="input-field"
+                    placeholder="e.g. PCM"
+                    style="padding: 12px; margin-bottom: 0"
+                  />
+                </div>
+              </div>
+
+              <div
+                style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px"
+              >
+                <div>
+                  <label
+                    style="
+                      display: block;
+                      font-size: 12px;
+                      font-weight: 600;
+                      color: var(--muted);
+                      margin-bottom: 6px;
+                    "
+                    >Batch/Year</label
+                  >
+                  <input
+                    id="tpBatch"
+                    class="input-field"
+                    placeholder="e.g. 2023-2024"
+                    style="padding: 12px; margin-bottom: 0"
+                  />
+                </div>
+                <div>
+                  <label
+                    style="
+                      display: block;
+                      font-size: 12px;
+                      font-weight: 600;
+                      color: var(--muted);
+                      margin-bottom: 6px;
+                    "
+                    >Location</label
+                  >
+                  <input
+                    id="tpLocation"
+                    class="input-field"
+                    placeholder="e.g. Varanasi, UP"
+                    style="padding: 12px; margin-bottom: 0"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label
+                  style="
+                    display: block;
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: var(--muted);
+                    margin-bottom: 6px;
+                  "
+                  >Key Achievements</label
+                >
+                <input
+                  id="tpAchievements"
+                  class="input-field"
+                  placeholder="e.g. Gold Medalist in Science Olympiad"
+                  style="padding: 12px; margin-bottom: 0"
+                />
+              </div>
+
+              <div>
+                <label
+                  style="
+                    display: block;
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: var(--muted);
+                    margin-bottom: 6px;
+                  "
+                  >LinkedIn URL</label
+                >
+                <input
+                  id="tpLinkedIn"
+                  type="url"
+                  class="input-field"
+                  placeholder="e.g. https://linkedin.com/in/rahul"
+                  style="padding: 12px; margin-bottom: 0"
+                />
+              </div>
+
+              <div>
+                <label
+                  style="
+                    display: block;
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: var(--muted);
+                    margin-bottom: 6px;
+                  "
+                  >Testimonial (How did we help?)</label
+                >
+                <textarea
+                  id="tpTestimonial"
+                  class="input-field"
+                  rows="3"
+                  style="padding: 12px; margin-bottom: 0"
+                ></textarea>
+              </div>
+
+              <div>
+                <label
+                  style="
+                    display: block;
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: var(--muted);
+                    margin-bottom: 6px;
+                  "
+                  >Profile Photo *</label
+                >
+                <input
+                  id="tpPhoto"
+                  type="file"
+                  accept="image/*"
+                  class="input-field"
+                  required
+                  style="padding: 12px; margin-bottom: 0"
+                />
+              </div>
+
+              <div>
+                <label
+                  style="
+                    display: block;
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: var(--muted);
+                    margin-bottom: 6px;
+                  "
+                  >Video URL/File (Optional)</label
+                >
+                <input
+                  id="tpVideo"
+                  type="file"
+                  accept="video/*"
+                  class="input-field"
+                  style="padding: 12px; margin-bottom: 0"
+                />
+              </div>
+
+              <button
+                type="submit"
+                class="primary-btn"
+                id="tpSubmitBtn"
+                style="max-width: 200px"
+              >
+                Submit Application
+              </button>
+            </form>
+
+            <div
+              id="tpMsg"
+              style="
+                margin-top: 12px;
+                font-size: 14px;
+                font-weight: 600;
+                display: none;
+              "
+            ></div>
+          </div>
+        </div>
+
+        <div id="sec-story" class="nav-section">
+          <div class="card" style="margin-bottom: 24px">
+            <div class="card-title">Share Your Success Story</div>
+            <div class="card-sub">
+              How did UtsavPath help you achieve your goals? Share your story
+              with us!
+            </div>
+
+            <form
+              id="storyForm"
+              style="display: grid; gap: 16px; margin-top: 20px"
+              onsubmit="submitSuccessStory(event)"
+            >
+              <div>
+                <label
+                  style="
+                    display: block;
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: var(--muted);
+                    margin-bottom: 6px;
+                  "
+                  >Your Name *</label
+                >
+                <input
+                  id="stName"
+                  class="input-field"
+                  required
+                  placeholder="e.g. Rahul Kumar"
+                  style="padding: 12px; margin-bottom: 0"
+                />
+              </div>
+
+              <div>
+                <label
+                  style="
+                    display: block;
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: var(--muted);
+                    margin-bottom: 6px;
+                  "
+                  >Student Details *</label
+                >
+                <input
+                  id="stDetails"
+                  class="input-field"
+                  required
+                  placeholder="e.g. B.Tech Student, IIT Delhi"
+                  style="padding: 12px; margin-bottom: 0"
+                />
+              </div>
+
+              <div>
+                <label
+                  style="
+                    display: block;
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: var(--muted);
+                    margin-bottom: 6px;
+                  "
+                  >Key Achievement *</label
+                >
+                <input
+                  id="stAchievement"
+                  class="input-field"
+                  required
+                  placeholder="e.g. Placed at Google / Scored 99% in CBSE"
+                  style="padding: 12px; margin-bottom: 0"
+                />
+              </div>
+
+              <div>
+                <label
+                  style="
+                    display: block;
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: var(--muted);
+                    margin-bottom: 6px;
+                  "
+                  >Your Story *</label
+                >
+                <textarea
+                  id="stStoryText"
+                  class="input-field"
+                  required
+                  rows="4"
+                  placeholder="How did UtsavPath help you? Share your experience..."
+                  style="padding: 12px; margin-bottom: 0"
+                ></textarea>
+              </div>
+
+              <div>
+                <label
+                  style="
+                    display: block;
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: var(--muted);
+                    margin-bottom: 6px;
+                  "
+                  >Profile Photo (Optional)</label
+                >
+                <input
+                  id="stPhoto"
+                  type="file"
+                  accept="image/*"
+                  class="input-field"
+                  style="padding: 12px; margin-bottom: 0"
+                />
+              </div>
+
+              <div>
+                <label
+                  style="
+                    display: block;
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: var(--muted);
+                    margin-bottom: 6px;
+                  "
+                  >Testimonial Video (Optional)</label
+                >
+                <input
+                  id="stVideo"
+                  type="file"
+                  accept="video/*"
+                  class="input-field"
+                  style="padding: 12px; margin-bottom: 0"
+                />
+              </div>
+
+              <button
+                type="submit"
+                class="primary-btn"
+                id="stSubmitBtn"
+                style="max-width: 200px"
+              >
+                Submit Story
+              </button>
+            </form>
+
+            <div
+              id="stMsg"
+              style="
+                margin-top: 12px;
+                font-size: 14px;
+                font-weight: 600;
+                display: none;
+              "
+            ></div>
+          </div>
+        </div>
+      </main>
     </div>
-  </div>
+    <div
+      id="rateMentorModal"
+      class="modal-overlay"
+      onclick="event.target === this && closeModal('rateMentorModal')"
+    >
+      <div
+        class="modal-box"
+        style="
+          max-width: 450px;
+          padding: 32px;
+          background: var(--white);
+          border-radius: var(--radius);
+          position: relative;
+        "
+      >
+        <button
+          class="close-btn"
+          onclick="closeModal('rateMentorModal')"
+          style="
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: 0 0;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--muted);
+          "
+        >
+          &times;
+        </button>
+        <h3
+          class="fraunces"
+          style="font-size: 22px; margin-bottom: 8px; color: var(--primary)"
+        >
+          Rate Your Mentor
+        </h3>
+        <p style="color: var(--muted); font-size: 14px; margin-bottom: 20px">
+          Share your experience with <strong id="rateMentorName"></strong> to
+          help them improve.
+        </p>
+        <form id="rateMentorForm" onsubmit="submitMentorRating(event)">
+          <input type="hidden" id="rateBookingId" />
+          <div style="margin-bottom: 20px; text-align: center">
+            <label
+              style="
+                display: block;
+                font-size: 14px;
+                font-weight: 600;
+                margin-bottom: 10px;
+              "
+              >Select Stars</label
+            >
+            <div
+              style="
+                display: flex;
+                justify-content: center;
+                gap: 8px;
+                font-size: 32px;
+                color: #cbd5e1;
+                cursor: pointer;
+              "
+            >
+              <span
+                class="star-rating"
+                data-value="1"
+                onclick="setStars(1)"
+                onmouseover="highlightStars(1)"
+                onmouseout="resetStars()"
+                >★</span
+              >
+              <span
+                class="star-rating"
+                data-value="2"
+                onclick="setStars(2)"
+                onmouseover="highlightStars(2)"
+                onmouseout="resetStars()"
+                >★</span
+              >
+              <span
+                class="star-rating"
+                data-value="3"
+                onclick="setStars(3)"
+                onmouseover="highlightStars(3)"
+                onmouseout="resetStars()"
+                >★</span
+              >
+              <span
+                class="star-rating"
+                data-value="4"
+                onclick="setStars(4)"
+                onmouseover="highlightStars(4)"
+                onmouseout="resetStars()"
+                >★</span
+              >
+              <span
+                class="star-rating"
+                data-value="5"
+                onclick="setStars(5)"
+                onmouseover="highlightStars(5)"
+                onmouseout="resetStars()"
+                >★</span
+              >
+            </div>
+            <input type="hidden" id="rateValue" value="5" required />
+          </div>
+          <div style="margin-bottom: 24px">
+            <label
+              style="
+                display: block;
+                font-size: 14px;
+                font-weight: 600;
+                margin-bottom: 6px;
+              "
+              >Write a Comment (Optional)</label
+            >
+            <textarea
+              id="rateComment"
+              placeholder="Write a comment about your counselling session..."
+              style="
+                width: 100%;
+                height: 80px;
+                padding: 10px 12px;
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                font-family: Hind, sans-serif;
+                resize: vertical;
+              "
+            ></textarea>
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 12px">
+            <button
+              type="button"
+              class="btn-outline"
+              style="
+                padding: 10px 20px;
+                font-weight: 600;
+                border-radius: 6px;
+                border: 1px solid var(--border);
+                background: 0 0;
+                cursor: pointer;
+              "
+              onclick="closeModal('rateMentorModal')"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              class="primary-btn"
+              id="rateSubmitBtn"
+              style="
+                width: auto;
+                padding: 10px 24px;
+                font-weight: 700;
+                border-radius: var(--radius);
+                background: var(--primary);
+                color: #fff;
+                border: none;
+                cursor: pointer;
+              "
+            >
+              Submit Review
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <script>
+      let API_BASE = "http://localhost:8080",
+        currentToken = localStorage.getItem("vpt_student_token"),
+        currentStudent = null,
+        myBookings = [],
+        currentFilter = "upcoming",
+        MONS = [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct",
+          "Nov",
+          "Dec",
+        ];
+      function parseKey(e) {
+        return new Date(e);
+      }
+      function fmtTime(e) {
+        return e;
+      }
+      // ── Login Tab Switcher ────────────────────────────────────────────────────
+      function switchLoginTab(tab) {
+        var emailTab = document.getElementById('loginTabEmail');
+        var otpTab   = document.getElementById('loginTabOtp');
+        var tabEmailBtn = document.getElementById('tabEmail');
+        var tabOtpBtn   = document.getElementById('tabOtp');
+        var msg = document.getElementById('loginMsg');
+        msg.style.display = 'none';
 
-<script>
-  let currentToken = localStorage.getItem('vpt_student_token');
-  let currentStudent = null;
-  let myBookings = [];
-  let currentFilter = 'upcoming';
+        if (tab === 'email') {
+          emailTab.style.display = 'block';
+          otpTab.style.display   = 'none';
+          tabEmailBtn.style.background = 'var(--primary)';
+          tabEmailBtn.style.color      = '#fff';
+          tabOtpBtn.style.background   = 'transparent';
+          tabOtpBtn.style.color        = 'var(--muted)';
+        } else {
+          emailTab.style.display = 'none';
+          otpTab.style.display   = 'block';
+          tabEmailBtn.style.background = 'transparent';
+          tabEmailBtn.style.color      = 'var(--muted)';
+          tabOtpBtn.style.background   = 'var(--primary)';
+          tabOtpBtn.style.color        = '#fff';
+        }
+      }
 
-  const MONS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      // ── Email + Password Login ────────────────────────────────────────────────
+      async function loginStudent() {
+        var e = document.getElementById("loginEmail").value.trim(),
+          t = document.getElementById("loginPassword").value.trim(),
+          o = document.getElementById("loginMsg");
+        if (e && t) {
+          o.style.display = "none";
+          try {
+            var n = await (
+              await fetch(API_BASE + "/api/auth/student/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email: e, password: t }),
+              })
+            ).json();
+            
+            if (n.success) {
+              localStorage.setItem("vpt_student_token", n.token);
+              currentToken = n.token;
+              o.style.display = "none";
+              showDashboard();
+            } else if (n.requireSetPassword) {
+              // Hide email tab, show set password tab
+              document.getElementById('loginTabEmail').style.display = 'none';
+              document.getElementById('loginTabOtp').style.display = 'none';
+              document.getElementById('loginTabSetPassword').style.display = 'block';
+              // Disable tabs during this process to avoid confusion
+              document.getElementById('tabEmail').disabled = true;
+              document.getElementById('tabOtp').disabled = true;
+            } else {
+              o.textContent = n.message || "Login failed.";
+              o.style.display = "block";
+            }
+          } catch (err) {
+            o.textContent = "Server error. Is the backend running?";
+            o.style.display = "block";
+          }
+        } else {
+          o.textContent = "Please enter email and password.";
+          o.style.display = "block";
+        }
+      }
 
-  function parseKey(dStr) { return new Date(dStr); }
-  function fmtTime(tStr) { return tStr; }
-  function initials(name) { return name ? name.substring(0,2).toUpperCase() : 'ST'; }
+      // ── Set Password Flow ─────────────────────────────────────────────────────
+      async function setStudentPassword() {
+        var email = document.getElementById("loginEmail").value.trim();
+        var pwd = document.getElementById("newPassword").value.trim();
+        var msg = document.getElementById("loginMsg");
+        msg.style.display = "none";
 
-  // ── INIT ──
-  if(currentToken) {
-    showDashboard();
-  } else {
-    document.getElementById('loginWrap').style.display = 'flex';
-  }
+        if (!pwd || pwd.length < 6) {
+          msg.textContent = "Password must be at least 6 characters long.";
+          msg.style.display = "block";
+          return;
+        }
 
-  // ── AUTHENTICATION ──
-  async function loginStudent() {
-    const email = document.getElementById('loginEmail').value.trim();
-    const password = document.getElementById('loginPassword').value.trim();
-    const msgEl = document.getElementById('loginMsg');
+        try {
+          var res = await fetch(API_BASE + "/api/auth/student/set-password", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: email, newPassword: pwd }),
+          });
+          var data = await res.json();
+          if (data.success) {
+            localStorage.setItem("vpt_student_token", data.token);
+            currentToken = data.token;
+            msg.style.display = "none";
+            showDashboard();
+          } else {
+            msg.textContent = data.message || "Failed to set password.";
+            msg.style.display = "block";
+          }
+        } catch (err) {
+          msg.textContent = "Server error. Is the backend running?";
+          msg.style.display = "block";
+        }
+      }
 
-    if(!email || !password) {
-      msgEl.textContent = 'Please enter email and password.';
-      msgEl.style.display = 'block';
-      return;
-    }
-    msgEl.style.display = 'none';
+      function cancelSetPassword() {
+        document.getElementById('loginTabSetPassword').style.display = 'none';
+        document.getElementById('tabEmail').disabled = false;
+        document.getElementById('tabOtp').disabled = false;
+        switchLoginTab('email');
+        document.getElementById("loginMsg").style.display = "none";
+        document.getElementById("newPassword").value = "";
+      }
 
-    try {
-      const res = await fetch('http://localhost:8080/api/auth/student/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password })
-      });
-      const data = await res.json();
+      // ── OTP Login: Send OTP ───────────────────────────────────────────────────
+      async function sendOtp() {
+        var phone = (document.getElementById('loginPhone').value || '').replace(/[^0-9]/g, '');
+        var msg   = document.getElementById('loginMsg');
+        msg.style.display = 'none';
+
+        if (!/^[6-9][0-9]{9}$/.test(phone)) {
+          msg.textContent = 'Please enter a valid 10-digit Indian mobile number.';
+          msg.style.display = 'block';
+          return;
+        }
+
+        var btn = document.getElementById('sendOtpBtn');
+        btn.textContent = 'Sending…';
+        btn.disabled = true;
+
+        try {
+          var res  = await fetch(API_BASE + '/api/auth/student/send-otp', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ phone: phone, type: 'login' })
+          });
+          var data = await res.json();
+          if (data.success) {
+            document.getElementById('otpStep1').style.display = 'none';
+            document.getElementById('otpStep2').style.display = 'block';
+            document.getElementById('d1').value = '';
+            document.getElementById('d2').value = '';
+            document.getElementById('d3').value = '';
+            document.getElementById('d4').value = '';
+            document.getElementById('d5').value = '';
+            document.getElementById('d6').value = '';
+            document.getElementById('d1').focus();
+            startOtpTimer();
+          } else {
+            msg.textContent = data.message || 'Failed to send OTP.';
+            msg.style.display = 'block';
+          }
+        } catch(err) {
+          msg.textContent = 'Network error. Is the backend running?';
+          msg.style.display = 'block';
+        } finally {
+          btn.textContent = 'Send OTP →';
+          btn.disabled = false;
+        }
+      }
+
+      var otpTimerInterval;
       
-      if(data.success) {
-        localStorage.setItem('vpt_student_token', data.token);
-        currentToken = data.token;
-        msgEl.style.display = 'none';
-        showDashboard();
-      } else {
-        msgEl.textContent = data.message || 'Login failed.';
-        msgEl.style.display = 'block';
-      }
-    } catch (e) {
-      msgEl.textContent = 'Server error. Is the backend running?';
-      msgEl.style.display = 'block';
-    }
-  }
-
-  function logout(){
-    localStorage.removeItem('vpt_student_token');
-    location.reload();
-  }
-
-  // ── NAVIGATION ────────────────────────────────────────────────────────
-  function switchNav(sectionId, btnEl) {
-    document.querySelectorAll('.nav-section').forEach(el => el.classList.remove('active'));
-    const target = document.getElementById('sec-' + sectionId);
-    if (target) target.classList.add('active');
-    
-    document.querySelectorAll('.side-link').forEach(el => el.classList.remove('active'));
-    if (btnEl) btnEl.classList.add('active');
-    
-    if(sectionId === 'bookings') renderBookings();
-  }
-
-  // ── LOAD DASHBOARD ──
-  async function showDashboard(){
-    document.getElementById('loginWrap').style.display = 'none';
-    document.getElementById('dashWrap').style.display = 'grid';
-    
-    try {
-      // 1. Fetch Profile
-      let profileRes = await fetch('http://localhost:8080/api/students/me', {
-        headers: { 'Authorization': 'Bearer ' + currentToken }
-      });
-      if(profileRes.status === 401 || profileRes.status === 403) {
-        logout(); return;
-      }
-      let profile = await profileRes.json();
-      
-      document.getElementById('scName').textContent = profile.name || "Student";
-      
-      if (profile.photoName) {
-        document.getElementById('scAvatar').innerHTML = `<img src="http://localhost:8080/uploads/${profile.photoName}" style="width:100%;height:100%;object-fit:cover;">`;
-        document.getElementById('topAvatar').innerHTML = `<img src="http://localhost:8080/uploads/${profile.photoName}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
-      } else {
-        document.getElementById('scAvatar').textContent = initials(profile.name);
-        document.getElementById('topAvatar').textContent = initials(profile.name);
-      }
-      document.getElementById('topAvatar').style.display = 'flex';
-
-      // Populate Profile Form
-      document.getElementById('profName').value = profile.name || '';
-      document.getElementById('profEmail').value = profile.email || '';
-      document.getElementById('profPhone').value = profile.studentPhone || '';
-      if(profile.gender) document.getElementById('profGender').value = profile.gender;
-      document.getElementById('profClass').value = profile.classLevel || '';
-      document.getElementById('profSchool').value = profile.schoolCollege || '';
-      document.getElementById('profBoard').value = profile.boardUniversity || '';
-      document.getElementById('profCity').value = profile.city || '';
-      document.getElementById('profParentName').value = profile.parentName || '';
-      document.getElementById('profParentPhone').value = profile.parentPhone || '';
-
-      // 2. Fetch Bookings (Fallback to localStorage if API not ready)
-      let bookRes = await fetch('http://localhost:8080/api/bookings', {
-        headers: { 'Authorization': 'Bearer ' + currentToken }
-      });
-      if (bookRes.ok) {
-         myBookings = await bookRes.json();
-      } else {
-         myBookings = JSON.parse(localStorage.getItem('vpt_bookings') || '[]');
+      function startOtpTimer() {
+        var resendBtn = document.getElementById('resendOtpBtn');
+        var time = 30;
+        resendBtn.disabled = true;
+        resendBtn.style.cursor = 'not-allowed';
+        resendBtn.style.color = 'var(--muted)';
+        resendBtn.innerHTML = 'Resend OTP in <span id="resendTimer">' + time + '</span>s';
+        
+        clearInterval(otpTimerInterval);
+        otpTimerInterval = setInterval(function() {
+          time--;
+          if (time <= 0) {
+            clearInterval(otpTimerInterval);
+            resendBtn.disabled = false;
+            resendBtn.style.cursor = 'pointer';
+            resendBtn.style.color = 'var(--primary)';
+            resendBtn.innerHTML = 'Resend OTP';
+          } else {
+            resendBtn.innerHTML = 'Resend OTP in <span id="resendTimer">' + time + '</span>s';
+          }
+        }, 1000);
       }
 
-      document.getElementById('statTotal').textContent = myBookings.length;
-      document.getElementById('statPending').textContent = myBookings.filter(b => b.status === 'pending').length;
-      document.getElementById('statUpcoming').textContent = myBookings.filter(b => b.status === 'confirmed' || b.status === 'accepted').length;
-
-      // Render bookings if that tab is active (or default to empty if switching is used)
-      renderBookings();
-    } catch(e) {
-      console.error(e);
-      document.getElementById('bookingsList').innerHTML = `<div class="empty-state"><h3>Error</h3><p>Could not load your dashboard. Make sure the backend is running.</p></div>`;
-    }
-  }
-
-
-
-  function filterBookings(type){
-    currentFilter = type;
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.style.background = 'transparent';
-      btn.style.color = 'var(--muted)';
-      btn.style.borderColor = 'var(--border)';
-    });
-    
-    const activeBtn = document.getElementById(`t-${type}`);
-    if (activeBtn) {
-      activeBtn.style.background = 'var(--primary)';
-      activeBtn.style.color = 'white';
-      activeBtn.style.borderColor = 'var(--primary)';
-    }
-    renderBookings();
-  }
-
-  function renderBookings(){
-    const container = document.getElementById('bookingsList');
-    const now = new Date(); now.setHours(0,0,0,0);
-    
-    let filtered = myBookings;
-    
-    // History shows past sessions OR cancelled/rejected ones
-    // Upcoming shows future/today sessions that are pending/confirmed
-    filtered = myBookings.filter(b => {
-      const d = parseKey(b.scheduledDate);
-      const isPast = d < now;
-      const isFailed = (b.status === 'rejected' || b.status === 'cancelled');
-      
-      if (currentFilter === 'history') {
-        return isPast || isFailed;
-      } else {
-        return !isPast && !isFailed;
-      }
-    });
-
-    if (!filtered || filtered.length === 0) {
-      container.innerHTML = `<div class="empty-state"><h3>No Sessions</h3><p>You don't have any ${currentFilter} sessions yet.</p></div>`;
-      return;
-    }
-
-    const statusMap = {
-      pending: {lbl:'⏳ Pending Approval', cls:'s-pending'},
-      confirmed: {lbl:'✅ Confirmed', cls:'s-accepted'},
-      accepted: {lbl:'✅ Confirmed', cls:'s-accepted'},
-      rejected: {lbl:'❌ Declined', cls:'s-rejected'},
-      cancelled: {lbl:'❌ Cancelled', cls:'s-rejected'}
-    };
-
-    container.innerHTML = filtered.map(b => {
-      const d = parseKey(b.scheduledDate);
-      const st = statusMap[b.status];
-      const isPast = d < now;
-      
-      let footerAct = '';
-      if((b.status === 'accepted' || b.status === 'confirmed') && !isPast){
-        footerAct = `<a class="meet-link-btn" href="${b.meetLink || '#'}" target="_blank">📹 Join Meeting</a>`;
-      } else if((b.status === 'accepted' || b.status === 'confirmed') && isPast){
-        footerAct = `<span class="pending-txt">Session completed</span>`;
-      } else if(b.status === 'pending'){
-        footerAct = `<span class="pending-txt">Waiting for mentor to confirm...</span>`;
-      } else if(b.status === 'rejected' || b.status === 'cancelled'){
-        footerAct = `<span class="pending-txt" style="color:#991b1b">Session cancelled</span>`;
+      function moveNext(elem, nextId) {
+        if (elem.value.length === 1 && nextId) {
+          document.getElementById(nextId).focus();
+        } else if (elem.value.length === 0 && event.key === "Backspace") {
+          var prev = elem.previousElementSibling;
+          if (prev) {
+            prev.focus();
+            prev.value = "";
+          }
+        }
       }
 
-      return `
-        <div class="b-card ${st.cls}">
+      // ── OTP Login: Verify OTP ─────────────────────────────────────────────────
+      async function verifyOtp() {
+        var phone = (document.getElementById('loginPhone').value || '').replace(/[^0-9]/g, '');
+        var otp = document.getElementById('d1').value + 
+                  document.getElementById('d2').value + 
+                  document.getElementById('d3').value + 
+                  document.getElementById('d4').value + 
+                  document.getElementById('d5').value + 
+                  document.getElementById('d6').value;
+                  
+        var msg   = document.getElementById('loginMsg');
+        msg.style.display = 'none';
+
+        if (!otp || otp.length !== 6) {
+          msg.textContent = 'Please enter the 6-digit OTP.';
+          msg.style.display = 'block';
+          return;
+        }
+
+        var btn = document.getElementById('verifyOtpBtn');
+        btn.textContent = 'Verifying…';
+        btn.disabled = true;
+
+        try {
+          var res  = await fetch(API_BASE + '/api/auth/student/verify-otp', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ phone: phone, otp: otp, type: 'login' })
+          });
+          var data = await res.json();
+
+          if (data.success) {
+            localStorage.setItem('vpt_student_token', data.token);
+            currentToken = data.token;
+            msg.style.display = 'none';
+            showDashboard();
+          } else {
+            msg.textContent = data.message || 'OTP verification failed.';
+            msg.style.display = 'block';
+          }
+        } catch(err) {
+          msg.textContent = 'Network error. Is the backend running?';
+          msg.style.display = 'block';
+        } finally {
+          btn.textContent = 'Verify & Login →';
+          btn.disabled = false;
+        }
+      }
+
+      // ── OTP Login: Resend OTP ─────────────────────────────────────────────────
+      function resendOtp() {
+        // Just call sendOtp again to trigger the flow and restart the timer
+        sendOtp();
+      }
+
+      function initials(e) {
+        return e ? e.substring(0, 2).toUpperCase() : "ST";
+      }
+      function logout() {
+        (localStorage.removeItem("vpt_student_token"),
+          localStorage.removeItem("vpt_student_profile"),
+          location.reload());
+      }
+      function switchNav(t, e) {
+        document
+          .querySelectorAll(".nav-section")
+          .forEach((e) => e.classList.remove("active"));
+        var o = document.getElementById("sec-" + t);
+        (o && o.classList.add("active"),
+          document
+            .querySelectorAll(".side-link")
+            .forEach((e) => e.classList.remove("active")),
+          e && e.classList.add("active"),
+          ("dashboard" !== t && "notes" !== t) ||
+            ((o = localStorage.getItem("vpt_student_profile")) && currentToken
+              ? ((e = JSON.parse(o)),
+                fetch(
+                  API_BASE +
+                    "/api/bookings/student?email=" +
+                    encodeURIComponent(e.email),
+                  { headers: { Authorization: "Bearer " + currentToken } },
+                )
+                  .then((e) => (e.ok ? e.json() : []))
+                  .then((e) => {
+                    ((myBookings = Array.isArray(e) ? e : []),
+                      (document.getElementById("statTotal").textContent =
+                        myBookings.length),
+                      (document.getElementById("statPending").textContent =
+                        myBookings.filter(
+                          (e) => "PENDING" === e.status,
+                        ).length),
+                      (document.getElementById("statUpcoming").textContent =
+                        myBookings.filter(
+                          (e) =>
+                            "APPROVED" === e.status || "APPROVED" === e.status,
+                        ).length),
+                      (document.getElementById("statCompleted").textContent =
+                        myBookings.filter(
+                          (e) => "COMPLETED" === e.status,
+                        ).length),
+                      "dashboard" === t && renderBookings(),
+                      "notes" === t && renderSessionNotesHistory());
+                  })
+                  .catch((e) => {
+                    ("dashboard" === t && renderBookings(),
+                      "notes" === t && renderSessionNotesHistory());
+                  }))
+              : ("dashboard" === t && renderBookings(),
+                "notes" === t && renderSessionNotesHistory())));
+      }
+      async function showDashboard() { let pb = localStorage.getItem("vpt_pending_booking"); if (pb) { try { let p = JSON.parse(pb); window.location.href = "book-session.html?mentorId=" + p.mentorId; return; } catch(e){} }
+        ((document.getElementById("loginWrap").style.display = "none"),
+          (document.getElementById("dashWrap").style.display = "grid"));
+        try {
+          var e,
+            t,
+            o = await fetch(API_BASE + "/api/students/me", {
+              headers: { Authorization: "Bearer " + currentToken },
+            });
+          (401 === o.status || 403 === o.status
+            ? logout
+            : ((e = await o.json()),
+              localStorage.setItem("vpt_student_profile", JSON.stringify(e)),
+              initReferralSection(e),
+              (document.getElementById("scName").textContent =
+                e.name || "Student"),
+              (document.getElementById("scPhone").textContent =
+                e.studentPhone || ""),
+              e.photoName
+                ? ((document.getElementById("scAvatar").innerHTML =
+                    `<img src="${API_BASE}/uploads/${e.photoName}" style="width:100%;height:100%;object-fit:cover;">`),
+                  document.getElementById("profileHeroAvatar") &&
+                    (document.getElementById("profileHeroAvatar").innerHTML =
+                      `<img src="${API_BASE}/uploads/${e.photoName}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`))
+                : ((document.getElementById("scAvatar").textContent = initials(
+                    e.name,
+                  )),
+                  document.getElementById("profileHeroAvatar") &&
+                    (document.getElementById("profileHeroAvatar").textContent =
+                      initials(e.name))),
+              (document.getElementById("profName").value = e.name || ""),
+              (document.getElementById("profEmail").value = e.email || ""),
+              (document.getElementById("profPhone").value =
+                e.studentPhone || ""),
+              e.gender &&
+                (document.getElementById("profGender").value = e.gender),
+              (document.getElementById("profClass").value = e.classLevel || ""),
+              (document.getElementById("profSchool").value =
+                e.schoolCollege || ""),
+              (document.getElementById("profBoard").value =
+                e.boardUniversity || ""),
+              (document.getElementById("profCity").value = e.city || ""),
+              (document.getElementById("profParentName").value =
+                e.parentName || ""),
+              (document.getElementById("profParentPhone").value =
+                e.parentPhone || ""),
+              (t = await fetch(
+                API_BASE +
+                  "/api/bookings/student?email=" +
+                  encodeURIComponent(e.email),
+                { headers: { Authorization: "Bearer " + currentToken } },
+              )),
+              (myBookings = t.ok
+                ? await t.json()
+                : JSON.parse(localStorage.getItem("vpt_bookings") || "[]")),
+              (document.getElementById("statTotal").textContent =
+                myBookings.length),
+              (document.getElementById("statPending").textContent =
+                myBookings.filter((e) => "PENDING" === e.status).length),
+              (document.getElementById("statUpcoming").textContent =
+                myBookings.filter(
+                  (e) => "APPROVED" === e.status || "APPROVED" === e.status,
+                ).length),
+              (document.getElementById("statCompleted").textContent =
+                myBookings.filter((e) => "COMPLETED" === e.status).length),
+              renderBookings))();
+        } catch (e) {
+          (console.error(e),
+            (document.getElementById("bookingsList").innerHTML =
+              '<div class="empty-state"><h3>Error</h3><p>Could not load your dashboard. Make sure the backend is running.</p></div>'));
+        }
+      }
+      function filterBookings(e) {
+        ((currentFilter = e),
+          document.querySelectorAll(".tab-btn").forEach((e) => {
+            ((e.style.background = "transparent"),
+              (e.style.color = "var(--muted)"),
+              (e.style.borderColor = "var(--border)"));
+          }),
+          (e = document.getElementById("t-" + e)) &&
+            ((e.style.background = "var(--primary)"),
+            (e.style.color = "white"),
+            (e.style.borderColor = "var(--primary)")),
+          renderBookings());
+      }
+      function renderBookings() {
+        let e = document.getElementById("bookingsList"),
+          i = new Date();
+        i.setHours(0, 0, 0, 0);
+        var t = myBookings;
+        if (
+          (t = myBookings.filter((e) => {
+            var t = parseKey(e.scheduledDate) < i,
+              o = "REJECTED" === e.status || "CANCELLED" === e.status;
+            return "history" === currentFilter
+              ? t || o || "COMPLETED" === e.status
+              : !t && !o && "completed" !== e.status;
+          })) &&
+          0 !== t.length
+        ) {
+          let a = {
+            pending: { lbl: "⏳ Pending Approval", cls: "s-pending" },
+            confirmed: { lbl: "✅ Confirmed", cls: "s-accepted" },
+            accepted: { lbl: "✅ Confirmed", cls: "s-accepted" },
+            rejected: { lbl: "❌ Declined", cls: "s-rejected" },
+            cancelled: { lbl: "❌ Cancelled", cls: "s-rejected" },
+            completed: { lbl: "✨ Completed", cls: "s-accepted" },
+          };
+          e.innerHTML = t
+            .map((o) => {
+              var e = parseKey(o.scheduledDate),
+                t = a[o.status.toLowerCase()] || { lbl: o.status, cls: "s-pending" },
+                n = e < i;
+              let r = "";
+              if (("accepted" !== o.status && "confirmed" !== o.status) || n)
+                if (
+                  "COMPLETED" === o.status ||
+                  (("APPROVED" === o.status || "APPROVED" === o.status) && n)
+                ) {
+                  let t = "",
+                    e = "";
+                  if (
+                    ("completed" !== o.status ||
+                      o.studentRating ||
+                      (e = `
+            <button class="meet-link-btn" style="padding: 8px 16px; font-size: 13px; border-radius: 999px; background: var(--indigo); margin-top: 10px; border:none; cursor:pointer;" onclick="openRateMentorModal(${o.id}, '${o.mentorName}')">⭐ Rate Mentor</button>
+          `),
+                    o.sessionNote)
+                  ) {
+                    n = o.sessionNote;
+                    let e = "";
+                    (o.studentRating &&
+                      (e = `
+              <div style="margin-top: 10px; border-top: 1px dashed var(--border); padding-top: 10px; font-size: 13px; color: var(--muted);">
+                <strong>Your Rating to Mentor:</strong> 
+                <span style="color: var(--saffron); font-weight:700;">★ ${o.studentRating}.0</span>
+                ${o.studentComment ? `<br><span style="font-style:italic;">"${o.studentComment}"</span>` : ""}
+              </div>
+            `),
+                      (t = `
+            <div style="background:rgba(31,44,92,0.02); border:1px solid var(--border); border-radius:8px; padding:16px; margin-top:12px; font-size:14px; text-align:left; box-shadow:inset 0 1px 3px rgba(0,0,0,0.02);">
+              <div style="font-weight:700; color:var(--primary); margin-bottom:10px; display:flex; align-items:center; gap:6px; font-size:14px;">💬 Mentor Feedback & Ratings</div>
+              
+              <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:12px;">
+                <div style="background:white; padding:8px; border-radius:6px; border:1px solid rgba(31,44,92,0.08); text-align:center;">
+                  <div style="font-size:10px; font-weight:700; color:var(--muted); text-transform:uppercase; margin-bottom:2px;">Confidence</div>
+                  <div style="font-size:15px; font-weight:700; color:var(--accent);">${n.confidenceRating || 0}%</div>
+                </div>
+                <div style="background:white; padding:8px; border-radius:6px; border:1px solid rgba(31,44,92,0.08); text-align:center;">
+                  <div style="font-size:10px; font-weight:700; color:var(--muted); text-transform:uppercase; margin-bottom:2px;">Goal Clarity</div>
+                  <div style="font-size:15px; font-weight:700; color:var(--primary);">${n.goalClarity || 0}%</div>
+                </div>
+                <div style="background:white; padding:8px; border-radius:6px; border:1px solid rgba(31,44,92,0.08); text-align:center;">
+                  <div style="font-size:10px; font-weight:700; color:var(--muted); text-transform:uppercase; margin-bottom:2px;">Right Track</div>
+                  <div style="font-size:15px; font-weight:700; color:var(--emerald);">${n.trackProgress || 0}%</div>
+                </div>
+              </div>
+              
+              <div style="color:var(--text); line-height:1.5; font-style:italic; border-top:1px dashed var(--border); padding-top:10px; font-size:13px;">
+                "${n.mentorFeedback || "No written feedback details provided."}"
+              </div>
+              
+              ${e}
+            </div>
+          `));
+                  }
+                  r = `
+          <div style="display:flex; justify-content:space-between; align-items:center; width:100%; flex-wrap:wrap; gap:10px;">
+            <span class="pending-txt" style="color:var(--emerald); font-weight:600; display:block; margin-bottom:4px;">✨ Session Completed</span>
+            ${e}
+          </div>
+          ${t}
+        `;
+                } else
+                  "PENDING" === o.status
+                    ? (r = `
+          <div style="display:flex; justify-content:space-between; align-items:center; width:100%; flex-wrap:wrap; gap:10px;">
+            <span class="pending-txt">Waiting for mentor to confirm...</span>
+            <button class="btn-outline" style="padding: 6px 12px; border: 1px solid #ef4444; border-radius: 999px; background: transparent; color: #ef4444; cursor: pointer; font-weight: 600; font-size:13px; font-family:'Hind',sans-serif; transition:all 0.2s;" onmouseover="this.style.background='rgba(239,68,68,0.05)'" onmouseout="this.style.background='transparent'" onclick="cancelStudentBooking(${o.id})">❌ Cancel</button>
+          </div>
+        `)
+                    : ("rejected" !== o.status && "cancelled" !== o.status) ||
+                      (r =
+                        '<span class="pending-txt" style="color:#991b1b">Session cancelled</span>');
+              else
+                ((n =
+                  o.meetLink && "#" !== o.meetLink
+                    ? o.meetLink
+                    : "No link provided yet"),
+                  (r = `
+          <div style="margin-bottom:8px; font-size: 14px;"><strong>Meet Link:</strong> <a href="${n}" target="_blank" style="color:var(--primary-light);word-break:break-all;">${n}</a></div>
+          <div style="display:flex; gap:8px; align-items:center; margin-top:8px; flex-wrap:wrap;">
+            ${"No link provided yet" !== n ? `<a class="meet-link-btn" href="${n}" target="_blank" style="padding: 8px 16px; font-size: 13px; border-radius: 999px;">📹 Join Meeting</a>` : '<span class="pending-txt">Link will be provided shortly</span>'}
+            <button class="btn-outline" style="padding: 8px 16px; font-size: 13px; border: 1px solid #ef4444; border-radius: 999px; background: transparent; color: #ef4444; cursor: pointer; font-weight: 600; font-family:'Hind',sans-serif; transition:all 0.2s;" onmouseover="this.style.background='rgba(239,68,68,0.05)'" onmouseout="this.style.background='transparent'" onclick="cancelStudentBooking(${o.id})">❌ Cancel Session</button>
+          </div>
+        `));
+              return `
+        <div class="b-card ${t.cls}">
           <div class="b-header">
-            <div class="b-mentor-info">
-              <div class="b-mentor-av">${initials(b.mentorName)}</div>
-              <div class="b-mentor-name">${b.mentorName}</div>
-            </div>
-            <div class="b-status">${st.lbl}</div>
+            <a href="mentor-profile.html?id=${o.mentorId}" class="b-mentor-info" style="text-decoration:none; color:inherit; cursor:pointer;" title="View Mentor Profile">
+              <div class="b-mentor-av">
+                ${o.mentorPhotoName ? `<img src="${API_BASE}/uploads/${o.mentorPhotoName}" style="width:100%; height:100%; object-fit:cover;" alt="${o.mentorName}" loading="lazy">` : initials(o.mentorName)}
+              </div>
+              <div class="b-mentor-name">${o.mentorName} <i class="ti ti-external-link" style="font-size:14px; opacity:0.6;"></i></div>
+            </a>
+            <div class="b-status">${t.lbl}</div>
           </div>
           <div class="b-schedule">
-            <div class="sch-item"><span>📅 Date:</span> ${d.getDate()} ${MONS[d.getMonth()]}, ${d.getFullYear()}</div>
-            <div class="sch-item"><span>🕒 Time:</span> ${fmtTime(b.scheduledTime)}</div>
-            <div class="sch-item"><span>⏱ Duration:</span> ${b.duration} min</div>
+            <div class="sch-item"><span>📅 Date:</span> ${e.getDate()} ${MONS[e.getMonth()]}, ${e.getFullYear()}</div>
+            <div class="sch-item"><span>🕒 Time:</span> ${fmtTime(o.scheduledTime)}</div>
+            <div class="sch-item"><span>⏱ Duration:</span> ${o.duration} min</div>
           </div>
-          <div class="b-footer">
-            <div class="b-id">Booking ID: ${b.id}</div>
-            ${footerAct}
+          <div class="b-footer" style="display: block; width: 100%;">
+            <div class="b-id" style="font-size: 13px; color: var(--muted); margin-bottom: 8px;">Booking ID: ${o.id}</div>
+            ${r}
           </div>
         </div>
       `;
-    }).join('');
-  }
-
-  function previewReel(input) {
-    const preview = document.getElementById('reelPreview');
-    if (input.files && input.files[0]) {
-      const url = URL.createObjectURL(input.files[0]);
-      preview.src = url;
-      preview.style.display = 'block';
-    } else {
-      preview.style.display = 'none';
-      preview.src = '';
-    }
-  }
-
-  async function uploadProfilePhotoSidebar(input) {
-    if (!input.files || input.files.length === 0) return;
-    
-    const formData = new FormData();
-    formData.append('photo', input.files[0]);
-    
-    try {
-      const res = await fetch('http://localhost:8080/api/students/me/photo', {
-        method: 'PUT',
-        headers: { 'Authorization': 'Bearer ' + currentToken },
-        body: formData
-      });
-      if (res.ok) {
-        showDashboard(); // Refresh profile 
-      } else {
-        alert('Failed to upload profile picture.');
+            })
+            .join("");
+        } else
+          e.innerHTML = `<div class="empty-state"><h3>No Sessions</h3><p>You don't have any ${currentFilter} sessions yet.</p></div>`;
       }
-    } catch(e) {
-      console.error(e);
-      alert('Network error.');
-    }
-  }
+      function renderSessionNotesHistory() {
+        var e,
+          t = document.getElementById("sessionNotesHistoryList");
+        t &&
+          (0 ===
+          (e = myBookings.filter(
+            (e) => "COMPLETED" === e.status && e.sessionNote,
+          )).length
+            ? (t.innerHTML = `
+        <div class="empty-state">
+          <h3>No Session Notes Yet</h3>
+          <p>Once you complete a mentoring session and your mentor saves their feedback, it will appear here.</p>
+        </div>
+      `)
+            : (t.innerHTML = e
+                .map((e) => {
+                  var t = parseKey(e.scheduledDate),
+                    o = e.sessionNote;
+                  return `
+        <div class="b-card s-accepted" style="border-left-color: var(--primary); padding: 28px; background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid rgba(0,0,0,0.03); display: flex; flex-direction: column; gap: 20px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:4px; flex-wrap:wrap; gap:10px;">
+            <div>
+              <h4 class="fraunces" style="font-size:18px; color:var(--primary); margin:0;">Session with ${e.mentorName}</h4>
+              <span style="font-size:12px; color:var(--muted);">📅 Date: ${t.getDate()} ${MONS[t.getMonth()]}, ${t.getFullYear()} | 🕒 Time: ${fmtTime(e.scheduledTime)}</span>
+            </div>
+            <div style="background:var(--secondary); color:var(--primary); font-size:12px; font-weight:700; padding:4px 10px; border-radius:12px;">Booking ID: ${e.id}</div>
+          </div>
+          
+          <div>
+            <label style="display:block; font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; margin-bottom:6px; letter-spacing:0.05em;">Student's Request & Goals</label>
+            <div style="background:#f8fafc; border:1px solid var(--border); padding:12px; border-radius:8px; font-size:13px; color:var(--text); line-height:1.5;">
+              ${e.studentGoal || e.studentClass || "No goals specified."}
+            </div>
+          </div>
 
-  async function updateProfileDetails() {
-    const btn = document.getElementById('profSaveBtn');
-    const msg = document.getElementById('profSaveMsg');
-    
-    const payload = {
-      name: document.getElementById('profName').value.trim(),
-      studentPhone: document.getElementById('profPhone').value.trim(),
-      gender: document.getElementById('profGender').value,
-      classLevel: document.getElementById('profClass').value.trim(),
-      schoolCollege: document.getElementById('profSchool').value.trim(),
-      boardUniversity: document.getElementById('profBoard').value.trim(),
-      city: document.getElementById('profCity').value.trim(),
-      parentName: document.getElementById('profParentName').value.trim(),
-      parentPhone: document.getElementById('profParentPhone').value.trim()
-    };
+          <div>
+            <label style="display:block; font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; margin-bottom:6px; letter-spacing:0.05em;">Mentor Feedback & Guidance</label>
+            <div style="background:#eff6ff; border:1px solid #bfdbfe; padding:16px; border-radius:8px; font-size:14px; color:#1e40af; line-height:1.6; font-style:italic;">
+              "${o.mentorFeedback || "No feedback text provided."}"
+            </div>
+          </div>
 
-    btn.disabled = true;
-    btn.textContent = 'Saving...';
-
-    try {
-      const res = await fetch('http://localhost:8080/api/students/me', {
-        method: 'PUT',
-        headers: { 
-          'Authorization': 'Bearer ' + currentToken,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(payload)
-      });
-      
-      const data = await res.json();
-      if(res.ok && data.success) {
-        msg.textContent = 'Profile updated successfully!';
-        msg.style.color = 'var(--emerald)';
-        msg.style.display = 'block';
-        showDashboard(); // update sidebar name
-        
-        // Re-lock the form
-        setTimeout(() => {
-          msg.style.display = 'none';
-          cancelEditProfile();
-        }, 2000);
-      } else {
-        msg.textContent = data.message || 'Failed to update profile.';
-        msg.style.color = 'red';
-        msg.style.display = 'block';
+          <div>
+            <label style="display:block; font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; margin-bottom:6px; letter-spacing:0.05em;">Performance Ratings</label>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px;">
+              <div style="background:white; padding:10px; border-radius:8px; border:1px solid var(--border); text-align:center; box-shadow:0 1px 3px rgba(0,0,0,0.02);">
+                <div style="font-size:10px; font-weight:700; color:var(--muted); text-transform:uppercase; margin-bottom:4px;">Confidence</div>
+                <div style="font-size:18px; font-weight:800; color:var(--accent);">${o.confidenceRating || 0}%</div>
+              </div>
+              <div style="background:white; padding:10px; border-radius:8px; border:1px solid var(--border); text-align:center; box-shadow:0 1px 3px rgba(0,0,0,0.02);">
+                <div style="font-size:10px; font-weight:700; color:var(--muted); text-transform:uppercase; margin-bottom:4px;">Goal Clarity</div>
+                <div style="font-size:18px; font-weight:800; color:var(--primary);">${o.goalClarity || 0}%</div>
+              </div>
+              <div style="background:white; padding:10px; border-radius:8px; border:1px solid var(--border); text-align:center; box-shadow:0 1px 3px rgba(0,0,0,0.02);">
+                <div style="font-size:10px; font-weight:700; color:var(--muted); text-transform:uppercase; margin-bottom:4px;">Right Track</div>
+                <div style="font-size:18px; font-weight:800; color:var(--emerald);">${o.trackProgress || 0}%</div>
+              </div>
+            </div>
+          </div>
+          
+          ${userRatingHtml}
+        </div>
+      `;
+                })
+                .join("")));
       }
-    } catch(e) {
-      msg.textContent = 'Network error.';
-      msg.style.color = 'red';
-      msg.style.display = 'block';
-    } finally {
-      btn.disabled = false;
-      btn.textContent = 'Save Changes';
-    }
-  }
-
-  function toggleEditProfile() {
-    document.querySelectorAll('.prof-input').forEach(el => {
-      if(el.id !== 'profEmail') el.disabled = false;
-    });
-    document.getElementById('profEditBtn').style.display = 'none';
-    document.getElementById('profSaveBtn').style.display = 'inline-block';
-    document.getElementById('profCancelBtn').style.display = 'inline-block';
-  }
-
-  function cancelEditProfile() {
-    document.querySelectorAll('.prof-input').forEach(el => el.disabled = true);
-    document.getElementById('profEditBtn').style.display = 'inline-block';
-    document.getElementById('profSaveBtn').style.display = 'none';
-    document.getElementById('profCancelBtn').style.display = 'none';
-    // Re-populate original values from global 'currentStudent' or re-fetch
-    if(currentToken) showDashboard(); 
-  }
-
-  async function submitStory() {
-    const photoInput = document.getElementById('storyPhoto');
-    const name = document.getElementById('storyName').value.trim();
-    const details = document.getElementById('storyDetails').value.trim();
-    const achievement = document.getElementById('storyAchievement').value.trim();
-    const text = document.getElementById('storyText').value.trim();
-
-    if(!name || !details || !achievement || !text) {
-      alert('Please fill out all required fields.');
-      return;
-    }
-
-    const btn = document.getElementById('storySubmitBtn');
-    btn.disabled = true;
-    btn.innerText = 'Submitting...';
-
-    const formData = new FormData();
-    formData.append('studentName', name);
-    formData.append('studentDetails', details);
-    formData.append('achievementTag', achievement);
-    formData.append('story', text);
-    
-    if (photoInput.files.length > 0) {
-      formData.append('photo', photoInput.files[0]);
-    }
-    const videoInput = document.getElementById('storyVideo');
-    if (videoInput && videoInput.files.length > 0) {
-      formData.append('video', videoInput.files[0]);
-    }
-
-    const token = localStorage.getItem('vpt_student_token');
-
-    try {
-      const res = await fetch('http://localhost:8080/api/stories/submit', {
-        method: 'POST',
-        headers: {
-          'Authorization': 'Bearer ' + token
-        },
-        body: formData
-      });
-
-      if(res.ok) {
-        document.getElementById('storyMsg').style.display = 'block';
-        document.getElementById('storyMsg').innerText = '? Story submitted successfully! It will appear on the homepage once approved.';
-        document.getElementById('storyMsg').style.color = 'var(--emerald)';
-        
-        // clear fields
-        document.getElementById('storyName').value = '';
-        document.getElementById('storyDetails').value = '';
-        document.getElementById('storyAchievement').value = '';
-        document.getElementById('storyText').value = '';
-        if (photoInput) photoInput.value = '';
-      } else {
-        document.getElementById('storyMsg').style.display = 'block';
-        document.getElementById('storyMsg').innerText = '? Failed to submit story. Please try again.';
-        document.getElementById('storyMsg').style.color = 'red';
+      function previewReel(e) {
+        var t = document.getElementById("reelPreview");
+        e.files && e.files[0]
+          ? ((e = URL.createObjectURL(e.files[0])),
+            (t.src = e),
+            (t.style.display = "block"))
+          : ((t.style.display = "none"), (t.src = ""));
       }
-    } catch (e) {
-      console.error(e);
-      document.getElementById('storyMsg').style.display = 'block';
-      document.getElementById('storyMsg').innerText = '? Network error.';
-      document.getElementById('storyMsg').style.color = 'red';
-    } finally {
-      btn.disabled = false;
-      btn.innerText = 'Submit Story';
-    }
-  }
-</script>
-</body>
+      async function uploadProfilePhotoSidebar(e) {
+        if (e.files && 0 !== e.files.length) {
+          var t = new FormData();
+          t.append("photo", e.files[0]);
+          try {
+            var o = await fetch(API_BASE + "/api/students/me/photo", {
+              method: "POST",
+              headers: { Authorization: "Bearer " + currentToken },
+              body: t,
+            });
+            if (o.ok) showDashboard();
+            else
+              try {
+                var n = await o.json();
+                alert("Failed to upload profile picture: " + n.message);
+              } catch (e) {
+                alert(
+                  "Failed to upload profile picture (HTTP " + o.status + ")",
+                );
+              }
+          } catch (e) {
+            (console.error(e), alert("Network error."));
+          }
+        }
+      }
+      async function updateProfileDetails() {
+        let e = document.getElementById("profSaveBtn"),
+          t = document.getElementById("profSaveMsg"),
+          o = {
+            name: document.getElementById("profName").value.trim(),
+            studentPhone: document.getElementById("profPhone").value.trim(),
+            gender: document.getElementById("profGender").value,
+            classLevel: document.getElementById("profClass").value.trim(),
+            schoolCollege: document.getElementById("profSchool").value.trim(),
+            boardUniversity: document.getElementById("profBoard").value.trim(),
+            city: document.getElementById("profCity").value.trim(),
+            parentName: document.getElementById("profParentName").value.trim(),
+            parentPhone: document
+              .getElementById("profParentPhone")
+              .value.trim(),
+          };
+        ((e.disabled = !0), (e.textContent = "Saving..."));
+        try {
+          var n = await fetch(API_BASE + "/api/students/me", {
+              method: "PUT",
+              headers: {
+                Authorization: "Bearer " + currentToken,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify(o),
+            }),
+            r = await n.json();
+          n.ok && r.success
+            ? ((t.textContent = "Profile updated successfully!"),
+              (t.style.color = "var(--emerald)"),
+              (t.style.display = "block"),
+              showDashboard(),
+              setTimeout(() => {
+                ((t.style.display = "none"), cancelEditProfile());
+              }, 2e3))
+            : ((t.textContent = r.message || "Failed to update profile."),
+              (t.style.color = "red"),
+              (t.style.display = "block"));
+        } catch (e) {
+          ((t.textContent = "Network error."),
+            (t.style.color = "red"),
+            (t.style.display = "block"));
+        } finally {
+          ((e.disabled = !1), (e.textContent = "Save Changes"));
+        }
+      }
+      function toggleEditProfile() {
+        (document.querySelectorAll(".prof-input").forEach((e) => {
+          "profEmail" !== e.id && (e.disabled = !1);
+        }),
+          (document.getElementById("profEditBtn").style.display = "none"),
+          (document.getElementById("profSaveBtn").style.display =
+            "inline-block"),
+          (document.getElementById("profCancelBtn").style.display =
+            "inline-block"));
+      }
+      function cancelEditProfile() {
+        (document
+          .querySelectorAll(".prof-input")
+          .forEach((e) => (e.disabled = !0)),
+          (document.getElementById("profEditBtn").style.display =
+            "inline-block"),
+          (document.getElementById("profSaveBtn").style.display = "none"),
+          (document.getElementById("profCancelBtn").style.display = "none"),
+          currentToken && showDashboard());
+      }
+      async function cancelStudentBooking(e) {
+        var t = prompt("Enter reason for cancellation (optional):");
+        if (
+          null !== t &&
+          confirm("Are you sure you want to cancel this mentoring session?")
+        )
+          try {
+            var o =
+                API_BASE +
+                `/api/bookings/${e}/cancel` +
+                (t ? "?reason=" + encodeURIComponent(t) : ""),
+              n = await fetch(o, {
+                method: "POST",
+                headers: { Authorization: "Bearer " + currentToken },
+              }),
+              r = await n.json();
+            n.ok && r.success
+              ? (alert("✅ Session cancelled successfully."), showDashboard())
+              : alert(
+                  "❌ Error: " + (r.message || "Failed to cancel session."),
+                );
+          } catch (e) {
+            (console.error(e),
+              alert("❌ Connection error. Is the backend running?"));
+          }
+      }
+      function closeModal(e) {
+        document.getElementById(e).classList.remove("active");
+      }
+      currentToken
+        ? showDashboard()
+        : (document.getElementById("loginWrap").style.display = "flex");
+
+      // Check if redirected from a successful signup
+      (function() {
+        var urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('signup') === 'success') {
+          var msg = document.getElementById("loginMsg");
+          if (msg) {
+            msg.textContent = "✅ Registration successful! Please login below with your mobile number/email.";
+            msg.style.display = "block";
+            msg.style.color = "#15803d";
+            msg.style.backgroundColor = "#f0fdf4";
+            msg.style.border = "1.5px solid #86efac";
+          }
+        }
+      })();
+      let selectedStars = 5;
+      function openRateMentorModal(e, t) {
+        ((document.getElementById("rateBookingId").value = e),
+          (document.getElementById("rateMentorName").textContent = t),
+          setStars(5),
+          (document.getElementById("rateComment").value = ""),
+          document.getElementById("rateMentorModal").classList.add("active"));
+      }
+      function highlightStars(o) {
+        document.querySelectorAll(".star-rating").forEach((e, t) => {
+          e.style.color = t < o ? "var(--saffron)" : "#cbd5e1";
+        });
+      }
+      function resetStars() {
+        highlightStars(selectedStars);
+      }
+      function setStars(e) {
+        ((selectedStars = e),
+          highlightStars((document.getElementById("rateValue").value = e)));
+      }
+      function submitMentorRating(e) {
+        e.preventDefault();
+        var e = document.getElementById("rateBookingId").value,
+          t = document.getElementById("rateValue").value,
+          o = document.getElementById("rateComment").value.trim();
+        let n = document.getElementById("rateSubmitBtn");
+        ((n.disabled = !0),
+          (n.textContent = "Submitting..."),
+          fetch(
+            API_BASE +
+              `/api/bookings/${e}/rate?rating=${t}&comment=` +
+              encodeURIComponent(o),
+            {
+              method: "POST",
+              headers: { Authorization: "Bearer " + currentToken },
+            },
+          )
+            .then((e) => e.json())
+            .then((e) => {
+              e.success
+                ? (alert("✅ Rating submitted successfully!"),
+                  closeModal("rateMentorModal"),
+                  showDashboard())
+                : alert(
+                    "❌ Error: " + (e.message || "Failed to submit rating."),
+                  );
+            })
+            .catch((e) => {
+              (console.error(e), alert("❌ Connection error"));
+            })
+            .finally(() => {
+              ((n.disabled = !1), (n.textContent = "Submit Review"));
+            }));
+      }
+      function initReferralSection(e) {
+        var e = getReferralText(e),
+          t = document.getElementById("referralMsgText");
+        t && (t.textContent = e);
+      }
+      function getReferralText(e) {
+        let t = window.location.origin + "/student-register.html",
+          o = "";
+        if (e && e.name) o = ` (${e.name})`;
+        else if ((e = localStorage.getItem("vpt_student_profile")))
+          try {
+            var n = JSON.parse(e);
+            n.name && (o = ` (${n.name})`);
+          } catch (e) {}
+        return (
+          "Hey! I'm using UtsavPath to get expert career guidance, college admission updates, and scholarship info. Register here for free mentoring support: " +
+          t
+        );
+      }
+      function shareReferralWhatsApp() {
+        var e = getReferralText(),
+          e = "https://api.whatsapp.com/send?text=" + encodeURIComponent(e);
+        window.open(e, "_blank");
+      }
+      function copyReferralText() {
+        var e = getReferralText();
+        navigator.clipboard
+          .writeText(e)
+          .then(() => {
+            let e = document.getElementById("referralCopyMsg");
+            e &&
+              ((e.style.display = "inline"),
+              setTimeout(() => {
+                e.style.display = "none";
+              }, 3e3));
+          })
+          .catch((e) => {
+            console.error("Failed to copy text: ", e);
+          });
+      }
+      async function submitStory() {
+        var e = document.getElementById("storyPhoto"),
+          t = document.getElementById("storyName").value.trim(),
+          o = document.getElementById("storyDetails").value.trim(),
+          n = document.getElementById("storyAchievement").value.trim(),
+          r = document.getElementById("storyText").value.trim();
+        if (t && o && n && r) {
+          var a = document.getElementById("storySubmitBtn"),
+            i =
+              ((a.disabled = !0),
+              (a.innerText = "Submitting..."),
+              new FormData());
+          (i.append("studentName", t),
+            i.append("studentDetails", o),
+            i.append("achievementTag", n),
+            i.append("story", r),
+            0 < e.files.length && i.append("photo", e.files[0]),
+            (t = document.getElementById("storyVideo")) &&
+              0 < t.files.length &&
+              i.append("video", t.files[0]),
+            (o = localStorage.getItem("vpt_student_token")));
+          try {
+            (
+              await fetch(API_BASE + "/api/stories/submit", {
+                method: "POST",
+                headers: { Authorization: "Bearer " + o },
+                body: i,
+              })
+            ).ok
+              ? ((document.getElementById("storyMsg").style.display = "block"),
+                (document.getElementById("storyMsg").innerText =
+                  "? Story submitted successfully! It will appear on the homepage once approved."),
+                (document.getElementById("storyMsg").style.color =
+                  "var(--emerald)"),
+                (document.getElementById("storyName").value = ""),
+                (document.getElementById("storyDetails").value = ""),
+                (document.getElementById("storyAchievement").value = ""),
+                (document.getElementById("storyText").value = ""),
+                e && (e.value = ""))
+              : ((document.getElementById("storyMsg").style.display = "block"),
+                (document.getElementById("storyMsg").innerText =
+                  "? Failed to submit story. Please try again."),
+                (document.getElementById("storyMsg").style.color = "red"));
+          } catch (e) {
+            (console.error(e),
+              (document.getElementById("storyMsg").style.display = "block"),
+              (document.getElementById("storyMsg").innerText =
+                "? Network error."),
+              (document.getElementById("storyMsg").style.color = "red"));
+          } finally {
+            ((a.disabled = !1), (a.innerText = "Submit Story"));
+          }
+        } else alert("Please fill out all required fields.");
+      }
+
+      async function submitTopperApplication(e) {
+        e.preventDefault();
+
+        var name = document.getElementById("tpName").value.trim(),
+          category = document.getElementById("tpCategory").value,
+          percentage = document.getElementById("tpPercentage").value.trim(),
+          state = document.getElementById("tpState").value.trim(),
+          district = document.getElementById("tpDistrict").value.trim(),
+          college = document.getElementById("tpCollege").value.trim(),
+          course = document.getElementById("tpClass").value.trim(),
+          department = document.getElementById("tpDepartment").value.trim(),
+          batch = document.getElementById("tpBatch").value.trim(),
+          location = document.getElementById("tpLocation").value.trim(),
+          achievements = document.getElementById("tpAchievements").value.trim(),
+          linkedin = document.getElementById("tpLinkedIn").value.trim(),
+          testimonial = document.getElementById("tpTestimonial").value.trim(),
+          photo = document.getElementById("tpPhoto"),
+          video = document.getElementById("tpVideo");
+
+        if (
+          !name ||
+          !category ||
+          !percentage ||
+          !college ||
+          !photo.files.length
+        ) {
+          alert("Please fill all required fields and upload a photo.");
+          return;
+        }
+
+        var btn = document.getElementById("tpSubmitBtn");
+        btn.disabled = true;
+        btn.innerText = "Submitting...";
+
+        var formData = new FormData();
+        formData.append("studentName", name);
+        formData.append("category", category);
+        formData.append("percentage", percentage);
+        formData.append("state", state);
+        formData.append("district", district);
+        formData.append("college", college);
+        formData.append("classOrCourse", course);
+        formData.append("department", department);
+        formData.append("batchOrYear", batch);
+        formData.append("location", location);
+        formData.append("achievementDetails", achievements);
+        formData.append("linkedInUrl", linkedin);
+        formData.append("testimonial", testimonial);
+        formData.append("approved", "false"); // Student submissions are pending by default
+        formData.append("photo", photo.files[0]);
+
+        if (video && video.files.length > 0) {
+          formData.append("video", video.files[0]);
+        }
+
+        try {
+          var response = await fetch(API_BASE + "/api/toppers", {
+            method: "POST",
+            headers: { Authorization: "Bearer " + currentToken },
+            body: formData,
+          });
+
+          var msgDiv = document.getElementById("tpMsg");
+          if (response.ok) {
+            msgDiv.style.display = "block";
+            msgDiv.style.color = "var(--emerald)";
+            msgDiv.innerText =
+              "✅ Application submitted successfully! It is pending admin approval.";
+            document.getElementById("topperForm").reset();
+          } else {
+            msgDiv.style.display = "block";
+            msgDiv.style.color = "red";
+            msgDiv.innerText =
+              "❌ Failed to submit application. Please try again.";
+          }
+        } catch (err) {
+          console.error(err);
+          var msgDiv = document.getElementById("tpMsg");
+          msgDiv.style.display = "block";
+          msgDiv.style.color = "red";
+          msgDiv.innerText = "❌ Network error.";
+        } finally {
+          btn.disabled = false;
+          btn.innerText = "Submit Application";
+        }
+      }
+
+      async function submitSuccessStory(e) {
+        e.preventDefault();
+
+        var name = document.getElementById("stName").value;
+        var details = document.getElementById("stDetails").value;
+        var achievement = document.getElementById("stAchievement").value;
+        var story = document.getElementById("stStoryText").value;
+        var photo = document.getElementById("stPhoto");
+        var video = document.getElementById("stVideo");
+
+        if (!name || !details || !achievement || !story) {
+          alert("Please fill all required fields.");
+          return;
+        }
+
+        var btn = document.getElementById("stSubmitBtn");
+        btn.disabled = true;
+        btn.innerText = "Submitting...";
+
+        var formData = new FormData();
+        formData.append("studentName", name);
+        formData.append("studentDetails", details);
+        formData.append("achievementTag", achievement);
+        formData.append("story", story);
+
+        if (photo && photo.files.length > 0) {
+          formData.append("photo", photo.files[0]);
+        }
+
+        if (video && video.files.length > 0) {
+          formData.append("video", video.files[0]);
+        }
+
+        try {
+          var response = await fetch(API_BASE + "/api/stories/submit", {
+            method: "POST",
+            headers: { Authorization: "Bearer " + currentToken },
+            body: formData,
+          });
+
+          var msgDiv = document.getElementById("stMsg");
+          if (response.ok) {
+            msgDiv.style.display = "block";
+            msgDiv.style.color = "var(--emerald)";
+            msgDiv.innerText =
+              "✅ Success story submitted successfully! It is pending admin approval.";
+            document.getElementById("storyForm").reset();
+          } else {
+            msgDiv.style.display = "block";
+            msgDiv.style.color = "red";
+            msgDiv.innerText = "❌ Failed to submit story. Please try again.";
+          }
+        } catch (err) {
+          console.error(err);
+          var msgDiv = document.getElementById("stMsg");
+          msgDiv.style.display = "block";
+          msgDiv.style.color = "red";
+          msgDiv.innerText = "❌ Network error.";
+        } finally {
+          btn.disabled = false;
+          btn.innerText = "Submit Story";
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const mobileMenuToggle = document.getElementById("mobileMenuToggle");
+        const profileSidebar = document.querySelector(".profile-sidebar");
+        if (mobileMenuToggle && profileSidebar) {
+          mobileMenuToggle.addEventListener("click", function (e) {
+            this.classList.toggle("active");
+            profileSidebar.classList.toggle("open");
+            e.stopPropagation();
+          });
+          document.querySelectorAll(".side-link").forEach((link) => {
+            link.addEventListener("click", () => {
+              if (
+                window.innerWidth <= 768 &&
+                profileSidebar.classList.contains("open")
+              ) {
+                mobileMenuToggle.classList.remove("active");
+                profileSidebar.classList.remove("open");
+              }
+            });
+          });
+          document.addEventListener("click", function (e) {
+            if (
+              window.innerWidth <= 768 &&
+              profileSidebar.classList.contains("open") &&
+              !profileSidebar.contains(e.target) &&
+              !mobileMenuToggle.contains(e.target)
+            ) {
+              mobileMenuToggle.classList.remove("active");
+              profileSidebar.classList.remove("open");
+            }
+          });
+        }
+      });
+    </script>
+  </body>
 </html>
+
+

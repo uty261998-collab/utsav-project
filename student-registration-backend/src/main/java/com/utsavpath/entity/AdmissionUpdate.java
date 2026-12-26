@@ -44,12 +44,18 @@ public class AdmissionUpdate {
     @NotBlank
     private String officialLink;
 
+    /** State where the institution is situated */
+    private String state;
+
+    /** Target class level (e.g. Class 10, Class 12, UG, PG) */
+    private String classLevel;
+
     /** Short eligibility summary shown on the listing card */
-    @Lob
+    @Column(columnDefinition = "TEXT")
     private String eligibilitySummary;
 
     /** Step-by-step guide stored as plain text (newline-separated steps) */
-    @Lob
+    @Column(columnDefinition = "TEXT")
     private String readingGuide;
 
     /** YouTube URL or direct video URL for the guide video */

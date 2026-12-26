@@ -29,18 +29,18 @@
 
   /* ── WRAP ── */
   .wrap{max-width:980px; margin:0 auto; padding:32px;}
-  .page-head{padding:36px 0 18px;}
-  .page-head h1{font-family:'Fraunces',serif; font-size:38px; color:var(--indigo); line-height:1.08; margin-bottom:16px;}
-  .page-head p{font-size:16px; color:var(--ink-soft); line-height:1.75; max-width:760px;}
+  .page-head{padding:28px 0 12px;}
+  .page-head h1{font-family:'Fraunces',serif; font-size:38px; color:var(--indigo); line-height:1.08; margin-bottom:10px;}
+  .page-head p{font-size:16px; color:var(--ink-soft); line-height:1.65; max-width:760px;}
 
   /* ── BANNER ── */
-  .banner{background:linear-gradient(120deg, rgba(22,36,63,0.95), rgba(28,122,77,0.95)); color:#fff; border-radius:12px; padding:28px; margin-bottom:32px;}
-  .banner h2{font-size:26px; margin-bottom:12px;}
-  .banner p{font-size:15px; line-height:1.7;}
+  .banner{background:linear-gradient(120deg, rgba(22,36,63,0.95), rgba(28,122,77,0.95)); color:#fff; border-radius:12px; padding:20px 22px; margin-bottom:22px;}
+  .banner h2{font-size:22px; margin-bottom:8px;}
+  .banner p{font-size:14px; line-height:1.6;}
 
   /* ── FORM CARD ── */
-  .mentor-form{background:var(--paper); border:1px solid var(--hairline); border-radius:12px; padding:32px; box-shadow:0 20px 40px rgba(22,36,63,0.08);}
-  .field-group{display:grid; gap:18px;}
+  .mentor-form{background:var(--paper); border:1px solid var(--hairline); border-radius:12px; padding:28px; box-shadow:0 20px 40px rgba(22,36,63,0.08);}
+  .field-group{display:grid; gap:14px;}
   .form-row{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
   .form-row.full-width{grid-template-columns:1fr;}
   label{font-size:14px; font-weight:700; color:var(--indigo); margin-bottom:8px; display:block;}
@@ -48,7 +48,7 @@
   input:focus, textarea:focus, select:focus{outline:none; border-color:var(--saffron);}
   textarea{min-height:120px; resize:vertical;}
   .file-note{font-size:13px; color:var(--ink-soft); margin-top:6px;}
-  .submit-row{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-top:24px;}
+  .submit-row{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:18px;}
   .btn-primary{background:var(--saffron); color:#19130a; padding:15px 30px; border-radius:6px; font-weight:700; display:inline-block; transition:background .2s ease; border:none; cursor:pointer; font-family:'Hind',sans-serif; font-size:16px;}
   .btn-primary:hover{background:var(--saffron-deep);}
   .btn-primary:disabled{background:#c9a87a; cursor:not-allowed;}
@@ -59,7 +59,7 @@
   .msg-box.success{background:var(--success-bg); border-color:var(--emerald); color:#145c39;}
   .msg-box.error{background:var(--danger-bg); border-color:var(--danger); color:var(--danger);}
   .msg-box.info{background:rgba(22,36,63,0.06); border-color:var(--indigo); color:var(--indigo);}
-  .note-box{background:rgba(28,122,77,0.08); border-left:4px solid var(--emerald); padding:20px 22px; border-radius:8px; color:var(--ink-soft); margin-top:26px;}
+  .note-box{background:rgba(28,122,77,0.08); border-left:4px solid var(--emerald); padding:14px 18px; border-radius:8px; color:var(--ink-soft); margin-top:18px;}
 
   /* ── OTP STEP ── */
   #otpStep{display:none;}
@@ -68,10 +68,24 @@
   .otp-card h2{font-family:'Fraunces',serif; font-size:28px; color:var(--indigo); margin-bottom:10px;}
   .otp-card .otp-desc{font-size:15px; color:var(--ink-soft); line-height:1.7; margin-bottom:28px;}
   .otp-card .phone-badge{display:inline-block; background:rgba(22,36,63,0.08); color:var(--indigo); font-weight:700; padding:6px 18px; border-radius:30px; font-size:15px; margin-bottom:28px;}
-  .otp-inputs{display:flex; gap:12px; justify-content:center; margin-bottom:24px;}
-  .otp-digit{width:54px; height:60px; border:2px solid var(--hairline); border-radius:10px; text-align:center; font-size:26px; font-weight:700; color:var(--indigo); background:#fafafa; transition:border-color .2s; font-family:'Hind',sans-serif;}
+  .otp-inputs{display:flex; gap:10px; justify-content:center; margin-bottom:24px; width:100%;}
+  .otp-digit{
+    flex:1; min-width:0; max-width:54px;
+    height:58px;
+    padding:0;                      /* override global input padding */
+    border:2px solid var(--hairline);
+    border-radius:10px;
+    text-align:center;
+    display:flex; align-items:center; justify-content:center;
+    font-size:24px; font-weight:700;
+    color:var(--indigo);
+    background:#fafafa;
+    transition:border-color .2s;
+    font-family:'Hind',sans-serif;
+    line-height:1;
+  }
   .otp-digit:focus{outline:none; border-color:var(--saffron); background:#fff; box-shadow:0 0 0 3px rgba(224,131,46,0.15);}
-  .otp-verify-btn{width:100%; padding:16px; background:var(--emerald); color:#fff; border:none; border-radius:8px; font-size:17px; font-weight:700; cursor:pointer; font-family:'Hind',sans-serif; transition:background .2s; margin-bottom:16px;}
+  .otp-verify-btn{width:100%; padding:14px; background:var(--emerald); color:#fff; border:none; border-radius:8px; font-size:16px; font-weight:700; cursor:pointer; font-family:'Hind',sans-serif; transition:background .2s; margin-bottom:14px;}
   .otp-verify-btn:hover{background:#155e39;}
   .otp-verify-btn:disabled{background:#7ab89a; cursor:not-allowed;}
   .resend-row{font-size:14px; color:var(--ink-soft);}
@@ -80,12 +94,43 @@
   #resendTimer{font-weight:600;}
 
   /* ── SUCCESS STATE ── */
-  #successStep{display:none; text-align:center; padding:60px 20px;}
-  .success-icon{font-size:72px; margin-bottom:20px;}
-  .success-step h2{font-family:'Fraunces',serif; font-size:32px; color:var(--emerald); margin-bottom:12px;}
-  .success-step p{font-size:16px; color:var(--ink-soft); line-height:1.7; max-width:520px; margin:0 auto 28px;}
+  #successStep{display:none; text-align:center; padding:32px 16px;}
+  .success-icon{font-size:56px; margin-bottom:12px;}
+  .success-step h2{font-family:'Fraunces',serif; font-size:28px; color:var(--emerald); margin-bottom:10px;}
+  .success-step p{font-size:15px; color:var(--ink-soft); line-height:1.65; max-width:520px; margin:0 auto 20px;}
 
-  @media (max-width:860px){.form-row{grid-template-columns:1fr;} .submit-row{justify-content:flex-start;} .otp-card{padding:32px 20px;}}
+  @media (max-width:860px){
+    .form-row{grid-template-columns:1fr;}
+    .submit-row{justify-content:flex-start;}
+    .otp-card{padding:28px 18px;}
+    .otp-digit{height:52px; font-size:22px; padding:0;}
+  }
+  @media (max-width:520px){
+    .wrap{padding:14px;}
+    .page-head{padding:18px 0 8px;}
+    .page-head h1{font-size:26px; margin-bottom:6px;}
+    .page-head p{font-size:14px;}
+    .banner{padding:14px 16px; margin-bottom:14px;}
+    .banner h2{font-size:18px; margin-bottom:6px;}
+    .mentor-form{padding:18px 14px;}
+    .field-group{gap:10px;}
+    .note-box{padding:12px 14px; margin-top:14px;}
+    #successStep{padding:20px 12px;}
+    .success-icon{font-size:44px; margin-bottom:8px;}
+    .success-step h2{font-size:22px; margin-bottom:8px;}
+    .success-step p{font-size:14px; margin-bottom:16px;}
+    .submit-row{margin-top:14px;}
+    /* OTP screen on small phones */
+    .otp-card{padding:20px 12px; border-radius:12px;}
+    .otp-icon{font-size:40px; margin-bottom:10px;}
+    .otp-card h2{font-size:22px; margin-bottom:8px;}
+    .otp-card .otp-desc{font-size:13px; margin-bottom:14px;}
+    .otp-card .phone-badge{font-size:13px; padding:5px 12px; margin-bottom:14px;}
+    .otp-inputs{gap:6px; margin-bottom:16px;}
+    .otp-digit{height:46px; font-size:20px; border-radius:8px; padding:0;}
+    .otp-verify-btn{padding:13px; font-size:15px; margin-bottom:12px;}
+    .resend-row{font-size:13px;}
+  }
 </style>
 
   </head>
@@ -93,7 +138,7 @@
   <div class="wrap">
     <div class="page-head">
       <h1>Mentor Registration</h1>
-      <p>Apply to join UtsavPath as a mentor and support students across Uttar Pradesh with career counselling, CUET guidance, and scholarship pathways.</p>
+      <p>Apply to join UtsavPath as a mentor and guide students on their academic journey with career counselling, college admission guidance, and scholarship pathways.</p>
     </div>
 
     <div class="banner">
@@ -127,23 +172,7 @@
             </div>
           </div>
 
-          <div class="form-row">
-            <div>
-              <label for="mentor-password">Password</label>
-              <div style="position: relative;">
-                <input id="mentor-password" name="password" type="password" placeholder="Create a strong password" minlength="8" required style="padding-right: 40px;">
-                <button type="button" onclick="togglePw('mentor-password', this)" style="position:absolute; right:10px; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; font-size:18px;" tabindex="-1">👁️</button>
-              </div>
-            </div>
-            <div>
-              <label for="mentor-confirm-password">Confirm Password</label>
-              <div style="position: relative;">
-                <input id="mentor-confirm-password" name="confirmPassword" type="password" placeholder="Confirm password" minlength="8" required style="padding-right: 40px;">
-                <button type="button" onclick="togglePw('mentor-confirm-password', this)" style="position:absolute; right:10px; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; font-size:18px;" tabindex="-1">👁️</button>
-              </div>
-            </div>
-          </div>
-          <div id="pw-match-error" style="color:var(--danger); font-size:13px; display:none; font-weight:600; margin-top:-10px;">Passwords do not match.</div>
+
 
           <div class="form-row">
             <div>
@@ -237,9 +266,9 @@
       <div class="success-icon">🎉</div>
       <h2>Application Submitted!</h2>
       <p>Your application has been received and is now <strong>under review</strong>. You will be able to log in to your dashboard once an admin approves your profile.</p>
-      <div style="display: flex; gap: 16px; justify-content: center; margin-top: 24px; flex-wrap: wrap;">
-        <a href="mentor-dashboard.html" class="btn-primary">Login to Dashboard</a>
-        <a href="website.html" class="btn-primary" style="background: rgba(22,36,63,0.08); color: var(--indigo);">Go to Home Page</a>
+      <div style="display:flex; gap:12px; justify-content:center; margin-top:16px; flex-wrap:wrap; padding:0 8px;">
+        <a href="mentor-dashboard.html" class="btn-primary" style="flex:1; min-width:140px; max-width:220px; text-align:center;">Login to Dashboard</a>
+        <a href="website.html" class="btn-primary" style="flex:1; min-width:140px; max-width:220px; text-align:center; background:rgba(22,36,63,0.08); color:var(--indigo);">Go to Home Page</a>
       </div>
     </div>
   </div>
@@ -264,41 +293,7 @@
       if (el) { el.style.display = 'none'; }
     }
 
-    function isStrongPassword(pw) {
-      return /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/.test(pw);
-    }
 
-
-
-    function togglePw(inputId, btn) {
-      const input = document.getElementById(inputId);
-      if (input.type === 'password') {
-        input.type = 'text';
-        btn.textContent = '🙈';
-      } else {
-        input.type = 'password';
-        btn.textContent = '👁️';
-      }
-    }
-
-    const pwInput = document.getElementById('mentor-password');
-    const confirmPwInput = document.getElementById('mentor-confirm-password');
-    const pwError = document.getElementById('pw-match-error');
-
-    function checkPasswordsMatch() {
-      if (pwInput.value && confirmPwInput.value) {
-        if (pwInput.value !== confirmPwInput.value) {
-          pwError.style.display = 'block';
-        } else {
-          pwError.style.display = 'none';
-        }
-      } else {
-        pwError.style.display = 'none';
-      }
-    }
-
-    pwInput.addEventListener('input', checkPasswordsMatch);
-    confirmPwInput.addEventListener('input', checkPasswordsMatch);
 
     // ── OTP digit input auto-advance ─────────────────────────────────────────
     const digits = ['d1','d2','d3','d4','d5','d6'];
@@ -341,18 +336,7 @@
 
 
       const formData = new FormData(mentorForm);
-      const password        = formData.get('password');
-      const confirmPassword = formData.get('confirmPassword');
       const phone           = formData.get('phone').replace(/[^0-9]/g, '');
-
-      if (!isStrongPassword(password)) {
-        showMsg('form-message', 'Password must be at least 8 characters and include uppercase, lowercase, a number, and a special character.');
-        return;
-      }
-      if (password !== confirmPassword) {
-        showMsg('form-message', 'Passwords do not match.');
-        return;
-      }
       if (!/^[6-9][0-9]{9}$/.test(phone)) {
         showMsg('form-message', 'Please enter a valid 10-digit Indian mobile number.');
         return;
@@ -373,9 +357,11 @@
           return;
         }
 
-        // Registration saved SKIP OTP for testing and show success directly
+        // Registration saved, now show OTP step
+        registeredPhone = phone;
         document.getElementById('formStep').style.display = 'none';
-        document.getElementById('successStep').style.display = 'block';
+        document.getElementById('otpStep').style.display = 'block';
+        startResendTimer();
         window.scrollTo({ top: 0, behavior: 'smooth' });
 
       } catch (err) {

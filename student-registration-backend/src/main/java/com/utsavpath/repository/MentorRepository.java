@@ -8,8 +8,9 @@ import java.util.Optional;
 
 public interface MentorRepository extends JpaRepository<Mentor, Long> {
     Optional<Mentor> findByEmail(String email);
-    Optional<Mentor> findByPhone(String phone);
+    Optional<Mentor> findFirstByPhoneOrderByCreatedAtDesc(String phone);
     Optional<Mentor> findByVerificationToken(String verificationToken);
     List<Mentor> findAllByEmailVerifiedTrueAndStatusOrderByAvgRatingDesc(String status);
+    List<Mentor> findAllByEmailVerifiedTrueAndStatus(String status);
     List<Mentor> findAllByStatus(String status);
 }

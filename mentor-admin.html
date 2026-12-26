@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -33,10 +33,10 @@
       min-height: 100vh;
     }
 
-    /* ── PAGE ── */
+    /* â”€â”€ PAGE â”€â”€ */
     .page { width: min(1200px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 60px; }
 
-    /* ── HERO ── */
+    /* â”€â”€ HERO â”€â”€ */
     .hero { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; margin-bottom: 28px; }
     .hero h1 { font-family: 'Fraunces', serif; font-size: clamp(1.8rem, 2.6vw, 2.8rem); line-height: 1.05; }
     .hero p { margin: 10px 0 0; color: var(--muted); font-size: 0.95rem; line-height: 1.7; max-width: 640px; }
@@ -47,7 +47,7 @@
     .button.secondary { background: rgba(255,255,255,0.08); color: var(--text); }
     .button.link { background: transparent; color: #93c5fd; text-decoration: none; display: inline-flex; align-items: center; }
 
-    /* ── TABS ── */
+    /* â”€â”€ TABS â”€â”€ */
     .tab-bar { display: flex; gap: 4px; background: rgba(255,255,255,0.05); border-radius: 16px; padding: 6px; margin-bottom: 28px; width: fit-content; }
     .tab-btn {
       padding: 10px 22px; border-radius: 12px; border: none; cursor: pointer;
@@ -58,13 +58,13 @@
     .tab-btn.active { background: rgba(255,255,255,0.12); color: var(--text); }
     .tab-btn.active .tab-count { background: var(--accent); color: #101828; }
 
-    /* ── PANEL ── */
+    /* â”€â”€ PANEL â”€â”€ */
     .panel { border: 1px solid rgba(148,163,184,0.1); background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px; }
     .panel-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 22px; }
     .panel-header h2 { font-size: 1.1rem; font-family: 'Fraunces', serif; }
     .panel-meta { color: var(--muted); font-size: 0.9rem; }
 
-    /* ── TOOLBAR ── */
+    /* â”€â”€ TOOLBAR â”€â”€ */
     .toolbar { display: flex; gap: 12px; margin-bottom: 22px; flex-wrap: wrap; }
     .toolbar input, .toolbar select {
       flex: 1; min-width: 160px; appearance: none;
@@ -75,7 +75,7 @@
     .toolbar input::placeholder { color: var(--muted); }
     .toolbar input:focus, .toolbar select:focus { border-color: var(--accent); }
 
-    /* ── MENTOR CARDS GRID ── */
+    /* â”€â”€ MENTOR CARDS GRID â”€â”€ */
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
     .card {
       background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
@@ -102,11 +102,11 @@
     .approve { background: linear-gradient(135deg, #22c55e, #34d399); color: #08201a; }
     .reject  { background: linear-gradient(135deg, #ef4444, #fb7185); color: #fff; }
 
-    /* ── EMPTY STATE ── */
+    /* â”€â”€ EMPTY STATE â”€â”€ */
     .empty-state { text-align: center; padding: 50px 22px; border-radius: 20px; background: rgba(255,255,255,0.03); border: 1px dashed rgba(148,163,184,0.18); color: var(--muted); }
     .empty-state h3 { margin: 0 0 10px; font-size: 1.2rem; color: var(--text); }
 
-    /* ── BOOKING CARDS ── */
+    /* â”€â”€ BOOKING CARDS â”€â”€ */
     .booking-card {
       background: linear-gradient(160deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
       border: 1px solid rgba(148,163,184,0.14); border-radius: 20px;
@@ -142,7 +142,7 @@
     .accepted-badge { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #4ade80; }
     .accepted-badge .meet-link-val { color: #93c5fd; font-size: 12px; text-decoration: underline; }
 
-    /* ── AVAILABILITY BUILDER ── */
+    /* â”€â”€ AVAILABILITY BUILDER â”€â”€ */
     .avail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
     .avail-form { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 18px; padding: 24px; }
     .avail-form h3 { font-family: 'Fraunces', serif; font-size: 1.1rem; margin-bottom: 18px; }
@@ -170,11 +170,11 @@
     .slot-dur  { color: #a5b4fc; font-size: 12px; }
     .del-slot  { background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid rgba(239,68,68,0.2); border-radius: 8px; padding: 5px 12px; cursor: pointer; font-size: 12px; font-family: 'Inter', sans-serif; }
 
-    /* ── TOAST ── */
+    /* â”€â”€ TOAST â”€â”€ */
     .toast { position: fixed; right: 20px; bottom: 20px; min-width: 260px; padding: 14px 20px; border-radius: 16px; background: rgba(15,23,42,0.97); color: #fff; box-shadow: 0 24px 48px rgba(15,23,42,0.45); opacity: 0; transform: translateY(12px); transition: opacity .25s ease, transform .25s ease; z-index: 999; border: 1px solid var(--border); }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    /* ── PROFILE REVIEW DRAWER ── */
+    /* â”€â”€ PROFILE REVIEW DRAWER â”€â”€ */
     .drawer-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.72); z-index:500; align-items:flex-start; justify-content:flex-end; }
     .drawer-overlay.open { display:flex; }
     .drawer { width:min(680px, 100vw); height:100vh; background:#0f172a; border-left:1px solid rgba(148,163,184,0.15); display:flex; flex-direction:column; animation:slideIn .25s ease; overflow:hidden; }
@@ -234,42 +234,42 @@
         <p>Set mentor availability slots, review student bookings, and send Google Meet links to confirmed students.</p>
       </div>
       <div class="hero-actions">
-        <a class="button link" href="website.html">← Back to website</a>
-        <button class="button secondary" onclick="refreshAll()">↻ Refresh</button>
+        <a class="button link" href="website.html">â† Back to website</a>
+        <button class="button secondary" onclick="refreshAll()">â†» Refresh</button>
       </div>
     </section>
 
     <div class="tab-bar">
       <button class="tab-btn active" id="tab-avail" onclick="showTab('avail')">
-        📅 Set Availability <span class="tab-count" id="slotCount">0</span>
+        ðŸ“… Set Availability <span class="tab-count" id="slotCount">0</span>
       </button>
       <button class="tab-btn" id="tab-overview" onclick="showTab('overview')">
-        🗓️ Master Schedule
+        ðŸ—“ï¸ Master Schedule
       </button>
       <button class="tab-btn" id="tab-bookings" onclick="showTab('bookings')">
-        📋 Student Bookings <span class="tab-count" id="bookingCount">0</span>
+        ðŸ“‹ Student Bookings <span class="tab-count" id="bookingCount">0</span>
       </button>
       <button class="tab-btn" id="tab-mentors" onclick="showTab('mentors')">
-        👥 Mentor Applications <span class="tab-count" id="mentorCount">0</span>
+        ðŸ‘¥ Mentor Applications <span class="tab-count" id="mentorCount">0</span>
       </button>
-      <button class="tab-btn" id="tab-admissions" onclick="showTab('admissions')">
-        📢 Manage Admissions
+      <button class="tab-btn" id="tab-admissions" onclick="showTab('admissions')" style="display:none">
+        ðŸ“¢ Manage Admissions
       </button>
       <button class="tab-btn" id="tab-stories" onclick="showTab('stories')">
-        🌟 Success Stories <span class="tab-count" id="storyCount">0</span>
+        ðŸŒŸ Success Stories <span class="tab-count" id="storyCount">0</span>
       </button>
       <button class="tab-btn" id="tab-admission-updates" onclick="showTab('admission-updates')">
-        🎓 Admission Updates <span class="tab-count" id="admUpdateCount">0</span>
+        ðŸŽ“ Admission Updates <span class="tab-count" id="admUpdateCount">0</span>
       </button>
       <button class="tab-btn" id="tab-toppers" onclick="showTab('toppers')">
-        🏆 Manage Toppers
+        ðŸ† Manage Toppers
       </button>
       <button class="tab-btn" id="tab-quotes" onclick="showTab('quotes')">
-        💬 Daily Quotes
+        ðŸ’¬ Daily Quotes
       </button>
     </div>
 
-    <!-- ══ TAB: AVAILABILITY ══ -->
+    <!-- â•â• TAB: AVAILABILITY â•â• -->
     <div id="tab-avail-content">
       <div class="panel">
         <div class="panel-header">
@@ -291,7 +291,7 @@
 
         <div class="avail-grid">
           <div class="avail-form">
-            <h3>➕ Add New Slot</h3>
+            <h3>âž• Add New Slot</h3>
             <div class="avail-form-grid">
               <div class="field">
                 <label>Day of Week</label>
@@ -331,7 +331,7 @@
       </div>
     </div>
 
-    <!-- ══ TAB: BOOKINGS ══ -->
+    <!-- â•â• TAB: BOOKINGS â•â• -->
     <div id="tab-bookings-content" style="display:none">
       <div class="panel">
         <div class="panel-header">
@@ -339,10 +339,10 @@
             <h2>Student Booking Requests</h2>
             <div class="panel-meta">Review session requests, accept/reject, and send Google Meet links to confirmed students.</div>
           </div>
-          <button class="button secondary" onclick="renderBookings()">↻ Refresh</button>
+          <button class="button secondary" onclick="renderBookings()">â†» Refresh</button>
         </div>
         <div class="toolbar">
-          <input id="bkSearch" type="search" placeholder="Search by student name, mentor or date…" oninput="renderBookings()">
+          <input id="bkSearch" type="search" placeholder="Search by student name, mentor or dateâ€¦" oninput="renderBookings()">
           <select id="bkFilter" onchange="renderBookings()">
             <option value="">All statuses</option>
             <option value="pending">Pending</option>
@@ -358,7 +358,7 @@
       </div>
     </div>
 
-    <!-- ══ TAB: MENTOR APPLICATIONS ══ -->
+    <!-- â•â• TAB: MENTOR APPLICATIONS â•â• -->
     <div id="tab-mentors-content" style="display:none">
       <div class="panel">
         <div class="panel-header">
@@ -385,7 +385,7 @@
       </div>
     </div>
 
-    <!-- ══ TAB: AVAILABILITY OVERVIEW ══ -->
+    <!-- â•â• TAB: AVAILABILITY OVERVIEW â•â• -->
     <div id="tab-overview-content" style="display:none">
       <div class="panel">
         <div class="panel-header">
@@ -393,7 +393,7 @@
             <h2>Master Availability Schedule</h2>
             <div class="panel-meta">A consolidated view of all mentor availability for the upcoming days.</div>
           </div>
-          <button class="button secondary" onclick="renderOverview()">↻ Refresh</button>
+          <button class="button secondary" onclick="renderOverview()">â†» Refresh</button>
         </div>
         <div class="grid" id="overviewGrid"></div>
         <div id="overviewEmpty" class="empty-state" style="display:none">
@@ -403,7 +403,7 @@
       </div>
     </div>
 
-    <!-- ══ TAB: ADMISSIONS ══ -->
+    <!-- â•â• TAB: ADMISSIONS â•â• -->
     <div id="tab-admissions-content" style="display:none">
       <div class="panel">
         <div class="panel-header">
@@ -415,7 +415,7 @@
 
         <div class="avail-grid">
           <div class="avail-form">
-            <h3>➕ Add New Update</h3>
+            <h3>âž• Add New Update</h3>
             <div class="avail-form-grid" id="admForm">
               <div class="field full">
                 <label>Institution & Program Title</label>
@@ -451,7 +451,7 @@
       </div>
     </div>
 
-    <!-- ══ TAB: SUCCESS STORIES ══ -->
+    <!-- â•â• TAB: SUCCESS STORIES â•â• -->
     <div id="tab-stories-content" style="display:none">
       <div class="panel">
         <div class="panel-header">
@@ -459,7 +459,7 @@
             <h2>Review Success Stories</h2>
             <div class="panel-meta">Approve stories submitted by students to display them on the homepage.</div>
           </div>
-          <button class="button secondary" onclick="renderStories()">↻ Refresh</button>
+          <button class="button secondary" onclick="renderStories()">â†» Refresh</button>
         </div>
         <div class="grid" id="storiesGrid"></div>
         <div id="storiesEmpty" class="empty-state" style="display:none">
@@ -469,26 +469,26 @@
       </div>
     </div>
 
-    <!-- ══ TAB: ADMISSION UPDATES ══ -->
+    <!-- â•â• TAB: ADMISSION UPDATES â•â• -->
     <div id="tab-admission-updates-content" style="display:none">
       <div class="panel">
         <div class="panel-header">
           <div>
-            <h2>🎓 Admission Updates</h2>
+            <h2>ðŸŽ“ Admission Updates</h2>
             <div class="panel-meta">Create and manage public admission info entries shown on <a href="admission-info.html" target="_blank" style="color:#93c5fd;">admission-info.html</a>.</div>
           </div>
-          <button class="button secondary" onclick="loadAdmUpdates()">↻ Refresh</button>
+          <button class="button secondary" onclick="loadAdmUpdates()">â†» Refresh</button>
         </div>
 
         <div class="avail-grid">
           <!-- Create / Edit Form -->
           <div class="avail-form" style="display:flex;flex-direction:column;gap:14px;">
-            <h3 id="admFormTitle">➕ New Admission Update</h3>
+            <h3 id="admFormTitle">âž• New Admission Update</h3>
             <input type="hidden" id="admUpdateEditId">
 
             <div class="field">
               <label>Institution Name & Programme</label>
-              <input type="text" id="admUpdateTitle" placeholder="e.g. Lucknow University - UG Admissions 2026–27">
+              <input type="text" id="admUpdateTitle" placeholder="e.g. Lucknow University - UG Admissions 2026â€“27">
             </div>
 
             <div class="avail-form-grid">
@@ -529,7 +529,7 @@
 
             <div class="field">
               <label>Eligibility Summary</label>
-              <textarea id="admUpdateEligibility" style="width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:12px;background:rgba(255,255,255,0.05);color:var(--text);font-family:Inter,sans-serif;font-size:14px;outline:none;resize:vertical;min-height:90px;" placeholder="Short eligibility criteria shown on listing card…"></textarea>
+              <textarea id="admUpdateEligibility" style="width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:12px;background:rgba(255,255,255,0.05);color:var(--text);font-family:Inter,sans-serif;font-size:14px;outline:none;resize:vertical;min-height:90px;" placeholder="Short eligibility criteria shown on listing cardâ€¦"></textarea>
             </div>
 
             <div class="field">
@@ -548,8 +548,8 @@
             </div>
 
             <div style="display:flex;gap:10px;">
-              <button class="add-slot-btn" onclick="saveAdmUpdate()" style="flex:1;">💾 Save</button>
-              <button onclick="resetAdmForm()" style="flex:0 0 auto;padding:12px 18px;border:1px solid var(--border);border-radius:12px;background:transparent;color:var(--muted);cursor:pointer;font-family:Inter,sans-serif;font-size:14px;">✕ Reset</button>
+              <button class="add-slot-btn" onclick="saveAdmUpdate()" style="flex:1;">ðŸ’¾ Save</button>
+              <button onclick="resetAdmForm()" style="flex:0 0 auto;padding:12px 18px;border:1px solid var(--border);border-radius:12px;background:transparent;color:var(--muted);cursor:pointer;font-family:Inter,sans-serif;font-size:14px;">âœ• Reset</button>
             </div>
           </div>
 
@@ -557,16 +557,16 @@
           <div class="slots-list">
             <h3 style="display:flex;justify-content:space-between;align-items:center;">
               Published Updates
-              <a href="admission-info.html" target="_blank" style="font-size:12px;color:#93c5fd;font-weight:600;">View public page ↗</a>
+              <a href="admission-info.html" target="_blank" style="font-size:12px;color:#93c5fd;font-weight:600;">View public page â†—</a>
             </h3>
-            <div id="admUpdateList"><p style="color:var(--muted);font-size:14px;">Loading…</p></div>
+            <div id="admUpdateList"><p style="color:var(--muted);font-size:14px;">Loadingâ€¦</p></div>
           </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- ══ TAB: TOPPERS ══ -->
+    <!-- â•â• TAB: TOPPERS â•â• -->
     <div id="tab-toppers-content" style="display:none">
       <div class="panel">
         <div class="panel-header">
@@ -577,7 +577,7 @@
         </div>
         <div class="avail-grid">
           <div class="avail-form">
-            <h3>➕ Add New Topper</h3>
+            <h3>âž• Add New Topper</h3>
             <form id="topperForm" onsubmit="submitTopper(event)">
               <div class="avail-form-grid">
                 <div class="field">
@@ -619,7 +619,7 @@
       </div>
     </div>
     
-    <!-- ══ TAB: QUOTES ══ -->
+    <!-- â•â• TAB: QUOTES â•â• -->
     <div id="tab-quotes-content" style="display:none">
       <div class="panel">
         <div class="panel-header">
@@ -630,7 +630,7 @@
         </div>
         <div class="avail-grid">
           <div class="avail-form">
-            <h3>➕ Add New Quote</h3>
+            <h3>âž• Add New Quote</h3>
             <form id="quoteForm" onsubmit="submitQuote(event)">
               <div class="avail-form-grid">
                 <div class="field">
@@ -658,12 +658,12 @@
   </main>
   <div id="toast" class="toast"></div>
 
-  <!-- ══ FULL PROFILE REVIEW DRAWER ══ -->
+  <!-- â•â• FULL PROFILE REVIEW DRAWER â•â• -->
   <div class="drawer-overlay" id="profileDrawer" onclick="closeDrawerOnOverlay(event)">
     <div class="drawer" id="drawerPanel">
       <div class="drawer-topbar">
-        <h2>🔍 Full Mentor Review</h2>
-        <button class="drawer-close" onclick="closeDrawer()">✕</button>
+        <h2>ðŸ” Full Mentor Review</h2>
+        <button class="drawer-close" onclick="closeDrawer()">âœ•</button>
       </div>
       <div class="drawer-body" id="drawerBody"></div>
       <div class="drawer-actions" id="drawerActions"></div>
@@ -705,7 +705,7 @@
     if (name==='quotes') loadQuotesAdmin();
   }
 
-  // ─── UTILITIES ───────────────────────────────────────────────────────
+  // â”€â”€â”€ UTILITIES â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   function initials(n) { return (n||'NA').split(' ').filter(Boolean).slice(0,2).map(p=>p[0].toUpperCase()).join(''); }
   function fmtDate(v) { if(!v) return 'Unknown'; const d=new Date(v); return isNaN(d)?'Unknown':d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}); }
 
@@ -716,7 +716,7 @@
   function parseKey(s){const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);}
   function fmtDateDisp(key){const d=parseKey(key);return `${DAYS[d.getDay()]}, ${d.getDate()} ${MONS[d.getMonth()]}`;}
 
-  // ─── AVAILABILITY ─────────────────────────────────────────────────────
+  // â”€â”€â”€ AVAILABILITY â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   function getSlots() { return JSON.parse(localStorage.getItem('vpt_availability')||'[]'); }
   function saveSlots(s){ localStorage.setItem('vpt_availability',JSON.stringify(s)); updateSlotCount(); }
   function updateSlotCount(){ document.getElementById('slotCount').textContent = getSlots().length; }
@@ -728,7 +728,7 @@
     const end      = document.getElementById('slotEnd').value;
     const dur      = parseInt(document.getElementById('slotDuration').value);
 
-    if (!start || !end || start >= end) { toast('⚠️ Please set a valid start and end time.'); return; }
+    if (!start || !end || start >= end) { toast('âš ï¸ Please set a valid start and end time.'); return; }
 
     // Generate time slots every `dur` minutes between start and end
     const slots = getSlots();
@@ -758,13 +758,13 @@
     }
     saveSlots(slots);
     renderSlotsList();
-    toast(`✅ Added ${added} slots for ${day} (${start}–${end}, ${dur} min each) over the next 4 weeks`);
+    toast(`âœ… Added ${added} slots for ${day} (${start}â€“${end}, ${dur} min each) over the next 4 weeks`);
   }
 
   function deleteSlot(id) {
     const slots = getSlots().filter(s=>s.id!==id);
     saveSlots(slots); renderSlotsList();
-    toast('🗑 Slot removed');
+    toast('ðŸ—‘ Slot removed');
   }
 
   function clearAllSlots() {
@@ -772,7 +772,7 @@
     const mentorId = parseInt(document.getElementById('availMentorSelect').value);
     const slots = getSlots().filter(s=>s.mentorId!==mentorId);
     saveSlots(slots); renderSlotsList();
-    toast('🗑 All slots for this mentor cleared');
+    toast('ðŸ—‘ All slots for this mentor cleared');
   }
 
   function renderSlotsList() {
@@ -792,9 +792,9 @@
             <span class="slot-day" style="font-size:13px;">${fmtDateDisp(s.date)}</span>
             <span class="slot-time">${fmtTime(s.time)}</span>
             <span class="slot-dur">${s.duration}min</span>
-            <button class="del-slot" onclick="deleteSlot('${s.id}')">✕</button>
+            <button class="del-slot" onclick="deleteSlot('${s.id}')">âœ•</button>
           </div>`).join('')}
-        ${daySlots.length>6?`<div style="font-size:12px;color:var(--muted);padding:6px 0;">…and ${daySlots.length-6} more</div>`:''}
+        ${daySlots.length>6?`<div style="font-size:12px;color:var(--muted);padding:6px 0;">â€¦and ${daySlots.length-6} more</div>`:''}
       </div>`).join('<hr style="border:0;border-top:1px solid rgba(148,163,184,0.1);margin:10px 0;">');
   }
 
@@ -846,24 +846,43 @@
     }).join('');
   }
 
-  // ─── BOOKINGS ─────────────────────────────────────────────────────────
-  function getBookings() { return JSON.parse(localStorage.getItem('vpt_bookings')||'[]'); }
-  function saveBookings(b){ localStorage.setItem('vpt_bookings',JSON.stringify(b)); }
-  function updateBookingCount(){ document.getElementById('bookingCount').textContent = getBookings().filter(b=>b.status==='pending').length; }
+  // â”€â”€â”€ BOOKINGS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // â”€â”€â”€ BOOKINGS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  let cachedBookings = [];
+
+  async function loadBookings() {
+    try {
+      const res = await fetch('http://localhost:8080/api/bookings');
+      if (res.ok) {
+        cachedBookings = await res.json();
+      }
+    } catch(err) {
+      console.error("Failed to fetch bookings:", err);
+    }
+    
+    if (!cachedBookings || !cachedBookings.length) {
+      cachedBookings = JSON.parse(localStorage.getItem('vpt_bookings')||'[]');
+    }
+
+    updateBookingCount();
+    renderBookings();
+  }
+
+  function updateBookingCount() {
+    const pendingCount = cachedBookings.filter(b => b.status === 'pending').length;
+    document.getElementById('bookingCount').textContent = pendingCount;
+  }
 
   function renderBookings() {
-    const bks = getBookings();
     const q     = (document.getElementById('bkSearch').value||'').toLowerCase();
     const filt  = document.getElementById('bkFilter').value;
     const grid  = document.getElementById('bookingsGrid');
     const empty = document.getElementById('bookingsEmpty');
 
-    const filtered = bks.filter(b => {
+    const filtered = cachedBookings.filter(b => {
       const txt = `${b.studentName} ${b.mentorName} ${b.scheduledDate}`.toLowerCase();
       return (!q || txt.includes(q)) && (!filt || b.status===filt);
     }).sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
-
-    document.getElementById('bookingCount').textContent = bks.filter(b=>b.status==='pending').length;
 
     if (!filtered.length) {
       grid.innerHTML = ''; empty.style.display='block'; return;
@@ -872,13 +891,51 @@
     grid.innerHTML = filtered.map(b => buildBookingCard(b)).join('');
   }
 
+  async function acceptBooking(id) {
+    const meetLink = document.getElementById('meet-' + id).value.trim();
+    if (!meetLink) { toast('âš ï¸ Please enter a Google Meet Link first.'); return; }
+    
+    try {
+      const res = await fetch(`http://localhost:8080/api/bookings/${id}/confirm?meetLink=${encodeURIComponent(meetLink)}`, {
+        method: 'POST'
+      });
+      if (res.ok) {
+        toast('âœ… Booking accepted and confirmed.');
+        loadBookings();
+      } else {
+        toast('âŒ Failed to accept booking');
+      }
+    } catch(e) {
+      console.error(e);
+      toast('âŒ Network error while accepting booking.');
+    }
+  }
+
+  async function rejectBooking(id) {
+    if (!confirm('Are you sure you want to reject this booking?')) return;
+    try {
+      const res = await fetch(`http://localhost:8080/api/bookings/${id}/cancel`, {
+        method: 'POST'
+      });
+      if (res.ok) {
+        toast('âŒ Booking rejected / cancelled.');
+        loadBookings();
+      } else {
+        toast('âŒ Failed to reject booking');
+      }
+    } catch(e) {
+      console.error(e);
+      toast('âŒ Network error while rejecting booking.');
+    }
+  }
+
   function buildBookingCard(b) {
     const statusClass = `bk-${b.status}`;
-    const statusLabel = {pending:'⏳ Pending',accepted:'✅ Accepted',rejected:'❌ Rejected'}[b.status]||b.status;
+    const statusLabel = {pending:'â³ Pending',accepted:'âœ… Accepted',rejected:'âŒ Rejected'}[b.status]||b.status;
 
     const meetSection = b.status === 'accepted' ? `
       <div class="accepted-badge">
-        ✅ Session confirmed &nbsp;|&nbsp;
+        âœ… Session confirmed &nbsp;|&nbsp;
         Meet: <a class="meet-link-val" href="${b.meetLink}" target="_blank">${b.meetLink}</a>
       </div>
       <div class="notify-row">
@@ -889,8 +946,8 @@
         <div style="font-size:13px;color:var(--muted);">Paste the Google Meet link and click <strong>Accept & Send</strong> to notify the student.</div>
         <div class="meet-input-row">
           <input class="meet-input" id="meet-${b.id}" placeholder="https://meet.google.com/xxx-xxxx-xxx" type="url">
-          <button class="send-btn accept-send" onclick="acceptBooking('${b.id}')">✅ Accept & Send</button>
-          <button class="send-btn reject-bk" onclick="rejectBooking('${b.id}')">✕ Reject</button>
+          <button class="send-btn accept-send" onclick="acceptBooking('${b.id}')">âœ… Accept & Send</button>
+          <button class="send-btn reject-bk" onclick="rejectBooking('${b.id}')">âœ• Reject</button>
         </div>
       </div>` : `<div style="font-size:13px;color:#f87171;">This booking has been rejected.</div>`;
 
@@ -910,7 +967,7 @@
           </div>
           <div class="bk-pill">
             <div class="lbl">Student Info</div>
-            <div>${b.studentClass} • ${b.studentGoal}</div>
+            <div>${b.studentClass} â€¢ ${b.studentGoal}</div>
           </div>
         </div>
         ${meetSection}
@@ -923,7 +980,7 @@
     const desc = document.getElementById('admDesc').value;
     const status = document.getElementById('admStatus').value;
     const date = document.getElementById('admDate').value;
-    if (!title || !desc) { toast('⚠️ Please fill in title and description'); return; }
+    if (!title || !desc) { toast('âš ï¸ Please fill in title and description'); return; }
     
     const adms = getAdmissions();
     adms.unshift({ id:'adm-'+Date.now(), title, desc, status, date });
@@ -932,17 +989,17 @@
     document.getElementById('admTitle').value = '';
     document.getElementById('admDesc').value = '';
     renderAdmissions();
-    toast('✅ Admission update published!');
+    toast('âœ… Admission update published!');
   }
   
   function deleteAdmission(id) {
     const adms = getAdmissions().filter(a => a.id !== id);
     localStorage.setItem('vpt_admissions', JSON.stringify(adms));
     renderAdmissions();
-    toast('🗑 Update removed');
+    toast('ðŸ—‘ Update removed');
   }
 
-  // ─── SUCCESS STORIES ──────────────────────────────────────────────────
+  // â”€â”€â”€ SUCCESS STORIES â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   async function renderStories() {
     const grid = document.getElementById('storiesGrid');
     const empty = document.getElementById('storiesEmpty');
@@ -981,7 +1038,7 @@
             </div>
           </div>
           <div class="tag-list" style="margin-top:12px;">
-            <span class="tag" style="background:rgba(16,185,129,0.1); color:#10b981;">⭐ ${s.achievementTag}</span>
+            <span class="tag" style="background:rgba(16,185,129,0.1); color:#10b981;">â­ ${s.achievementTag}</span>
           </div>
           ${mediaHtml}
           <p class="bio" style="font-style:italic;">"${s.story}"</p>
@@ -1025,10 +1082,10 @@
         
       const res = await fetch(endpoint, { method: isApprove ? 'PUT' : 'DELETE' });
       if (res.ok) { 
-        toast(`✅ Story ${isApprove ? 'approved' : 'deleted'} successfully`); 
+        toast(`âœ… Story ${isApprove ? 'approved' : 'deleted'} successfully`); 
         renderStories(); 
       } else {
-        toast(`❌ Failed to ${action} story`);
+        toast(`âŒ Failed to ${action} story`);
       }
     } catch(e) { 
       console.error(e); 
@@ -1036,7 +1093,7 @@
     }
   }
 
-  // ── MENTOR APPLICATIONS ──
+  // â”€â”€ MENTOR APPLICATIONS â”€â”€
   async function renderMentors() {
     const grid = document.getElementById('mentorGrid');
     const empty = document.getElementById('emptyState');
@@ -1072,12 +1129,12 @@
     if (!confirm(`Are you sure you want to ${action} this mentor?`)) return;
     try {
       const res = await fetch(`http://localhost:8080/api/admin/mentors/${id}/${action}`, { method: 'POST' });
-      if (res.ok) { toast(`✅ Mentor ${action}d!`); renderMentors(); }
-      else toast(`❌ Failed to ${action} mentor`);
+      if (res.ok) { toast(`âœ… Mentor ${action}d!`); renderMentors(); }
+      else toast(`âŒ Failed to ${action} mentor`);
     } catch(e) { console.error(e); toast('Network error'); }
   }
 
-  // ── ADMISSION UPDATES ──
+  // â”€â”€ ADMISSION UPDATES â”€â”€
   async function loadAdmUpdates() {
     try {
       const res = await fetch('http://localhost:8080/api/admission-updates');
@@ -1091,22 +1148,111 @@
             <div style="font-family:'Fraunces',serif; font-size:16px; color:#fff;">${a.institutionName}</div>
             <div style="font-size:13px; color:var(--saffron); font-weight:600;">${a.category} &bull; ${a.status}</div>
           </div>
-          <button class="del-slot" onclick="deleteAdmUpdate(${a.id})">Delete</button>
+          <button class="add-slot-btn" onclick="editAdmUpdate(${a.id})" style="padding: 6px 12px; font-size: 12px; width:auto; margin:0;">Edit</button>
+          <button class="del-slot" onclick="deleteAdmUpdate(${a.id})" style="margin:0;">Delete</button>
         </div>
       `).join('');
     } catch (e) { console.error(e); toast('Failed to load admission updates'); }
+  }
+
+  async function saveAdmUpdate() {
+    const id = document.getElementById('admUpdateEditId').value;
+    const payload = {
+      institutionName: document.getElementById('admUpdateTitle').value.trim(),
+      category: document.getElementById('admUpdateCategory').value,
+      statusOverride: document.getElementById('admUpdateStatus').value,
+      regStartDate: document.getElementById('admUpdateStartDate').value || null,
+      regEndDate: document.getElementById('admUpdateEndDate').value || null,
+      officialLink: document.getElementById('admUpdateLink').value.trim(),
+      eligibilitySummary: document.getElementById('admUpdateEligibility').value.trim(),
+      readingGuide: document.getElementById('admUpdateGuide').value.trim(),
+      videoGuideUrl: document.getElementById('admUpdateVideo').value.trim(),
+      lastUpdatedBy: document.getElementById('admUpdateEditor').value.trim()
+    };
+
+    if (!payload.institutionName || !payload.officialLink) {
+      toast('âš ï¸ Institution Name and Official Link are required.');
+      return;
+    }
+
+    try {
+      const url = id 
+        ? 'http://localhost:8080/api/admission-updates/' + id
+        : 'http://localhost:8080/api/admission-updates';
+      const method = id ? 'PUT' : 'POST';
+
+      const res = await fetch(url, {
+        method: method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      if (res.ok) {
+        toast(id ? 'âœ… Update saved successfully!' : 'âœ… Update published successfully!');
+        resetAdmForm();
+        loadAdmUpdates();
+      } else {
+        const errData = await res.json().catch(() => ({}));
+        toast('âŒ Error: ' + (errData.message || 'Failed to save update'));
+      }
+    } catch(err) {
+      console.error(err);
+      toast('âŒ Network error while saving update.');
+    }
+  }
+
+  function resetAdmForm() {
+    document.getElementById('admUpdateEditId').value = '';
+    document.getElementById('admUpdateTitle').value = '';
+    document.getElementById('admUpdateCategory').selectedIndex = 0;
+    document.getElementById('admUpdateStatus').value = 'auto';
+    document.getElementById('admUpdateStartDate').value = '';
+    document.getElementById('admUpdateEndDate').value = '';
+    document.getElementById('admUpdateLink').value = '';
+    document.getElementById('admUpdateEligibility').value = '';
+    document.getElementById('admUpdateGuide').value = '';
+    document.getElementById('admUpdateVideo').value = '';
+    document.getElementById('admUpdateEditor').value = '';
+    document.getElementById('admFormTitle').textContent = 'âž• New Admission Update';
+  }
+
+  async function editAdmUpdate(id) {
+    try {
+      const res = await fetch('http://localhost:8080/api/admission-updates/' + id);
+      if (res.ok) {
+        const a = await res.json();
+        document.getElementById('admUpdateEditId').value = a.id;
+        document.getElementById('admUpdateTitle').value = a.institutionName || '';
+        document.getElementById('admUpdateCategory').value = a.category || 'University Admission';
+        document.getElementById('admUpdateStatus').value = a.statusOverride || 'auto';
+        document.getElementById('admUpdateStartDate').value = a.regStartDate || '';
+        document.getElementById('admUpdateEndDate').value = a.regEndDate || '';
+        document.getElementById('admUpdateLink').value = a.officialLink || '';
+        document.getElementById('admUpdateEligibility').value = a.eligibilitySummary || '';
+        document.getElementById('admUpdateGuide').value = a.readingGuide || '';
+        document.getElementById('admUpdateVideo').value = a.videoGuideUrl || '';
+        document.getElementById('admUpdateEditor').value = a.lastUpdatedBy || '';
+        document.getElementById('admFormTitle').textContent = 'ðŸ“ Edit Admission Update';
+        window.scrollTo({ top: document.getElementById('admFormTitle').offsetTop, behavior: 'smooth' });
+      } else {
+        toast('âŒ Failed to fetch details');
+      }
+    } catch(err) {
+      console.error(err);
+      toast('âŒ Network error while fetching update details.');
+    }
   }
 
   async function deleteAdmUpdate(id) {
     if(!confirm("Are you sure you want to delete this update?")) return;
     try {
       const res = await fetch('http://localhost:8080/api/admission-updates/' + id, { method: 'DELETE' });
-      if (res.ok) { toast('✅ Update deleted'); loadAdmUpdates(); }
-      else toast('❌ Failed to delete update');
+      if (res.ok) { toast('âœ… Update deleted'); loadAdmUpdates(); }
+      else toast('âŒ Failed to delete update');
     } catch(e) { toast('Network error'); }
   }
 
-  // ── TOPPERS ──
+  // â”€â”€ TOPPERS â”€â”€
   async function loadToppersAdmin() {
     try {
       const res = await fetch('http://localhost:8080/api/toppers');
@@ -1139,10 +1285,10 @@
     try {
       const res = await fetch('http://localhost:8080/api/toppers', { method: 'POST', body: formData });
       if (res.ok) {
-        toast('✅ Topper added successfully!');
+        toast('âœ… Topper added successfully!');
         document.getElementById('topperForm').reset();
         loadToppersAdmin();
-      } else toast('❌ Error adding topper');
+      } else toast('âŒ Error adding topper');
     } catch (err) { toast('Network error while adding topper'); }
   }
 
@@ -1150,11 +1296,11 @@
     if(!confirm("Are you sure you want to delete this topper?")) return;
     try {
       const res = await fetch('http://localhost:8080/api/toppers/' + id, { method: 'DELETE' });
-      if (res.ok) { toast('✅ Topper deleted'); loadToppersAdmin(); }
-      else toast('❌ Failed to delete topper');
+      if (res.ok) { toast('âœ… Topper deleted'); loadToppersAdmin(); }
+      else toast('âŒ Failed to delete topper');
     } catch(err) { toast('Network error'); }
   }
-  // ─── QUOTES MANAGEMENT ────────────────────────────────────────────────
+  // â”€â”€â”€ QUOTES MANAGEMENT â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   async function loadQuotesAdmin() {
     const list = document.getElementById('quotesAdminList');
     try {
@@ -1168,7 +1314,7 @@
         <div class="slot-item" style="flex-direction:column; align-items:flex-start; position:relative;">
           <div style="font-size:13px; font-weight:700; color:var(--text); margin-bottom:4px;">${q.author}</div>
           <div style="font-size:12px; color:var(--muted); font-style:italic;">"${q.text}"</div>
-          <button class="del-slot" onclick="deleteQuote('${q.id}')" style="position:absolute; top:12px; right:12px;">✕</button>
+          <button class="del-slot" onclick="deleteQuote('${q.id}')" style="position:absolute; top:12px; right:12px;">âœ•</button>
         </div>
       `).join('');
     } catch(err) {
@@ -1189,10 +1335,10 @@
         body: JSON.stringify(payload)
       });
       if (res.ok) {
-        toast('✅ Quote added successfully!');
+        toast('âœ… Quote added successfully!');
         document.getElementById('quoteForm').reset();
         loadQuotesAdmin();
-      } else toast('❌ Error adding quote');
+      } else toast('âŒ Error adding quote');
     } catch(err) { toast('Network error while adding quote'); }
   }
 
@@ -1200,14 +1346,14 @@
     if(!confirm("Are you sure you want to delete this quote?")) return;
     try {
       const res = await fetch('http://localhost:8080/api/quotes/' + id, { method: 'DELETE' });
-      if (res.ok) { toast('✅ Quote deleted'); loadQuotesAdmin(); }
-      else toast('❌ Failed to delete quote');
+      if (res.ok) { toast('âœ… Quote deleted'); loadQuotesAdmin(); }
+      else toast('âŒ Failed to delete quote');
     } catch(err) { toast('Network error'); }
   }
 
-  // ── INIT ──
+  // â”€â”€ INIT â”€â”€
   updateSlotCount();
-  updateBookingCount();
+  loadBookings();
   updateStoryCount();
   renderSlotsList();
   renderMentors();

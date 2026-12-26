@@ -13,6 +13,7 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/auth/admin")
+@CrossOrigin(origins = "*")
 public class AdminAuthController {
 
     private final AdminRepository adminRepository;
